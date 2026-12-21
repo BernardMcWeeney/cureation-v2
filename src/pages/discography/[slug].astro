@@ -1,0 +1,400 @@
+---
+import { decodeSlug } from "emdash";
+import Icon from "../../components/Icon.astro";
+import Site from "../../layouts/Site.astro";
+import {
+  archiveUrl,
+  dateLabel,
+  formatFor,
+  formats,
+  getRecord,
+  pad,
+  releases,
+  releaseUrl,
+  runtime,
+  songsFor,
+} from "../../lib/music";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const entry = await getRecord(slug);
+if (!entry) return Astro.rewrite("/404");
+const { title, released, cover, kind, tracks = [], label, summary } = entry.data;
+const type = formatFor(kind);
+const [songs, siblings] = await Promise.all([songsFor(tracks), releases(type)]);
+const position = siblings.findIndex((r) => r.slug === slug);
+const previous = siblings[position - 1];
+const next = position >= 0 ? siblings[position + 1] : undefined;
+const song = type === "single" && tracks[0]?.song ? songs.get(tracks[0].song) : undefined;
+const original = song?.album ? (await getRecord(song.album))?.data : null;
+const length = runtime(tracks);
+---
+
+<Site
+  title={title + " · The Cure"}
+  image={cover?.src}
+  description={
+    summary ||
+    title +
+      " by The Cure, released in " +
+      released.slice(0, 4) +
+      ". Track information, credits and lyrics."
+  }
+  content={{ collection: "releases", id: entry.data.id, slug }}
+>
+  <article class="frame music-page">
+    <nav class="release-nav flex items-center justify-between" aria-label="Release navigation">
+      <a href={archiveUrl(type)} class="back text-link small-label">
+        <Icon name="left" size={19} />
+        {formats[type].label}
+      </a>
+      {siblings.length > 1 && (
+        <div class="steps">
+          <span class="text-xs text-muted font-semibold tabular-nums">
+            {pad(position + 1)} / {pad(siblings.length)}
+          </span>
+          {previous ? (
+            <a
+              href={releaseUrl(previous)}
+              class="step"
+              title={previous.title}
+              aria-label={"Previous release, " + previous.title}
+            >
+              <Icon name="left" size={19} />
+            </a>
+          ) : (
+            <span class="step" aria-hidden="true">
+              <Icon name="left" size={19} />
+            </span>
+          )}
+          {next ? (
+            <a
+              href={releaseUrl(next)}
+              class="step"
+              title={next.title}
+              aria-label={"Next release, " + next.title}
+            >
+              <Icon name="right" size={19} />
+            </a>
+          ) : (
+            <span class="step" aria-hidden="true">
+              <Icon name="right" size={19} />
+            </span>
+          )}
+        </div>
+      )}
+    </nav>
+    <div class="record-layout">
+      <div class="art" {...entry.edit.cover}>
+        <img
+          src={cover?.src || "/cureation.svg"}
+          alt={cover?.alt || title + " cover"}
+          width="480"
+          height="480"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="intro">
+        <p class="eyebrow small-label">
+          {kind}
+          <span aria-hidden="true"></span>
+          <time datetime={released.length === 4 ? undefined : released}>{dateLabel(released)}</time>
+        </p>
+        <h1 class:list={["display print", title.length > 24 && "long"]} {...entry.edit.title}>
+          {title}
+        </h1>
+        {summary && (
+          <p class="summary" {...entry.edit.summary}>
+            {summary}
+          </p>
+        )}
+        {original && (
+          <p class="text-muted mt-5">
+            From{" "}
+            <a
+              href={releaseUrl(original)}
+              class="font-bold text-paper text-link underline underline-offset-4"
+            >
+              {original.title}
+            </a>
+          </p>
+        )}
+        {label && (
+          <p class="record-label" {...entry.edit.label}>
+            {label}
+          </p>
+        )}
+      </div>
+      <section class="tracklist" aria-labelledby="track-heading">
+        <div class="flex flex-wrap gap-3 justify-between items-center mb-5">
+          <h2 class="section-title print" id="track-heading">
+            {type === "single" ? "Single" : "Track list"}
+          </h2>
+          <p class="text-muted text-sm">
+            {tracks.length} {tracks.length === 1 ? "track" : "tracks"}
+            {length && " · " + length}
+          </p>
+        </div>
+        <ol {...entry.edit.tracks}>
+          {tracks.map(({ duration, title, song }, i) => {
+            const info = song ? songs.get(song) : undefined;
+            const Tag = info ? "a" : "div";
+            return (
+              <li id={"track-" + (i + 1)}>
+                <Tag class="track" href={info ? "/songs/" + info.slug : undefined}>
+                  <span class="number">{pad(i + 1)}</span>
+                  <span class="name">{title}</span>
+                  {duration && <span class="duration">{duration}</span>}
+                  {info && (
+                    <span class="track-link small-label">
+                      <span>
+                        {info.instrumental ? "Instrumental" : info.lyrics ? "Lyrics" : "Details"}
+                      </span>
+                      <Icon name="right" size={19} />
+                    </span>
+                  )}
+                </Tag>
+              </li>
+            );
+          })}
+        </ol>
+        {!tracks.length && <p class="text-muted">Track list coming soon.</p>}
+        <a href="/songs" class="text-link inline-flex items-center gap-3 small-label mt-10">
+          <Icon name="lyrics" size={20} />
+          Songs &amp; lyrics
+          <Icon name="right" size={18} />
+        </a>
+      </section>
+    </div>
+  </article>
+</Site>
+
+<style>
+  .music-page {
+    padding-bottom: 5rem;
+  }
+  .release-nav {
+    padding-block: clamp(1.3rem, 2.1vw, 2.25rem);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 44px;
+  }
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .steps > span:first-child {
+    margin-right: 0.45rem;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffffff47;
+    border-radius: 50%;
+  }
+  a.step:hover {
+    background: #fff;
+    color: #0a0a0a;
+  }
+  span.step {
+    opacity: 0.3;
+  }
+  .record-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+    column-gap: clamp(36px, 5vw, 86px);
+    row-gap: clamp(2rem, 3.8vw, 4.2rem);
+    align-items: start;
+  }
+  .art {
+    position: sticky;
+    top: 2rem;
+    grid-row: 1/3;
+    box-shadow: 0 12px 40px #0007;
+  }
+  .art img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .eyebrow {
+    color: #ff475e;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0.5rem 0 1.15rem;
+  }
+  .eyebrow span {
+    height: 1px;
+    width: 2rem;
+    background: #ffffff4d;
+  }
+  time {
+    color: var(--color-muted);
+  }
+  h1 {
+    font-size: clamp(2.65rem, 5.25vw, 5.35rem);
+    text-wrap: balance;
+  }
+  h1.long {
+    font-size: clamp(2.4rem, 4.3vw, 4.4rem);
+  }
+  .summary {
+    font-size: clamp(1rem, 1.21vw, 1.18rem);
+    line-height: 1.65;
+    color: #dedde0;
+    margin-top: 1.4rem;
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+  .record-label {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    margin-top: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+  }
+  ol {
+    border-bottom: 1px solid #ffffff29;
+  }
+  .track {
+    border-top: 1px solid #ffffff29;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 1.6vw, 1.75rem);
+    min-height: 66px;
+    padding-block: 0.85rem;
+  }
+  .number,
+  .duration {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+  .number {
+    min-width: 2ch;
+  }
+  .name {
+    font-size: clamp(1rem, 1.33vw, 1.3rem);
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  .track-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #ff5269;
+    font-size: 0.68rem;
+  }
+  a.track:hover .name {
+    color: #ff5269;
+  }
+  .track-link :global(svg) {
+    transition: transform 0.2s;
+  }
+  a.track:hover :global(svg) {
+    transform: translateX(4px);
+  }
+  @media (max-width: 900px) {
+    .art {
+      position: static;
+      grid-row: auto;
+    }
+    .record-layout {
+      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+      gap: 2.2rem 1.8rem;
+    }
+    .tracklist {
+      grid-column: span 2;
+    }
+    .eyebrow {
+      margin-top: 0;
+    }
+    .summary {
+      font-size: 0.95rem;
+      margin-top: 1rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .release-nav {
+      padding-block: 1rem;
+    }
+    .step {
+      width: 39px;
+      height: 39px;
+    }
+    .record-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.6rem;
+    }
+    .art {
+      align-self: center;
+      width: min(73vw, 340px);
+    }
+    .intro {
+      text-align: center;
+    }
+    .eyebrow {
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+    .summary {
+      text-align: left;
+    }
+    .record-label {
+      text-align: left;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 10vw, 3.7rem);
+    }
+    h1.long {
+      font-size: clamp(1.95rem, 8vw, 3rem);
+    }
+    .track {
+      gap: 0.65rem;
+      min-height: 58px;
+    }
+    .track-link {
+      gap: 0.35rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.04em;
+    }
+    .number,
+    .duration {
+      font-size: 0.78rem;
+    }
+    .tracklist {
+      margin-top: 0.7rem;
+    }
+  }
+  @media (max-width: 365px) {
+    .track-link span {
+      position: absolute;
+      left: 0;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .steps > span:first-child {
+      display: none;
+    }
+  }
+</style>

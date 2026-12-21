@@ -13,6 +13,16 @@ Use [owner setup](https://cureation-v2.greenberry.workers.dev/setup) with the pr
 
 The starter articles are examples. Review them before launch. Edit or remove them in EmDash. Changing `seed/seed.json` does not replace content in an existing database.
 
+## Music
+
+[Discography](https://cureation-v2.greenberry.workers.dev/discography) opens on the 14 studio albums. The other filters cover singles, compilations, EPs, live albums, deluxe editions and box sets. The import uses Cureation’s original [discography](https://cureation.com/discography) and song pages. Cover files live in `public/covers`. The first recorded live dates are a snapshot of Cureation’s setlist archive in `src/lib/song-debuts.json`.
+
+Edit **Music → Releases** in EmDash to change a cover, overview, label or track order. Use the full release date or just the year. Each row in **Track list** takes the title, a duration like `5:12`, and an optional song slug like `plainsong`. Multiple releases can point to the same song. Singles use the corresponding studio track and artwork where the original catalogue linked to its parent album. The migration keeps the closing track “It’s Over” at position 13 on *4:13 Dream* and combines the two “Bare” listings.
+
+Edit **Music → Songs** to update credits or lyrics. Enter the original album slug to enable album navigation. Use a separate line for each lyric, a blank line for a stanza break and square brackets for headings such as `[Verse 1]`. Mark an instrumental with the checkbox. Leave lyrics empty if they are unavailable. Keep linked slugs stable or update the matching release and song fields when changing one. Search includes articles, releases and songs.
+
+The public sample seed includes the catalogue and credits. The live lyric texts are held in D1 and excluded from Git. Keep a private content backup before replacing the database. Review permissions for the album art and lyrics before moving to the public domain.
+
 ## Run locally
 
 Use Node.js 24 and npm. From the project root run

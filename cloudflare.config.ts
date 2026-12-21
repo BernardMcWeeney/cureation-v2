@@ -9,6 +9,7 @@ export default defineConfig({
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./src/worker.ts",
     workersDev: true,
+    previewUrls: false,
     observability: {
       enabled: true,
       redactQueryString: true,

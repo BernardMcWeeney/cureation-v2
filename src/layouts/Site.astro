@@ -37,6 +37,7 @@ const page = createPublicPageContext({
 });
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = menu?.items ?? [];
+const music = /^\/(discography|songs|lyrics|music)(\/|$)/.test(path);
 ---
 
 <!doctype html>
@@ -62,7 +63,12 @@ const links = menu?.items ?? [];
         </a>
         <nav class="primary" id="primary" aria-label="Main">
           {links.map(({ url, label }) => (
-            <a href={url} aria-current={path === url ? "page" : undefined}>
+            <a
+              href={url}
+              aria-current={
+                path === url ? "page" : url === "/discography" && music ? "true" : undefined
+              }
+            >
               {label}
             </a>
           ))}
@@ -71,8 +77,8 @@ const links = menu?.items ?? [];
           <a
             class="icon"
             href="/search"
-            aria-label="Search articles"
-            title="Search articles"
+            aria-label="Search articles and music"
+            title="Search articles and music"
             aria-current={path === "/search" ? "page" : undefined}
           >
             <Icon name="search" size={25} />
@@ -113,6 +119,7 @@ const links = menu?.items ?? [];
         </div>
         <nav aria-label="Footer" class="flex flex-wrap gap-6 text-sm font-medium">
           <a href="/pages/about">About</a>
+          <a href="/discography">Music</a>
           <a href="/posts">Archive</a>
           <a href="/credits">Photo credits</a>
           <a href="/rss.xml">RSS</a>

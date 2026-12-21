@@ -8,7 +8,7 @@ let result: SearchResponse = { items: [] };
 let unavailable = false;
 if (q) {
   try {
-    result = await search(q, { collections: ["posts"], limit: 20, cursor });
+    result = await search(q, { collections: ["posts", "releases", "songs"], limit: 20, cursor });
   } catch (e) {
     if (!(e instanceof SearchUnavailableError)) throw e;
     unavailable = true;
@@ -23,7 +23,7 @@ if (q) {
       <input
         class="min-w-0 flex-1 border border-white/30 bg-white/5 px-4 rounded-sm"
         type="search"
-        aria-label="Search articles"
+        aria-label="Search articles and music"
         placeholder="Search songs, albums and stories"
         value={q}
         name="q"
@@ -51,9 +51,24 @@ if (q) {
               <li class="border-t border-white/20">
                 <a
                   class="text-link flex items-center justify-between gap-5 py-5 text-lg sm:text-2xl font-bold"
-                  href={"/posts/" + (item.slug || item.id)}
+                  href={
+                    (item.collection === "releases"
+                      ? "/discography/"
+                      : item.collection === "songs"
+                        ? "/songs/"
+                        : "/posts/") + (item.slug || item.id)
+                  }
                 >
-                  {item.title || item.slug}
+                  <span>
+                    <span class="small-label text-muted block mb-1">
+                      {item.collection === "songs"
+                        ? "Song"
+                        : item.collection === "releases"
+                          ? "Release"
+                          : "Article"}
+                    </span>
+                    {item.title || item.slug}
+                  </span>
                   <span class="shrink-0 text-accent">
                     <Icon name="right" />
                   </span>
@@ -72,7 +87,7 @@ if (q) {
         </div>
       ) : (
         <p class="break-words">
-          No articles found for “{q}”. Try another song, album or band member.
+          No results found for “{q}”. Try another song, album or band member.
         </p>
       )
     ) : (
