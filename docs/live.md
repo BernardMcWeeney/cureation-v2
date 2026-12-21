@@ -10,12 +10,12 @@ Open [EmDash](https://cureation-v2.greenberry.workers.dev/_emdash/admin/) and fi
 
 ## Add a show
 
-1. **Check the archive.** Search for the city or venue and check the date. If the show already exists, edit that entry.
+1. **Check the archive.** In **Shows**, search by date such as `2024-11-01`, city or venue. Check the **Show date** column. The separate **Date** column tracks CMS activity. If the show already exists, edit that entry. Clear your search when switching collections.
 2. **Check the venue and tour.** If you need a new one, create and publish it first. Use the existing spelling of the country so the filters and map group it correctly. Leave the tour blank for a one-off show.
-3. **Create the show.** Use a title such as `Troxy, London` and enter the date as `2024-11-01`. For a new URL, start the slug with the date, for example `2024-11-01-troxy-london`. Keep existing slugs unchanged so saved links still work.
-4. **Select the venue and tour.** If the venue is uncertain, leave it blank and explain in **Show notes**. A show without a linked venue stays in Shows and is excluded from country totals.
+3. **Create the show.** In **Shows**, choose **Add New**. Use a title such as `Troxy, London` and enter the date as `2024-11-01`. For a new URL, start the slug with the date, for example `2024-11-01-troxy-london`. Keep existing slugs unchanged so saved links still work.
+4. **Select the venue and tour.** Click **Add reference** under each field and search for the right entry. If the venue is uncertain, leave it blank and explain in **Show notes**. A show without a linked venue stays in Shows and is excluded from country totals.
 5. **Paste the setlist** using the format below. You can leave it empty until you know the songs. Add any show notes, line-up, support, soundcheck and source links.
-6. **Preview and publish.** Check the date, links, song order and encores. Publishing updates the live archive, tour, venue and song counts without a GitHub push.
+6. **Preview and publish.** Choose **Save draft**, then **Preview**. Check the date, links, song order and encores. Choose **Publish now** and confirm. Publishing updates the live archive, tour, venue and song counts without a GitHub push.
 
 ## Paste a setlist
 

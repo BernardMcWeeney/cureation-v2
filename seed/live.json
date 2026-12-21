@@ -80,7 +80,13 @@
           "label": "Longitude",
           "type": "number"
         }
-      ]
+      ],
+      "admin": {
+        "listColumns": [
+          "city",
+          "country"
+        ]
+      }
     },
     {
       "slug": "tours",
@@ -129,7 +135,13 @@
           "label": "Tour notes",
           "type": "text"
         }
-      ]
+      ],
+      "admin": {
+        "listColumns": [
+          "start_date",
+          "end_date"
+        ]
+      }
     },
     {
       "slug": "shows",
@@ -176,7 +188,7 @@
         },
         {
           "slug": "tour",
-          "label": "Tour (optional)",
+          "label": "Tour",
           "type": "reference",
           "validation": {
             "relation": "show_tour",
@@ -220,7 +232,12 @@
           "label": "Concert archive",
           "type": "url"
         }
-      ]
+      ],
+      "admin": {
+        "listColumns": [
+          "show_date"
+        ]
+      }
     }
   ],
   "relations": [
