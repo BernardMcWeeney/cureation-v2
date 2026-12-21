@@ -36,16 +36,22 @@ Stop the dev server before previewing the build so only one simulator writes to 
 
 ## Cloudflare deployment
 
+Every push to `main` on [BernardMcWeeney/cureation-v2](https://github.com/BernardMcWeeney/cureation-v2) triggers Cloudflare Workers Builds. This includes merges into `main`. Cloudflare runs `npm run build` at the repository root, then `npx cf deploy --prebuilt` publishes that build to [the staging Worker](https://cureation-v2.greenberry.workers.dev/). Other branches have no automatic deployments or previews.
+
+Check **Workers & Pages → cureation-v2 → Builds** in Cloudflare for the commit, status and logs. The GitHub connection and build commands are configured under **Settings → Builds**. Cloudflare manages the deploy credential. Keep the two runtime secrets in the Worker settings.
+
 `cloudflare.config.ts` targets the **cureation-v2** Worker and its dedicated resources. `DB` is D1 for content, accounts and settings. `MEDIA` is a private R2 bucket for uploads. `SESSION` is Workers KV. The EmDash room binding enables collaborative editing. The cron trigger processes scheduled content every minute. The Astro adapter provides the static assets and Images bindings.
 
-Use a Cloudflare login with access to the intended account. After reviewing the target, run
+### Manual deployment
+
+For a manual deployment, use a Cloudflare login with access to the intended account. After reviewing the target, run
 
 ```sh
 npx cf auth login
 npm run deploy
 ```
 
-Deployments are manual. A push to GitHub alone does not publish this site. To use another account, change the Worker and bucket names, replace the D1 and KV identifiers, and supply new secrets for that environment.
+To use another account, change the Worker and bucket names, replace the D1 and KV identifiers, and supply new secrets for that environment.
 
 ### Secrets and first registration
 
