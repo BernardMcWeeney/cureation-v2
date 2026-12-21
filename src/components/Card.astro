@@ -1,0 +1,94 @@
+---
+import { Image } from "emdash/ui";
+import { type Article, published } from "../lib/articles";
+import Bookmark from "./Bookmark.astro";
+interface Props {
+  post: Article;
+}
+const { post } = Astro.props;
+const { title, publishedAt, featured_image, terms } = post.data;
+const category = terms?.category?.[0];
+---
+
+<article class="card">
+  <div class="visual">
+    <a href={"/posts/" + post.id} tabindex="-1" aria-hidden="true">
+      {featured_image ? (
+        <Image
+          image={featured_image}
+          sizes="(max-width:640px) 90vw, (max-width:965px) 44vw, 29vw"
+        />
+      ) : (
+        <img src="/cureation.svg" class="fallback" alt="" />
+      )}
+    </a>
+    {category && (
+      <a class="category small-label" href={"/category/" + category.slug}>
+        {category.label}
+      </a>
+    )}
+    <Bookmark post={post} />
+  </div>
+  <div class="mt-4">
+    {publishedAt && (
+      <time class="text-xs font-medium text-muted" datetime={publishedAt.toISOString()}>
+        {published(publishedAt)}
+      </time>
+    )}
+    <h2 class="mt-1.5 text-xl lg:text-2xl font-bold tracking-tight leading-[1.24]">
+      <a class="text-link" href={"/posts/" + post.id}>
+        {title}
+      </a>
+    </h2>
+  </div>
+</article>
+
+<style>
+  .visual {
+    position: relative;
+    aspect-ratio: 1.65;
+    overflow: hidden;
+    background: #222;
+    border-radius: 3px;
+  }
+  .visual > a:first-child,
+  .visual :global(img) {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.45s;
+  }
+  .visual .fallback {
+    padding: 18%;
+    opacity: 0.48;
+    object-fit: contain;
+  }
+  .card:has(h2 a:hover, .visual > a:first-child:hover) :global(img) {
+    transform: scale(1.04);
+  }
+  .card:has(.visual > a:first-child:hover) h2 {
+    color: var(--color-accent);
+  }
+  .visual :global(.bookmark) {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 40px;
+    height: 40px;
+    background: #080808b3;
+    border-radius: 50%;
+  }
+  .category {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 10px;
+    font-size: 0.68rem;
+    border-radius: 2px;
+    background: #090909eb;
+  }
+  .category:hover {
+    background: #cf0a28;
+  }
+</style>

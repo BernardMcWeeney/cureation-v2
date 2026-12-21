@@ -1,0 +1,92 @@
+---
+import { search, SearchUnavailableError, type SearchResponse } from "emdash";
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+const q = (Astro.url.searchParams.get("q") || "").trim().slice(0, 160);
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+let result: SearchResponse = { items: [] };
+let unavailable = false;
+if (q) {
+  try {
+    result = await search(q, { collections: ["posts"], limit: 20, cursor });
+  } catch (e) {
+    if (!(e instanceof SearchUnavailableError)) throw e;
+    unavailable = true;
+  }
+}
+---
+
+<Site title="Search" robots="noindex">
+  <section class="frame listing max-w-4xl">
+    <h1 class="display print">Search</h1>
+    <form action="/search" role="search" class="flex gap-2 my-8">
+      <input
+        class="min-w-0 flex-1 border border-white/30 bg-white/5 px-4 rounded-sm"
+        type="search"
+        aria-label="Search articles"
+        placeholder="Search songs, albums and stories"
+        value={q}
+        name="q"
+        maxlength="160"
+        required
+      />
+      <button type="submit" class="action" aria-label="Search">
+        <Icon name="search" />
+        <span class="hidden sm:inline">Search</span>
+      </button>
+    </form>
+    {unavailable ? (
+      <p>
+        Search is temporarily unavailable.{" "}
+        <a class="underline" href="/posts">
+          Browse the archive
+        </a>
+      </p>
+    ) : q ? (
+      result.items.length ? (
+        <div>
+          <p class="small-label text-muted mb-4 break-words">Results for “{q}”</p>
+          <ol>
+            {result.items.map((item) => (
+              <li class="border-t border-white/20">
+                <a
+                  class="text-link flex items-center justify-between gap-5 py-5 text-lg sm:text-2xl font-bold"
+                  href={"/posts/" + (item.slug || item.id)}
+                >
+                  {item.title || item.slug}
+                  <span class="shrink-0 text-accent">
+                    <Icon name="right" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          {result.nextCursor && (
+            <a
+              class="action mt-5"
+              href={"?" + new URLSearchParams({ q, cursor: result.nextCursor })}
+            >
+              More results
+            </a>
+          )}
+        </div>
+      ) : (
+        <p class="break-words">
+          No articles found for “{q}”. Try another song, album or band member.
+        </p>
+      )
+    ) : (
+      <p class="text-muted flex flex-wrap gap-x-4 gap-y-2">
+        Try{" "}
+        {["Disintegration", "Simon Gallup", "A Forest"].map((term) => (
+          <a
+            class="text-link text-paper underline underline-offset-4"
+            href={"?q=" + encodeURIComponent(term)}
+          >
+            {term}
+          </a>
+        ))}
+      </p>
+    )}
+  </section>
+</Site>

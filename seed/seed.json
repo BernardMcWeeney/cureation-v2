@@ -1,0 +1,900 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Cureation",
+    "description": "An independent publication about The Cure",
+    "author": "Cureation"
+  },
+  "settings": {
+    "title": "Cureation",
+    "tagline": "An independent publication about The Cure, their records and their live shows."
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Articles",
+      "labelSingular": "Article",
+      "urlPattern": "/posts/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured Image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/pages/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "news",
+          "label": "News"
+        },
+        {
+          "slug": "features",
+          "label": "Features"
+        },
+        {
+          "slug": "live",
+          "label": "Live"
+        },
+        {
+          "slug": "reviews",
+          "label": "Reviews"
+        }
+      ]
+    }
+  ],
+  "bylines": [
+    {
+      "id": "desk",
+      "slug": "cureation",
+      "displayName": "Cureation"
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "type": "custom",
+          "label": "News",
+          "url": "/category/news"
+        },
+        {
+          "type": "custom",
+          "label": "Features",
+          "url": "/category/features"
+        },
+        {
+          "type": "custom",
+          "label": "Live",
+          "url": "/category/live"
+        },
+        {
+          "type": "custom",
+          "label": "Reviews",
+          "url": "/category/reviews"
+        },
+        {
+          "type": "custom",
+          "label": "Archive",
+          "url": "/posts"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About Cureation",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "Cureation is an independent publication for people who listen to The Cure. We write about the records, the people who made them and what happens to the songs when they go on tour.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "Our archive brings together news, reviews, features and live stories. Pick a category or search for a favourite song. Use the bookmark on an article to save it in this browser.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "Cureation is a fan publication and has no affiliation with The Cure, their management or their record labels.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "southside-2019",
+        "slug": "southside-2019",
+        "status": "published",
+        "data": {
+          "title": "Under the lights at Southside 2019",
+          "excerpt": "A closer look at the instruments and the spaces between the players in a festival photograph.",
+          "featured_image": {
+            "id": "southside",
+            "src": "/images/southside.webp",
+            "alt": "Robert Smith and Simon Gallup on stage at Southside Festival in 2019"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "The first thing you see is the white edge of the guitar. Then the light catches Robert Smith’s hair, and further back in the frame Simon Gallup is bent so low that his bass seems to be pulling him towards the ground.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "The photograph was taken at Southside Festival in Neuhausen ob Eck, Germany, during The Cure’s run of European festivals in June 2019. A little over a week later the band would close the Pyramid Stage at Glastonbury.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "It’s a lovely picture of two different kinds of stage presence. Smith barely needs to move beyond the reach of the microphone. Gallup, even in a still photograph, looks about to leave the frame.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "live"
+          ]
+        }
+      },
+      {
+        "id": "the-head-on-the-door",
+        "slug": "the-head-on-the-door",
+        "status": "published",
+        "data": {
+          "title": "The restless pop of The Head on the Door",
+          "excerpt": "Ten tracks, ten different doorways into the sound of The Cure in 1985.",
+          "featured_image": {
+            "id": "smith",
+            "src": "/images/smith.webp",
+            "alt": "Robert Smith in blue light at Frequency Festival in 2012"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "The first side of The Head on the Door feels like tuning a radio in a strange city. The clipped guitar of “In Between Days” gives way to the winding keyboards of “Kyoto Song”. A minute later it seems entirely possible that the next thing you’ll hear is a flamenco guitar.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "The pleasure of this record is in the joins. After the tightly wound “Push”, turning the vinyl over brings you to the chattering percussion of “The Baby Screams”. A few minutes later “Close to Me” strips the sound back to a handful of hooks.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "Save a little attention for “Sinking”. The bass rises through the piano chords and the record drifts out on a voice that sounds much older than the one we heard at the start.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "reviews"
+          ]
+        }
+      },
+      {
+        "id": "simon-gallup-bass",
+        "slug": "simon-gallup-bass",
+        "status": "published",
+        "data": {
+          "title": "Three bass lines that could only be Simon Gallup",
+          "excerpt": "A short listening guide to the melodies hiding in plain sight at the bottom of the mix.",
+          "featured_image": {
+            "id": "gallup",
+            "src": "/images/gallup.webp",
+            "alt": "Simon Gallup playing bass at Primavera Sound in Barcelona in 2012"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "Play for Today",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "Listen to the way the bass changes direction underneath the bright keyboard line. There is a little spring in the playing that makes the rest of the song sound lighter on its feet.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "The Holy Hour",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "Here the bass walks out on its own. By the time the rest of the band arrives, Gallup has already set the pace and picked out the shape of the verse. Try humming the song afterwards and see which part comes back first.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p4",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "Fascination Street",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p5",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s5",
+                  "text": "A lesson in keeping your nerve. The same figure has to carry an increasingly crowded arrangement. Listen on headphones for the hard attack at the front of each note, still audible through all that guitar.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "features"
+          ]
+        }
+      },
+      {
+        "id": "mixes-of-a-lost-world",
+        "slug": "mixes-of-a-lost-world",
+        "status": "published",
+        "data": {
+          "title": "The Cure revisit all eight songs on Mixes of a Lost World",
+          "excerpt": "Four Tet, Mogwai and Chino Moreno are among the artists reworking the band’s fourteenth studio album.",
+          "featured_image": {
+            "id": "valencia",
+            "src": "/images/valencia.webp",
+            "alt": "The Cure playing under blue stage lights in Valencia in 2008"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "The Cure released Mixes of a Lost World on 13 June 2025. The collection brings together new interpretations of all eight songs from 2024’s Songs of a Lost World, with Robert Smith curating the project.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "The deluxe edition runs to 24 tracks. For a first listen, try Four Tet’s version of “Alone” alongside Mogwai’s take on “Endsong”. They start from opposite ends of the original running order and find very different uses for the space in those songs.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "Artist royalties from the release benefit War Child UK. The collection also continues a thread that runs back to Mixed Up, the band’s first full remix album, released in 1990.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "news"
+          ]
+        }
+      },
+      {
+        "id": "songs-of-a-lost-world",
+        "slug": "songs-of-a-lost-world",
+        "status": "published",
+        "data": {
+          "title": "Songs of a Lost World, one song at a time",
+          "excerpt": "An eight-song record with an unusually patient opening and a devastating final ten minutes.",
+          "featured_image": {
+            "id": "mexico",
+            "src": "/images/mexico.webp",
+            "alt": "The Cure beneath a projection of the moon in Mexico City in 2013"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "For more than three minutes, “Alone” gives us a band playing to an empty microphone. The drums move at walking pace. A keyboard phrase repeats high above the guitar. By the time the voice arrives, it feels like someone has finally opened a letter.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "That sense of waiting runs through Songs of a Lost World, the first Cure studio album since 4:13 Dream. On “A Fragile Thing”, a small piano figure seems to be counting out the time left in a relationship.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "The turn at the end",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "“I Can Never Say Goodbye” is the song I keep going back to. The details are plain and close to hand. There’s weather, a window and the helplessness of losing a brother. The music keeps gathering around a few notes of piano.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "By “Endsong”, the scale has changed. A man looks up at the moon and measures the distance between the child he was and the person doing the looking. The long instrumental passages suddenly make perfect sense. How else could you fit that much time into a song?",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "reviews"
+          ]
+        }
+      },
+      {
+        "id": "a-forest-after-dark",
+        "slug": "a-forest-after-dark",
+        "status": "published",
+        "data": {
+          "title": "How “A Forest” found a second life on stage",
+          "excerpt": "The last few minutes of a Cure concert can turn a five-minute single into a game of nerves.",
+          "featured_image": {
+            "id": "frequency",
+            "src": "/images/frequency.webp",
+            "alt": "Robert Smith silhouetted in red at Frequency Festival in 2012"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "The audience knows the part. The guitar falls away, the bass keeps running, and thousands of people try to work out whether this is the last time around.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "The studio recording of “A Forest” on Seventeen Seconds gradually loses instruments until Simon Gallup has the song to himself. On stage the band can stretch that vanishing act to almost any length.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "Two versions to play together",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "Start with the performance in The Cure in Orange, filmed in a Roman theatre in 1986. Watch the space between the musicians as the song opens out. Then play the version on the 1993 live album Show. The guitar seems to find a fresh route back into the song every time the ending comes into view.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "Both versions make the same demand on a crowd. You have to keep listening after you think the song has finished.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "live"
+          ]
+        }
+      },
+      {
+        "id": "the-making-of-disintegration",
+        "slug": "the-making-of-disintegration",
+        "status": "published",
+        "data": {
+          "title": "The Making of Disintegration",
+          "excerpt": "How a winter in Oxfordshire and the shadow of turning thirty shaped The Cure’s 1989 masterpiece.",
+          "featured_image": {
+            "id": "roskilde",
+            "src": "/images/roskilde.webp",
+            "alt": "Robert Smith at the microphone on Roskilde’s Orange Stage in 2012"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "Before the first word of “Plainsong”, there are chimes. A small, almost domestic noise opens a record that sounds as big as the sky. Then the keyboards come in and the room seems to grow another ceiling.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "In the late eighties The Cure had become very good at getting in and out of a pop song. “Just Like Heaven” fits a whole romance into three and a half minutes. On the first track of Disintegration, it takes almost that long for Robert Smith to start singing.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "A room full of tapes",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "Smith was approaching thirty when the band began putting the record together in 1988. He brought a batch of home demos to the sessions. The others brought music of their own. One of the most revealing ways to hear the album take shape is to play the home and band demos on the deluxe edition back to back.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "On the early version of “Pictures of You”, listen for the high guitar part. Its outline is already there. What changes as the group works on the song is the space around it. Each new entrance gives you a different place to stand and listen.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p5",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s5",
+                  "text": "The sound of Hook End",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "The band settled into Hook End Manor in Oxfordshire, with Smith and David M. Allen producing. The long stretches of instrumental music on the finished record owe as much to the rhythm section as they do to the washes of keyboard. Boris Williams can change the weight of an entire bar with the placement of a single snare hit.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p7",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "Try following Simon Gallup’s bass all the way through “Fascination Street”. For long stretches it feels like the one thing in the mix that stays put. Around it, the guitars swell and recede, and Smith’s voice gets closer and more desperate.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p8",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "What the vinyl left out",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p9",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s9",
+                  "text": "When the album came out in May 1989, the original single LP omitted “Last Dance” and “Homesick”. The difference is especially striking at the end. On vinyl, the title track falls straight into “Untitled”. On the longer edition, the piano at the start of “Homesick” gives you a few minutes to catch your breath.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p10",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s10",
+                  "text": "Put the two endings side by side. It’s a small lesson in how The Cure build a record, and how much they can say in the time they leave between one voice and the next.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "features"
+          ]
+        }
+      }
+    ]
+  }
+}

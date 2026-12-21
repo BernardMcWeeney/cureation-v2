@@ -1,0 +1,102 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Site from "../../layouts/Site.astro";
+import Bookmark from "../../components/Bookmark.astro";
+import Card from "../../components/Card.astro";
+import { articles, published } from "../../lib/articles";
+import photos from "../../lib/photos.json";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry: post, error } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (!post) return Astro.rewrite("/404");
+
+const [settings, recent] = await Promise.all([getSiteSettings(), articles(4)]);
+const others = recent.entries.filter((article) => article.id !== post.id).slice(0, 3);
+const { title, featured_image: image, content, excerpt, publishedAt, bylines, terms } = post.data;
+const photo = photos.find((p) => p.src === image?.src);
+const seo = getSeoMeta(post, {
+  siteTitle: settings?.title || "Cureation",
+  siteUrl: Astro.url.origin,
+  path: Astro.url.pathname,
+  defaultOgImage: image?.src,
+});
+---
+
+<Site
+  title={title}
+  description={seo.description || excerpt}
+  image={seo.ogImage || image?.src}
+  canonical={seo.canonical}
+  date={publishedAt}
+  robots={seo.robots}
+  content={{ collection: "posts", id: post.data.id, slug }}
+>
+  <article class="frame listing">
+    <header class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap gap-4 mb-5">
+        {terms?.category?.map((t) => (
+          <a href={"/category/" + t.slug} class="small-label text-accent hover:underline">
+            {t.label}
+          </a>
+        ))}
+      </div>
+      <h1 class="display print text-pretty" {...post.edit.title}>
+        {title}
+      </h1>
+      {excerpt && (
+        <p
+          class="mt-6 text-lg sm:text-xl leading-relaxed text-white/85 text-pretty"
+          {...post.edit.excerpt}
+        >
+          {excerpt}
+        </p>
+      )}
+      <div class="flex items-center justify-between gap-5 mt-6 mb-8 border-y border-white/15 py-2">
+        <p class="flex flex-wrap items-center gap-x-4 text-sm">
+          {!!bylines?.length && (
+            <span class="font-semibold">
+              {bylines.map((credit) => credit.byline.displayName).join(", ")}
+            </span>
+          )}
+          {publishedAt && (
+            <time class="text-muted" datetime={publishedAt.toISOString()}>
+              {published(publishedAt)}
+            </time>
+          )}
+        </p>
+        <Bookmark post={post} />
+      </div>
+    </header>
+    {image && (
+      <figure class="max-w-5xl mx-auto mb-10" {...post.edit.featured_image}>
+        <Image image={image} class="w-full aspect-[1.65] object-cover object-[50%_34%]" priority />
+        {(photo || image.caption) && (
+          <figcaption class="text-xs text-muted mt-3">
+            {image.caption}{" "}
+            {photo && (
+              <a class="text-link" href="/credits">
+                Photo by {photo.author} · CC BY-SA {photo.version}
+              </a>
+            )}
+          </figcaption>
+        )}
+      </figure>
+    )}
+    <div class="prose" {...post.edit.content}>
+      <PortableText value={content} />
+    </div>
+  </article>
+  {others.length > 0 && (
+    <section class="frame listing border-t border-white/15">
+      <h2 class="section-title print mb-7">More articles</h2>
+      <div class="article-grid">
+        {others.map((item) => (
+          <Card post={item} />
+        ))}
+      </div>
+    </section>
+  )}
+</Site>

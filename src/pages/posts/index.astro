@@ -1,0 +1,6 @@
+---
+import { categories } from "../../lib/articles";
+import Archive from "../../components/Archive.astro";
+---
+
+<Archive terms={await categories()} />

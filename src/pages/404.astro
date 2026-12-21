@@ -1,0 +1,15 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+Astro.response.status = 404;
+---
+
+<Site title="Page not found" robots="noindex">
+  <div class="frame listing">
+    <p class="small-label text-accent mb-5">404</p>
+    <h1 class="display print mb-8">Page not found</h1>
+    <a class="action" href="/">
+      Back home <Icon name="right" />
+    </a>
+  </div>
+</Site>

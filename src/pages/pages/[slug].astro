@@ -1,0 +1,33 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Site from "../../layouts/Site.astro";
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("pages", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+const seo = getSeoMeta(entry, {
+  siteTitle: "Cureation",
+  siteUrl: Astro.url.origin,
+  path: Astro.url.pathname,
+});
+---
+
+<Site
+  title={entry.data.title}
+  description={seo.description}
+  image={seo.ogImage}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "pages", id: entry.data.id, slug }}
+>
+  <article class="frame listing max-w-3xl">
+    <h1 class="display print mb-10" {...entry.edit.title}>
+      {entry.data.title}
+    </h1>
+    <div class="prose" {...entry.edit.content}>
+      <PortableText value={entry.data.content} />
+    </div>
+  </article>
+</Site>

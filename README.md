@@ -1,0 +1,65 @@
+# Cureation
+
+An independent publication about The Cure. Astro renders the public pages from EmDash on each request. Tailwind CSS and local fonts provide the styling. The [staging Worker](https://cureation-v2.greenberry.workers.dev/) has no custom domain.
+
+## Edit the publication
+
+Use [owner setup](https://cureation-v2.greenberry.workers.dev/setup) with the private setup code for the first registration. Choose **Sample content** to start with the example publication. EmDash skips records that already exist. Register a passkey on a trusted device. For subsequent visits use [EmDash admin](https://cureation-v2.greenberry.workers.dev/_emdash/admin/).
+
+- **Articles** stores the headline, excerpt, featured image, body, categories and bylines. The first three illustrated articles among the seven most recent are featured. The lead story is omitted from the latest grid.
+- **Categories** controls the archive filters. The primary menu is editable separately in EmDash. Link a category to `/category/its-slug`.
+- **Pages** holds the About page and any other standalone pages. Each has a URL under `/pages/`.
+- **Search** uses the EmDash full-text index. Bookmarks store article titles and links in the reader’s browser. The RSS feed at `/rss.xml` includes the latest 20 published articles.
+
+The starter articles are examples. Review them before launch. Edit or remove them in EmDash. Changing `seed/seed.json` does not replace content in an existing database.
+
+## Run locally
+
+Use Node.js 24 and npm. From the project root run
+
+```sh
+npm ci
+npx emdash secrets generate --write .env
+npm run dev
+```
+
+Open the URL printed by Astro and visit `/_emdash/admin/`. Choose **Sample content** in the local setup wizard. EmDash offers a development login shortcut on localhost. Use the dev server on a trusted machine. The local Worker stores its own data under `.cloudflare/state`.
+
+```sh
+npm run typecheck
+npm run build
+npx cf deploy --prebuilt --dry-run
+npm run preview
+```
+
+Stop the dev server before previewing the build so only one simulator writes to the local database. If Astro started in the background, use `npx astro dev stop` or `npx astro preview stop`. To test the production setup form locally, set a private random `CUREATION_SETUP_KEY` in the local `.env` and use localhost.
+
+## Cloudflare deployment
+
+`cloudflare.config.ts` targets the **cureation-v2** Worker and its dedicated resources. `DB` is D1 for content, accounts and settings. `MEDIA` is a private R2 bucket for uploads. `SESSION` is Workers KV. The EmDash room binding enables collaborative editing. The cron trigger processes scheduled content every minute. The Astro adapter provides the static assets and Images bindings.
+
+Use a Cloudflare login with access to the intended account. After reviewing the target, run
+
+```sh
+npx cf auth login
+npm run deploy
+```
+
+Deployments are manual. A push to GitHub alone does not publish this site. To use another account, change the Worker and bucket names, replace the D1 and KV identifiers, and supply new secrets for that environment.
+
+### Secrets and first registration
+
+The deployed Worker uses two private secrets. Keep them out of source control and use separate values locally.
+
+- `EMDASH_ENCRYPTION_KEY` protects encrypted plugin settings. Back it up securely. Replacing it without following the EmDash key rotation procedure can make stored settings unreadable.
+- `CUREATION_SETUP_KEY` protects the initial wizard and its write endpoints. Entering it at `/setup` issues a signed, HTTP-only, 30-minute cookie. Without the secret the production wizard stays locked. EmDash closes registration when the first administrator finishes setup. The setup code cannot sign in to an existing account.
+
+For a new deployment, create an ignored secrets file with a unique EmDash key and a random setup code. Pass it to `npx cf deploy --prebuilt --secrets-file .env.production` after building. Keep both values private. For routine deployments to this Worker, preserve the existing secrets.
+
+### Moving to cureation.com
+
+Staging is publicly readable with search indexing discouraged. This project has no DNS routes or VPS migration scripts. Passkeys are tied to the hostname used for registration. Before changing hosts, arrange a working recovery method and follow [EmDash’s domain move guide](https://docs.emdashcms.com/guides/change-domain/). Test sign-in on the new domain before retiring the old hostname.
+
+## Credits
+
+The Cloudflare integration and seed structure are based on the MIT-licensed EmDash template. The site uses Anton and Inter from Fontsource. The seven photographs in `public/images/` are individually licensed under Creative Commons Attribution-ShareAlike. [Photo credits](src/lib/photos.json) lists each original, photographer and licence version. The site renders these at `/credits`. Retain the credits when reusing the photographs.

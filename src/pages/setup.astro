@@ -1,0 +1,49 @@
+---
+import { env } from "cloudflare:workers";
+import { cookieName, lifetime, matches, setupToken } from "../lib/setup";
+import Site from "../layouts/Site.astro";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const submitted = Astro.request.method === "POST";
+if (submitted) {
+  const body = await Astro.request.formData();
+  const code = body.get("key");
+  if (
+    env.CUREATION_SETUP_KEY &&
+    typeof code === "string" &&
+    matches(code, env.CUREATION_SETUP_KEY)
+  ) {
+    Astro.cookies.set(cookieName, setupToken(code), {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      path: "/",
+      maxAge: lifetime,
+    });
+    return Astro.redirect("/_emdash/admin/setup", 303);
+  }
+  Astro.response.status = 403;
+}
+---
+
+<Site title="Owner setup" robots="noindex,nofollow">
+  <section class="frame listing max-w-3xl">
+    <h1 class="display print">Owner setup</h1>
+    <p class="mt-6 text-muted">
+      Enter the private setup code to register Cureation’s first EmDash administrator.
+    </p>
+    <form method="post" class="grid gap-4 my-8 max-w-md">
+      <label for="key">Setup code</label>
+      <input
+        id="key"
+        class="min-w-0 p-3 border border-white/30 rounded-sm"
+        type="password"
+        name="key"
+        autocomplete="off"
+        required
+      />
+      {submitted && <p role="alert">That code was not accepted.</p>}
+      <button class="action justify-self-start">Continue to EmDash</button>
+    </form>
+  </section>
+</Site>

@@ -1,0 +1,47 @@
+---
+import type { Article } from "../lib/articles";
+import Icon from "./Icon.astro";
+interface Props {
+  post: Article;
+}
+const { post } = Astro.props;
+---
+
+<button
+  type="button"
+  class="icon bookmark"
+  aria-pressed="false"
+  aria-label="Save article"
+  title="Save article"
+  data-link={"/posts/" + post.id}
+  data-title={post.data.title}
+>
+  <Icon name="bookmark" size={20} />
+</button>
+<script>
+  import { savedArticles, setSaved } from "../lib/bookmarks";
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".bookmark");
+  function sync() {
+    const saved = savedArticles();
+    for (const button of buttons) {
+      const isSaved = saved.some((item) => item.link === button.dataset.link);
+      const label = isSaved ? "Remove from saved" : "Save article";
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.setAttribute("aria-pressed", String(isSaved));
+    }
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const link = button.dataset.link!;
+      const articles = savedArticles();
+      const others = articles.filter((a) => a.link !== link);
+      if (others.length === articles.length) others.unshift({ link, title: button.dataset.title! });
+      setSaved(others);
+      sync();
+    });
+  }
+  sync();
+  window.addEventListener("pageshow", sync);
+  window.addEventListener("storage", sync);
+</script>

@@ -1,0 +1,321 @@
+---
+import { Image } from "emdash/ui";
+import type { Article } from "../lib/articles";
+import Bookmark from "./Bookmark.astro";
+import Icon from "./Icon.astro";
+interface Props {
+  slides: Article[];
+}
+const { slides } = Astro.props;
+---
+
+<section class="hero" aria-roledescription="carousel" aria-label="Featured articles">
+  <div aria-live="polite">
+    {slides.map(({ id, data }, i) => (
+      <article
+        class="slide"
+        hidden={i !== 0}
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${slides.length}`}
+      >
+        <div class="hero-photo">
+          <Image
+            image={data.featured_image}
+            priority={i === 0}
+            sizes="(max-width: 760px) 100vw, 78vw"
+          />
+        </div>
+        <div class="frame relative">
+          <div class="intro">
+            <div class="eyebrow small-label">Featured story</div>
+            <h1 class:list={["display", "print", { long: data.title.length > 33 }]}>
+              <a href={"/posts/" + id}>{data.title}</a>
+            </h1>
+            {data.excerpt && <p class="summary">{data.excerpt}</p>}
+            <div class="flex items-center gap-3">
+              <a class="action" href={"/posts/" + id}>
+                Read article <Icon name="right" size={21} />
+              </a>
+              <Bookmark post={slides[i]} />
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  {slides.length > 1 && (
+    <div class="frame controls">
+      <div class="counter" aria-hidden="true">
+        <span data-number>01</span>
+        <span class="track">
+          <span style={`width:${100 / slides.length}%`}></span>
+        </span>
+        <span class="text-muted">{String(slides.length).padStart(2, "0")}</span>
+      </div>
+      <button class="icon" data-dir="-1" aria-label="Previous featured article">
+        <Icon name="left" />
+      </button>
+      <button class="icon" data-dir="1" aria-label="Next featured article">
+        <Icon name="right" />
+      </button>
+    </div>
+  )}
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero")!;
+  const slides = hero.querySelectorAll<HTMLElement>(".slide");
+  let current = 0;
+  function change(direction: number) {
+    if (slides.length < 2) return;
+    slides[current].hidden = true;
+    current = (current + direction + slides.length) % slides.length;
+    slides[current].hidden = false;
+    hero.querySelector("[data-number]")!.textContent = String(current + 1).padStart(2, "0");
+    hero.querySelector<HTMLElement>(".track span")!.style.transform =
+      "translateX(" + current * 100 + "%)";
+  }
+  for (const button of hero.querySelectorAll<HTMLButtonElement>("button[data-dir]")) {
+    button.addEventListener("click", () => change(Number(button.dataset.dir)));
+  }
+  let x = 0,
+    y = 0;
+  hero.addEventListener(
+    "touchstart",
+    (e) => {
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  hero.addEventListener(
+    "touchend",
+    (e) => {
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) change(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #09090a;
+    border-bottom: 1px solid #ffffff20;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url("/grain.svg");
+    opacity: 0.12;
+    mix-blend-mode: screen;
+  }
+  .slide:not([hidden]) {
+    display: flex;
+    align-items: center;
+    min-height: clamp(510px, 40vw, 660px);
+    padding: 4rem 0 4.5rem;
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 0 19%;
+    z-index: -1;
+    animation: appear 0.38s;
+  }
+  .hero-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% 37%;
+    filter: grayscale(1) contrast(1.16);
+  }
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #09090a 0%, #09090ae6 13%, #09090a95 33%, transparent 58%),
+      linear-gradient(0deg, #09090af5 0%, #09090a20 23%, transparent 46%);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.55;
+    }
+  }
+  .intro {
+    width: 54%;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    letter-spacing: 0.16em;
+    font-weight: 800;
+    font-size: 0.78rem;
+  }
+  .eyebrow::before {
+    content: "";
+    background: var(--color-accent);
+    width: 38px;
+    height: 3px;
+  }
+  h1 {
+    width: fit-content;
+    font-size: clamp(4.5rem, 6.45vw, 6.5rem);
+    line-height: 1.055;
+    letter-spacing: -0.012em;
+    margin: 1.3rem 0 0;
+    text-wrap: balance;
+  }
+  h1.long {
+    font-size: clamp(3.75rem, 5.25vw, 5.3rem);
+  }
+  .summary {
+    font-size: clamp(1rem, 1.26vw, 1.23rem);
+    line-height: 1.6;
+    margin-bottom: 1.85rem;
+    max-width: 29em;
+    color: #e0dfe0;
+    text-wrap: pretty;
+  }
+  h1 + .summary::before {
+    content: "";
+    display: block;
+    height: 21px;
+    margin: 0.25rem 0 1.05rem -0.2rem;
+    background: url("/stroke.svg") left center / 100% 100% no-repeat;
+    width: 92%;
+    transform: rotate(-1.3deg);
+  }
+  .intro :global(.bookmark) {
+    border-radius: 3px;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ffffff57;
+  }
+  .controls {
+    position: absolute;
+    inset: auto 0 2.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .controls button {
+    border-radius: 50%;
+    border: 1px solid #ffffff70;
+    width: 45px;
+    height: 45px;
+    pointer-events: auto;
+  }
+  .controls button:hover {
+    color: #101011;
+    background: var(--color-paper);
+  }
+  .counter {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-right: 0.9rem;
+    font-size: 0.81rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .track {
+    width: 95px;
+    height: 2px;
+    background: #ffffff47;
+  }
+  .track span {
+    display: block;
+    background: var(--color-accent);
+    height: 100%;
+    transition: transform 0.25s ease;
+  }
+  @media (max-width: 1050px) {
+    h1 {
+      font-size: 7vw;
+    }
+    h1.long {
+      font-size: 5.8vw;
+    }
+    .intro {
+      width: 58%;
+    }
+    .summary {
+      max-width: 26em;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero-photo {
+      inset: 0 0 auto;
+      height: min(91vw, 450px);
+    }
+    .hero-photo :global(img) {
+      object-position: 60% 28%;
+    }
+    .hero-photo::after {
+      background: linear-gradient(0deg, #09090a 0%, #09090ac9 16%, transparent 58%);
+    }
+    .slide:not([hidden]) {
+      min-height: 0;
+      padding: min(60vw, 310px) 0 2rem;
+    }
+    .intro {
+      width: 100%;
+    }
+    .eyebrow {
+      font-size: 0.69rem;
+      text-shadow: 0 1px 5px #000;
+      gap: 0.55rem;
+    }
+    .eyebrow::before {
+      width: 27px;
+    }
+    h1 {
+      margin-top: 0.9rem;
+      font-size: min(14vw, 4.6rem);
+      max-width: 6.2em;
+    }
+    h1.long {
+      font-size: min(9.8vw, 3.8rem);
+      max-width: 9em;
+    }
+    h1 + .summary::before {
+      width: min(72vw, 340px);
+      margin-bottom: 0.65rem;
+      height: 15px;
+    }
+    .summary {
+      font-size: 0.97rem;
+      margin-bottom: 1.45rem;
+      max-width: 31rem;
+    }
+    .controls {
+      bottom: 2rem;
+      gap: 0.5rem;
+    }
+    .controls button,
+    .intro :global(.bookmark) {
+      width: 46px;
+      height: 46px;
+    }
+    .counter {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .intro :global(.bookmark) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Site from "../layouts/Site.astro";
+import Card from "../components/Card.astro";
+import Featured from "../components/Featured.astro";
+import Icon from "../components/Icon.astro";
+import { articles } from "../lib/articles";
+const { entries } = await articles(7);
+const slides = entries.filter((post) => post.data.featured_image).slice(0, 3);
+const latest = entries.filter((post) => post !== slides[0]).slice(0, 6);
+---
+
+<Site image={slides[0]?.data.featured_image?.src}>
+  {slides.length > 0 && <Featured slides={slides} />}
+  {(!slides.length || latest.length > 0) && (
+    <section class="frame listing" aria-labelledby="latest">
+      <div class="flex justify-between items-center mb-7">
+        <h2 class="section-title print" id="latest">
+          Latest articles
+        </h2>
+        <a href="/posts" class="text-link small-label flex items-center gap-2">
+          View all{" "}
+          <span class="text-accent">
+            <Icon name="right" size={20} />
+          </span>
+        </a>
+      </div>
+      {!entries.length && <p class="text-muted">No articles have been published yet.</p>}
+      <div class="article-grid">
+        {latest.map((post) => (
+          <Card post={post} />
+        ))}
+      </div>
+    </section>
+  )}
+</Site>

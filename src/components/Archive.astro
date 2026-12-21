@@ -1,0 +1,59 @@
+---
+import type { TaxonomyTerm } from "emdash";
+import { articles } from "../lib/articles";
+import Site from "../layouts/Site.astro";
+import Card from "./Card.astro";
+import Icon from "./Icon.astro";
+interface Props {
+  category?: string;
+  terms: TaxonomyTerm[];
+}
+const { category, terms } = Astro.props;
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const term = terms.find((t) => t.slug === category);
+const { entries, nextCursor } = await articles(12, category, cursor);
+const title = term?.label ?? "Archive";
+---
+
+<Site title={title} description={term?.description}>
+  <section class="frame listing">
+    <h1 class="display print">{title}</h1>
+    {term?.description && <p class="mt-4 text-muted">{term.description}</p>}
+    <nav
+      aria-label="Article categories"
+      class="flex flex-wrap gap-y-3 gap-x-6 my-8 border-y border-white/15 py-4"
+    >
+      <a class:list={["text-link small-label", !term && "text-accent"]} href="/posts">
+        All articles
+      </a>
+      {terms.map((t) => (
+        <a
+          class:list={["text-link small-label", category === t.slug && "text-accent"]}
+          href={"/category/" + t.slug}
+        >
+          {t.label}
+        </a>
+      ))}
+    </nav>
+    <div class="article-grid">
+      {entries.map((post) => (
+        <Card post={post} />
+      ))}
+    </div>
+    {!entries.length && <p class="text-muted">No articles here yet.</p>}
+    {(cursor || nextCursor) && (
+      <nav class="mt-12 flex items-center gap-8" aria-label="More articles">
+        {cursor && (
+          <a class="small-label text-link" href={Astro.url.pathname}>
+            First page
+          </a>
+        )}
+        {nextCursor && (
+          <a class="action" href={"?cursor=" + encodeURIComponent(nextCursor)}>
+            Older articles <Icon name="right" />
+          </a>
+        )}
+      </nav>
+    )}
+  </section>
+</Site>

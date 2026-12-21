@@ -1,0 +1,54 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<Site title="Saved articles" robots="noindex">
+  <section class="frame listing max-w-4xl">
+    <h1 class="display print mb-4">Saved articles</h1>
+    <p class="text-muted mb-8">Bookmarks are stored in this browser.</p>
+    <div id="empty" hidden>
+      <p class="mb-6">Select the bookmark on an article to save it here.</p>
+      <a class="action" href="/posts">
+        Browse articles <Icon name="right" />
+      </a>
+    </div>
+    <noscript>Turn on JavaScript to use bookmarks.</noscript>
+    <ul id="saved"></ul>
+    <template id="row">
+      <li class="flex items-center justify-between gap-6 py-5 border-t border-white/20">
+        <a class="text-link grow font-bold text-xl"></a>
+        <button class="icon" aria-label="Remove from saved" title="Remove from saved">
+          <Icon name="close" />
+        </button>
+      </li>
+    </template>
+    <p role="status" class="sr-only"></p>
+  </section>
+</Site>
+<script>
+  import { savedArticles, setSaved } from "../lib/bookmarks";
+  const list = document.getElementById("saved")!;
+  const template = document.querySelector<HTMLTemplateElement>("#row")!;
+  function render() {
+    const saved = savedArticles();
+    document.getElementById("empty")!.hidden = saved.length > 0;
+    list.replaceChildren();
+    for (const item of saved) {
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      const link = row.querySelector("a")!;
+      link.href = item.link;
+      link.textContent = item.title;
+      row.querySelector("button")!.addEventListener("click", () => {
+        setSaved(savedArticles().filter((article) => article.link !== item.link));
+        render();
+        document.querySelector("[role=status]")!.textContent =
+          item.title + " removed from saved articles";
+      });
+      list.appendChild(row);
+    }
+  }
+  render();
+  window.addEventListener("storage", render);
+  window.addEventListener("pageshow", render);
+</script>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="247" height="58" viewBox="0 0 247 58" fill="#faf8f2">
+  <title>Cureation</title>
+  <defs>
+    <filter id="ink" x="-4%" y="-10%" width="108%" height="125%">
+      <feTurbulence baseFrequency="0.36 0.26" numOctaves="3" seed="23" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)" transform="rotate(-2 124 29)">
+    <path d="M32 13Q29 19 24 20L25 14Q14 19 10 38L11 43Q16 46 32 32L29 37Q31 40 14 51Q2 54 2 40Q3 23 19 10Q27 3 32 9ZM6 32L1 44L4 32L14 17Z"/>
+    <path d="M39 10L45 8L39 35L39 42Q45 40 53 24L60 5L66 8L58 34L56 49L51 48L50 40Q39 55 33 47Q28 43 33 26L37 12L37 23Z"/>
+    <path fill-rule="evenodd" d="M64 13Q82 5 88 10Q98 18 73 31L88 49L83 50L69 38L66 51L60 49L68 19L63 19ZM77 16L74 25Q89 15 83 15Z"/>
+    <path d="M94 12L116 9L111 15L103 16L99 26L112 24L110 30L98 32L96 42L111 38L107 45L88 49L87 43L91 33L87 32L89 28L93 27L96 18L91 18Z"/>
+    <path fill-rule="evenodd" d="M109 51L116 36L112 36L115 31L119 30L135 5L140 9L134 29L141 28L139 33L133 35L131 49L126 47L126 35L122 36L114 50ZM126 29L129 29L131 21Z"/>
+    <path d="M142 12L181 7L177 14L160 17L151 50L145 53L149 33L152 18L139 19Z"/>
+    <path d="M173 21L181 18L173 48L167 50L168 41L164 46Z"/>
+    <path fill-rule="evenodd" d="M202 10Q213 12 205 33Q191 60 181 49Q174 42 184 24Q191 10 202 10ZM199 17Q189 21 186 41L188 44Q197 40 201 21Z"/>
+    <path d="M207 49L213 26L210 31L218 11L224 12L226 36L237 7L244 4L230 49L224 51L218 29L211 50Z"/>
+    <path fill="#fa2541" d="M173 15L176 7L185 5L182 13Z"/>
+  </g>
+</svg>

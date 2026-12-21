@@ -1,0 +1,41 @@
+---
+import Site from "../layouts/Site.astro";
+import photos from "../lib/photos.json";
+---
+
+<Site title="Photo credits">
+  <section class="frame listing max-w-4xl">
+    <h1 class="display print mb-6">Photo credits</h1>
+    <p class="text-muted leading-relaxed mb-8">
+      These photographs come from Wikimedia Commons. We resized them for the web and use crops and
+      monochrome treatments in some layouts. Each adaptation shares the licence of its original.
+    </p>
+    <ul>
+      {photos.map((photo) => (
+        <li class="flex items-center gap-5 border-t border-white/20 py-5">
+          <img
+            class="w-20 sm:w-36 aspect-[4/3] object-cover"
+            loading="lazy"
+            src={photo.src}
+            alt=""
+          />
+          <div>
+            <a class="text-link font-semibold" href={photo.source}>
+              {photo.title}
+            </a>
+            <p class="text-muted mt-2 text-sm">
+              © {photo.author} ·{" "}
+              <a
+                class="text-link underline"
+                rel="license"
+                href={"https://creativecommons.org/licenses/by-sa/" + photo.version + "/"}
+              >
+                CC BY-SA {photo.version}
+              </a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Site>
