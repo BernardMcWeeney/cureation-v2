@@ -213,6 +213,223 @@
           "searchable": true
         }
       ]
+    },
+    {
+      "slug": "venues",
+      "label": "Venues",
+      "labelSingular": "Venue",
+      "urlPattern": "/venues/{slug}",
+      "group": "Live",
+      "sortOrder": 3,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Venue name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "city",
+          "label": "City",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "country",
+          "label": "Country",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "region",
+          "label": "State or region",
+          "type": "string"
+        },
+        {
+          "slug": "capacity",
+          "label": "Capacity",
+          "type": "integer"
+        },
+        {
+          "slug": "opened",
+          "label": "Year opened",
+          "type": "integer"
+        },
+        {
+          "slug": "description",
+          "label": "Venue notes",
+          "type": "text"
+        },
+        {
+          "slug": "website",
+          "label": "Official website",
+          "type": "url"
+        },
+        {
+          "slug": "wikipedia",
+          "label": "Wikipedia",
+          "type": "url"
+        },
+        {
+          "slug": "latitude",
+          "label": "Latitude",
+          "type": "number"
+        },
+        {
+          "slug": "longitude",
+          "label": "Longitude",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "slug": "tours",
+      "label": "Tours",
+      "labelSingular": "Tour",
+      "urlPattern": "/tours/{slug}",
+      "group": "Live",
+      "sortOrder": 2,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Tour name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "start_date",
+          "label": "Start (YYYY-MM-DD)",
+          "type": "string",
+          "validation": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        {
+          "slug": "end_date",
+          "label": "End (YYYY-MM-DD)",
+          "type": "string",
+          "validation": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        {
+          "slug": "album_slug",
+          "label": "Associated album slug",
+          "type": "string"
+        },
+        {
+          "slug": "description",
+          "label": "Tour notes",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "shows",
+      "label": "Shows",
+      "labelSingular": "Show",
+      "urlPattern": "/setlists/{slug}",
+      "group": "Live",
+      "sortOrder": 1,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Show title (city, venue or festival)",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "show_date",
+          "label": "Show date (YYYY-MM-DD)",
+          "type": "string",
+          "validation": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "required": true,
+          "indexed": true,
+          "searchable": true
+        },
+        {
+          "slug": "venue",
+          "label": "Venue",
+          "type": "reference",
+          "validation": {
+            "relation": "show_venue",
+            "relationSide": "parent",
+            "targetCollection": "venues",
+            "multiple": false
+          }
+        },
+        {
+          "slug": "tour",
+          "label": "Tour (optional)",
+          "type": "reference",
+          "validation": {
+            "relation": "show_tour",
+            "relationSide": "parent",
+            "targetCollection": "tours",
+            "multiple": false
+          }
+        },
+        {
+          "slug": "setlist",
+          "label": "Setlist · one song per line, [Encore 1] for a new section",
+          "type": "text"
+        },
+        {
+          "slug": "notes",
+          "label": "Show notes",
+          "type": "text"
+        },
+        {
+          "slug": "lineup",
+          "label": "Line-up",
+          "type": "text"
+        },
+        {
+          "slug": "support",
+          "label": "Support acts or festival bill",
+          "type": "text"
+        },
+        {
+          "slug": "soundcheck",
+          "label": "Soundcheck",
+          "type": "text"
+        },
+        {
+          "slug": "source_url",
+          "label": "Setlist source",
+          "type": "url"
+        },
+        {
+          "slug": "archive_url",
+          "label": "Concert archive",
+          "type": "url"
+        }
+      ]
     }
   ],
   "taxonomies": [
@@ -279,7 +496,7 @@
         {
           "type": "custom",
           "label": "Live",
-          "url": "/category/live"
+          "url": "/setlists"
         },
         {
           "type": "custom",
@@ -8504,6 +8721,127 @@
           "album": "4-13-dream"
         }
       }
+    ],
+    "venues": [
+      {
+        "id": "venue-331",
+        "slug": "troxy-london-united-kingdom",
+        "status": "published",
+        "data": {
+          "title": "Troxy",
+          "city": "London",
+          "country": "United Kingdom",
+          "region": "ENG"
+        }
+      },
+      {
+        "id": "venue-332",
+        "slug": "movistar-arena-bogota-colombia",
+        "status": "published",
+        "data": {
+          "title": "Movistar Arena",
+          "city": "Bogota",
+          "country": "Colombia"
+        }
+      },
+      {
+        "id": "venue-1046",
+        "slug": "grande-scene-saint-cloud",
+        "status": "published",
+        "data": {
+          "title": "Grande Scène · Saint-Cloud",
+          "city": "Saint-Cloud",
+          "country": "France",
+          "region": "Île-de-France"
+        }
+      }
+    ],
+    "tours": [
+      {
+        "id": "tour-97",
+        "slug": "shows-of-a-lost-world",
+        "status": "published",
+        "data": {
+          "title": "Shows of a Lost World",
+          "start_date": "2022-10-06",
+          "end_date": "2023-12-10",
+          "album_slug": "songs-of-a-lost-world"
+        }
+      },
+      {
+        "id": "tour-98",
+        "slug": "2026-european-summer-shows",
+        "status": "published",
+        "data": {
+          "title": "2026 European Summer Shows",
+          "start_date": "2026-06-05",
+          "end_date": "2026-08-30"
+        }
+      }
+    ],
+    "shows": [
+      {
+        "id": "show-749",
+        "slug": "2024-11-01-troxy-london-6b50da2a",
+        "status": "published",
+        "data": {
+          "title": "Troxy, London",
+          "show_date": "2024-11-01",
+          "venue": "$ref:venue-331",
+          "setlist": "More Alone | Intro\nAlone\nAnd Nothing Is Forever\nA Fragile Thing\nWarsong | live debut\nDrone:Nodrone | live debut\nI Can Never Say Goodbye\nAll I Ever Am | live debut\nEndsong\n\n[Set 2]\nPlainsong\nPictures of You\nHigh\nLovesong\nBurn\nFascination Street\nA Night Like This\nPush\nIn Between Days\nJust Like Heaven\nFrom the Edge of the Deep Green Sea\nDisintegration\n\n[Set 3]\nAt Night\nM\nSecrets | first time since 2011\nPlay for Today\nA Forest\n\n[Encore 1]\nLullaby\nThe Walk\nFriday I'm in Love\nClose to Me\nWhy Can't I Be You?\nBoys Don't Cry",
+          "notes": "\"Songs of a Lost World\" release show, livestreamed on YouTube. Perry Bamonte's last show with The Cure before his death on December 24th, 2025.",
+          "source_url": "https://www.setlist.fm/setlist/the-cure/2024/troxy-london-england-6b50da2a.html"
+        }
+      },
+      {
+        "id": "show-752",
+        "slug": "2023-12-10-movistar-arena-bogota-3bae2864",
+        "status": "published",
+        "data": {
+          "title": "Movistar Arena, Bogota",
+          "show_date": "2023-12-10",
+          "venue": "$ref:venue-332",
+          "tour": "$ref:tour-97",
+          "setlist": "Alone\nPictures of You\nHigh\nA Night Like This\nLovesong\nThe Last Day of Summer\nBurn\nFascination Street\nPush\nIn Between Days\nJust Like Heaven\nAt Night\nCharlotte Sometimes\nPlay for Today\nA Forest\nShake Dog Shake\nFrom the Edge of the Deep Green Sea\nEndsong\n\n[Encore 1]\nIt Can Never Be the Same\nWant\nPlainsong\nDisintegration\n\n[Encore 2]\nLullaby\nThe Walk\nFriday I'm in Love\nClose to Me\nWhy Can't I Be You?\nBoys Don't Cry",
+          "lineup": "Robert Smith, Simon Gallup, Jason Cooper, Reeves Gabrels, Perry Bamonte, Mike Lord",
+          "source_url": "https://www.setlist.fm/setlist/the-cure/2023/movistar-arena-bogota-colombia-3bae2864.html"
+        }
+      },
+      {
+        "id": "show-2436",
+        "slug": "rock-en-seine-2026-saint-cloud-2026-08-30",
+        "status": "published",
+        "data": {
+          "title": "Grande Scène, Saint-Cloud",
+          "show_date": "2026-08-30",
+          "venue": "$ref:venue-1046",
+          "tour": "$ref:tour-98",
+          "setlist": "Alone\nPictures of You\nHigh\nLovesong\nBurn\nFascination Street\nNever Enough\nalt.end\nPush\nIn Between Days\nJust Like Heaven\nThe Last Day of Summer\nThree Imaginary Boys\nA Night Like This | With Gabriel Cooper on Sax\nSecrets\nPlay for Today\nA Forest\nFrom the Edge of the Deep Green Sea\nEndsong\n\n[Encore 1]\nLullaby\nWrong Number\nThe Walk\nMint Car\nThe Lovecats\nLet's Go to Bed\nFriday I'm in Love\nClose to Me\nWhy Can't I Be You?\nBoys Don't Cry",
+          "notes": "2026 festival appearance announced on The Cure's official shows page."
+        }
+      }
     ]
-  }
+  },
+  "relations": [
+    {
+      "slug": "show_venue",
+      "parentCollection": "shows",
+      "childCollection": "venues",
+      "parentLabel": "Shows",
+      "childLabel": "Venues",
+      "parentLabelSingular": "Show",
+      "childLabelSingular": "Venue",
+      "maxChildrenPerParent": 1
+    },
+    {
+      "slug": "show_tour",
+      "parentCollection": "shows",
+      "childCollection": "tours",
+      "parentLabel": "Shows",
+      "childLabel": "Tours",
+      "parentLabelSingular": "Show",
+      "childLabelSingular": "Tour",
+      "maxChildrenPerParent": 1
+    }
+  ]
 }

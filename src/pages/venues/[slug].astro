@@ -1,0 +1,107 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Site from "../../layouts/Site.astro";
+import Icon from "../../components/Icon.astro";
+import LiveDetail from "../../components/live/LiveDetail.astro";
+import RelatedShows from "../../components/live/RelatedShows.astro";
+import { venueTitle, safeWebsite } from "../../lib/setlist";
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("venues", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+const venue = entry.data;
+const title = venueTitle(venue.title, venue.city);
+const location = venue.city + ", " + venue.country;
+const { latitude, longitude } = venue;
+const map =
+  latitude != null && longitude != null
+    ? "https://www.openstreetmap.org/?mlat=" +
+      latitude +
+      "&mlon=" +
+      longitude +
+      "#map=16/" +
+      latitude +
+      "/" +
+      longitude
+    : undefined;
+const links = [
+  { href: map, label: "View map" },
+  { href: safeWebsite(venue.website), label: "Venue website" },
+  { href: safeWebsite(venue.wikipedia), label: "Wikipedia" },
+].filter((v) => v.href);
+---
+
+<Site
+  title={title + " · " + location}
+  description={"The Cure’s concert dates and setlists at " + title + " in " + location + "."}
+  content={{ collection: "venues", id: venue.id, slug }}
+>
+  <LiveDetail type="venues" title={title} subtitle={location} edit={entry.edit.title}>
+    <div slot="context">
+      {venue.description && (
+        <p class="mt-5 max-w-2xl text-lg whitespace-pre-line" {...entry.edit.description}>
+          {venue.description}
+        </p>
+      )}
+      {(!!venue.capacity || !!venue.opened || links.length > 0) && (
+        <div class="facts">
+          {!!venue.capacity && (
+            <span>
+              Capacity <b>{venue.capacity.toLocaleString("en-GB")}</b>
+            </span>
+          )}
+          {!!venue.opened && (
+            <span>
+              Opened <b>{venue.opened}</b>
+            </span>
+          )}
+          {links.map((link) => (
+            <a href={link.href} rel="external noopener" class="text-link">
+              {link.label}
+              <Icon name="open" size={16} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+    <RelatedShows context="venue" slug={slug} />
+  </LiveDetail>
+</Site>
+<style>
+  .facts,
+  .facts a,
+  .facts span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .facts {
+    gap: 0 1.8rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 580;
+  }
+  .facts a,
+  .facts span {
+    min-height: 44px;
+  }
+  .facts span {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .facts b {
+    font-weight: 650;
+    color: var(--color-paper);
+  }
+  .facts :global(svg) {
+    color: #ff5269;
+  }
+  @media (max-width: 680px) {
+    .facts {
+      font-size: 0.85rem;
+      gap: 0 1.25rem;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 import { decodeSlug, getEmDashEntry } from "emdash";
 import Site from "../../layouts/Site.astro";
 import Icon from "../../components/Icon.astro";
-import liveDates from "../../lib/song-debuts.json";
+import { performances } from "../../lib/live";
 import { dateLabel, getRecord, lyricsSections, pad, releaseUrl, songsFor } from "../../lib/music";
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -10,7 +10,8 @@ const { entry, error } = await getEmDashEntry("songs", slug);
 if (error) throw error;
 if (!entry) return Astro.rewrite("/404");
 const { title, lyrics, instrumental, album, writer, composer } = entry.data;
-const record = album ? (await getRecord(album))?.data : null;
+const [release, live] = await Promise.all([album ? getRecord(album) : null, performances(title)]);
+const record = release?.data;
 const tracks = record?.tracks ?? [];
 const index = tracks.findIndex((t) => t.song === slug);
 const track = tracks[index];
@@ -18,9 +19,7 @@ const neighbours = index < 0 ? [] : [tracks[index - 1], tracks[index + 1]];
 const linked = await songsFor(neighbours.filter(Boolean));
 const back = record ? releaseUrl(record) : "/songs";
 const sections = lyrics ? lyricsSections(lyrics) : [];
-const firstLiveDate = Object.hasOwn(liveDates, slug)
-  ? liveDates[slug as keyof typeof liveDates]
-  : undefined;
+const firstLiveDate = live?.first;
 const credit = writer && composer === writer ? "Written and composed by" : "Written by";
 ---
 
@@ -124,6 +123,14 @@ const credit = writer && composer === writer ? "Written and composed by" : "Writ
                 <dt class="small-label">First live date in the Cureation archive</dt>
                 <dd>
                   <time datetime={firstLiveDate}>{dateLabel(firstLiveDate)}</time>
+                  <a
+                    class="text-link flex items-center gap-2 min-h-11 w-fit font-semibold"
+                    href={"/setlists?song=" + encodeURIComponent(title)}
+                  >
+                    View {live.shows.toLocaleString("en-GB")} {live.shows === 1 ? "show" : "shows"}{" "}
+                    with this song
+                    <Icon name="right" size={18} />
+                  </a>
                 </dd>
               </div>
             )}

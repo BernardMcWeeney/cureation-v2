@@ -1,14 +1,37 @@
 ---
-import { search, SearchUnavailableError, type SearchResponse } from "emdash";
+import { getEmDashCollection, search, SearchUnavailableError, type SearchResponse } from "emdash";
 import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
+import { dateLabel } from "../lib/music";
+const collections: Record<string, [string, string]> = {
+  posts: ["Article", "/posts/"],
+  releases: ["Release", "/discography/"],
+  songs: ["Song", "/songs/"],
+  venues: ["Venue", "/venues/"],
+  tours: ["Tour", "/tours/"],
+  shows: ["Show", "/setlists/"],
+};
+const dates = new Map<string, string>();
 const q = (Astro.url.searchParams.get("q") || "").trim().slice(0, 160);
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 let result: SearchResponse = { items: [] };
 let unavailable = false;
 if (q) {
   try {
-    result = await search(q, { collections: ["posts", "releases", "songs"], limit: 20, cursor });
+    result = await search(q, { collections: Object.keys(collections), limit: 20, cursor });
+    // The same band can play the same venue on many dates.
+    const shows = result.items.flatMap((item) =>
+      item.collection === "shows" && item.slug ? [item.slug] : [],
+    );
+    if (shows.length) {
+      const { entries, error } = await getEmDashCollection("shows", {
+        where: { slug: shows },
+        limit: shows.length,
+      });
+      if (error) throw error;
+      for (const { data } of entries)
+        if (data.slug) dates.set(data.slug, dateLabel(data.show_date));
+    }
   } catch (e) {
     if (!(e instanceof SearchUnavailableError)) throw e;
     unavailable = true;
@@ -23,8 +46,8 @@ if (q) {
       <input
         class="min-w-0 flex-1 border border-white/30 bg-white/5 px-4 rounded-sm"
         type="search"
-        aria-label="Search articles and music"
-        placeholder="Search songs, albums and stories"
+        aria-label="Search articles, music and live shows"
+        placeholder="Music, articles and live shows"
         value={q}
         name="q"
         maxlength="160"
@@ -51,21 +74,15 @@ if (q) {
               <li class="border-t border-white/20">
                 <a
                   class="text-link flex items-center justify-between gap-5 py-5 text-lg sm:text-2xl font-bold"
-                  href={
-                    (item.collection === "releases"
-                      ? "/discography/"
-                      : item.collection === "songs"
-                        ? "/songs/"
-                        : "/posts/") + (item.slug || item.id)
-                  }
+                  href={collections[item.collection][1] + (item.slug || item.id)}
                 >
                   <span>
                     <span class="small-label text-muted block mb-1">
-                      {item.collection === "songs"
-                        ? "Song"
-                        : item.collection === "releases"
-                          ? "Release"
-                          : "Article"}
+                      {collections[item.collection][0]}
+                      {item.collection === "shows" &&
+                        item.slug &&
+                        dates.has(item.slug) &&
+                        " · " + dates.get(item.slug)}
                     </span>
                     {item.title || item.slug}
                   </span>
@@ -87,13 +104,13 @@ if (q) {
         </div>
       ) : (
         <p class="break-words">
-          No results found for “{q}”. Try another song, album or band member.
+          No results found for “{q}”. Try another song, album, venue or city.
         </p>
       )
     ) : (
       <p class="text-muted flex flex-wrap gap-x-4 gap-y-2">
         Try{" "}
-        {["Disintegration", "Simon Gallup", "A Forest"].map((term) => (
+        {["Disintegration", "Simon Gallup", "A Forest", "Wembley"].map((term) => (
           <a
             class="text-link text-paper underline underline-offset-4"
             href={"?q=" + encodeURIComponent(term)}

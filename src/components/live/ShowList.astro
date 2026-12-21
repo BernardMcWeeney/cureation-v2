@@ -1,0 +1,186 @@
+---
+import type { ShowRow } from "../../lib/live";
+import { parseSetlist, venueTitle } from "../../lib/setlist";
+import Icon from "../Icon.astro";
+interface Props {
+  items: ShowRow[];
+  context?: "tour" | "venue";
+}
+const { items, context } = Astro.props;
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+---
+
+<ol class="show-list">
+  {items.map((show) => {
+    const { count } = parseSetlist(show.setlist);
+    const [year, month, day] = show.show_date.split("-");
+    const venue = show.venue && show.city ? venueTitle(show.venue, show.city) : null;
+    const label = show.city ? show.city + ", " + show.country : show.title;
+    const event =
+      show.city && show.title.endsWith(", " + show.city)
+        ? show.title.slice(0, -show.city.length - 2)
+        : show.title;
+    const knownTitle = event === venue || !show.city || event === show.city;
+    return (
+      <li>
+        <a href={"/setlists/" + show.slug} class="gig">
+          <time datetime={show.show_date}>
+            <span>{day}</span>
+            <span>
+              {months[Number(month) - 1]}
+              <small>{year}</small>
+            </span>
+          </time>
+          <span class="place">
+            <strong>{context === "venue" ? show.tour || label : label}</strong>
+            <span>
+              {context === "venue" ? (!knownTitle ? event : venue) : knownTitle ? venue : event}
+            </span>
+          </span>
+          {!context && <span class="tour-name">{show.tour || "—"}</span>}
+          <span class:list={["songs-count", !count && "pending"]}>
+            {count ? count + " " + (count === 1 ? "song" : "songs") : "No setlist"}
+          </span>
+          <span class="open">
+            <Icon name="right" size={20} />
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+<style>
+  .show-list {
+    border-bottom: 1px solid #ffffff24;
+  }
+  .gig {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.6rem);
+    padding: 1.35rem 0.35rem;
+    border-top: 1px solid #ffffff24;
+    transition: background 0.2s;
+  }
+  time {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 8.7rem;
+    border-right: 1px solid #ffffff29;
+  }
+  time > span:first-child {
+    font: 400 2.45rem/1 var(--font-display);
+    width: 1.12em;
+  }
+  time > span + span {
+    font-size: 0.76rem;
+    line-height: 1.25;
+    color: #ff5269;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  time small {
+    display: block;
+    font-weight: 550;
+    letter-spacing: 0.035em;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    margin-top: 0.25rem;
+  }
+  .place {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.28rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .place strong {
+    font-size: clamp(1.05rem, 1.44vw, 1.35rem);
+    letter-spacing: -0.03em;
+    transition: color 0.18s;
+  }
+  .place span,
+  .tour-name {
+    color: #b6b5b8;
+    font-size: 0.94rem;
+  }
+  .tour-name {
+    flex: 0 0 25%;
+  }
+  .songs-count {
+    font-size: 0.86rem;
+    font-weight: 570;
+    white-space: nowrap;
+    min-width: 5.2rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .songs-count.pending {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .open {
+    color: #ff4058;
+    flex: none;
+    transition: transform 0.18s;
+  }
+  .gig:hover .open {
+    transform: translateX(4px);
+  }
+  .gig:hover strong {
+    color: #ff5269;
+  }
+  @media (max-width: 900px) {
+    time {
+      min-width: 7rem;
+    }
+    .tour-name {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .gig {
+      gap: 0.65rem;
+      padding: 1.05rem 0;
+    }
+    time {
+      min-width: 3.5rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.25rem;
+      text-align: center;
+      padding-right: 0.7rem;
+    }
+    time > span:first-child {
+      font-size: 1.75rem;
+      width: auto;
+    }
+    time > span + span {
+      font-size: 0.64rem;
+    }
+    time small {
+      font-size: 0.68rem;
+      margin-top: 0.12rem;
+    }
+    .place strong {
+      font-size: 1rem;
+    }
+    .place span {
+      font-size: 0.8rem;
+    }
+    .songs-count {
+      font-size: 0.75rem;
+      min-width: 0;
+    }
+    .open :global(svg) {
+      width: 16px;
+    }
+  }
+  @media (max-width: 360px) {
+    .open {
+      display: none;
+    }
+  }
+</style>

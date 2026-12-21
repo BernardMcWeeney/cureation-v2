@@ -1,0 +1,91 @@
+---
+import { pageHref } from "../../lib/live";
+import Icon from "../Icon.astro";
+interface Props {
+  page: number;
+  pages: number;
+}
+const { page, pages } = Astro.props;
+const href = (index: number) => pageHref(Astro.url, index);
+const numbers = Array.from(new Set([1, page - 1, page, page + 1, pages]))
+  .filter((n) => n > 0 && n <= pages)
+  .sort((a, b) => a - b);
+---
+
+{pages > 1 && (
+  <nav class="pagination" aria-label="Archive pages">
+    {page > 1 && (
+      <a class="step" href={href(page - 1)} rel="prev" aria-label="Previous page">
+        <Icon name="left" size={19} />
+      </a>
+    )}
+    {numbers.map((n, i) => (
+      <>
+        {i > 0 && n > numbers[i - 1] + 1 && <span aria-hidden="true">…</span>}
+        <a
+          class="number"
+          href={href(n)}
+          aria-label={"Page " + n}
+          aria-current={page === n ? "page" : undefined}
+        >
+          {n}
+        </a>
+      </>
+    ))}
+    <span class="short">
+      {page} of {pages}
+    </span>
+    {page < pages && (
+      <a class="step" href={href(page + 1)} rel="next" aria-label="Next page">
+        <Icon name="right" size={19} />
+      </a>
+    )}
+  </nav>
+)}
+<style>
+  .pagination {
+    display: flex;
+    gap: 0.42rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    font-size: 0.88rem;
+    font-weight: 640;
+  }
+  .pagination a {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 3px;
+  }
+  .pagination a:hover,
+  .step {
+    background: #ffffff12;
+  }
+  .pagination a[aria-current] {
+    background: #de1131;
+    color: white;
+  }
+  .step:hover {
+    color: #ff5269;
+  }
+  .pagination span {
+    color: var(--color-muted);
+  }
+  .short {
+    display: none;
+  }
+  @media (max-width: 480px) {
+    .pagination {
+      gap: 1.25rem;
+    }
+    .pagination .number,
+    .pagination span {
+      display: none;
+    }
+    .pagination .short {
+      display: inline;
+    }
+  }
+</style>

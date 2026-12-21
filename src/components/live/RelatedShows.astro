@@ -1,0 +1,38 @@
+---
+import { filters, showList } from "../../lib/live";
+import Pager from "./Pager.astro";
+import ShowList from "./ShowList.astro";
+interface Props {
+  context: "venue" | "tour";
+  slug: string;
+}
+const { context, slug } = Astro.props;
+const { items, count, page, pages } = await showList(filters(Astro.url, "setlists"), {
+  [context]: slug,
+});
+---
+
+<section id="results" aria-labelledby="shows">
+  <h2 class="section-title print" id="shows">
+    {count.toLocaleString("en-GB")} {count === 1 ? "show" : "shows"}
+  </h2>
+  {items.length ? (
+    <ShowList context={context} items={items} />
+  ) : count ? (
+    <a class="text-link underline" href={Astro.url.pathname}>
+      Back to the first page
+    </a>
+  ) : (
+    <p class="text-muted">No shows have been linked to this {context} yet.</p>
+  )}
+  {items.length > 0 && <Pager page={page} pages={pages} />}
+</section>
+<style>
+  #results {
+    scroll-margin-top: 2rem;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+    margin-bottom: 1.55rem;
+  }
+</style>

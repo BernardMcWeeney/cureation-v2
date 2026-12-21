@@ -1,0 +1,650 @@
+---
+import Site from "../../layouts/Site.astro";
+import Icon from "../Icon.astro";
+import ShowList from "./ShowList.astro";
+import Pager from "./Pager.astro";
+import { filters, overview, showList, tourList, venueList, type ArchiveType } from "../../lib/live";
+import { venueTitle } from "../../lib/setlist";
+interface Props {
+  type: ArchiveType;
+}
+const { type } = Astro.props;
+const tabs = { setlists: "Shows & setlists", tours: "Tours", venues: "Venues" };
+const isShows = type === "setlists",
+  isTours = type === "tours";
+const f = filters(Astro.url, type);
+const [stats, results] = await Promise.all([
+  overview(),
+  isShows ? showList(f) : isTours ? tourList(f) : venueList(f),
+]);
+const { items, count, page, pages, size } = results;
+const first = (page - 1) * size + 1;
+const decades = Array.from(new Set(stats.years.map((y) => y.slice(0, 3) + "0")));
+const noun = isShows ? "show" : isTours ? "tour" : "venue";
+const fmt = (n: number) => n.toLocaleString("en-GB");
+const earliest = stats.first_show?.slice(0, 4);
+const latest = stats.last_show?.slice(0, 4);
+const sorting =
+  type === "venues"
+    ? [
+        ["most", "Most shows"],
+        ["name", "Venue A–Z"],
+        ["city", "City A–Z"],
+      ]
+    : [
+        ["newest", "Newest first"],
+        ["oldest", "Oldest first"],
+        ...(isTours ? [["most", "Most shows"]] : []),
+      ];
+const filtered = f.song || f.q || f.country || f.year || f.decade || f.recorded;
+const base = "/" + type;
+const withoutSong = new URL(Astro.url);
+withoutSong.searchParams.delete("song");
+withoutSong.searchParams.delete("page");
+---
+
+<Site
+  title={tabs[type] + " · Live archive"}
+  description="Explore The Cure’s live history by show, setlist, tour and venue."
+  image="/images/frequency.webp"
+>
+  <header class="live-banner">
+    <img class="stage" src="/images/frequency.webp" alt="" fetchpriority="high" />
+    <div class="frame">
+      <p class="kicker small-label">The Cure {earliest && " · " + earliest + "–" + latest}</p>
+      <h1 class="display print">Live archive</h1>
+      <p class="figures">
+        <span>
+          <b>{fmt(stats.shows)}</b> shows
+        </span>
+        <span>
+          <b>{stats.tours}</b> tours
+        </span>
+        <span>
+          <b>{fmt(stats.venues)}</b> venues
+        </span>
+        <span>
+          <b>{stats.countries.length}</b> countries
+        </span>
+      </p>
+    </div>
+  </header>
+  <div class="frame live">
+    <nav class="tabs" aria-label="Live archive">
+      {Object.entries(tabs).map(([key, title]) => (
+        <a href={"/" + key} class="small-label" aria-current={key === type ? "page" : undefined}>
+          {title}
+        </a>
+      ))}
+      <a class="small-label" href="/tours/map">
+        <span class="hidden sm:inline">Tour&nbsp;</span>Map
+      </a>
+      <a class="small-label" href="/category/live">
+        Live articles
+      </a>
+    </nav>
+    <form
+      method="get"
+      action={base + "#results"}
+      class="filters"
+      role="search"
+      aria-label={"Find " + noun + "s"}
+    >
+      {f.song && <input type="hidden" name="song" value={f.song} />}
+      <label class="find">
+        <span class="sr-only">Search {noun}s</span>
+        <Icon name="search" size={20} />
+        <input
+          type="search"
+          name="q"
+          value={f.q}
+          maxlength="100"
+          placeholder={
+            isShows ? "City, venue, tour or song" : isTours ? "Search tours" : "Venue or city"
+          }
+        />
+      </label>
+      {isShows && (
+        <select name="year" aria-label="Year">
+          <option value="">All years</option>
+          {stats.years.map((year) => (
+            <option selected={f.year === year}>{year}</option>
+          ))}
+        </select>
+      )}
+      {isTours ? (
+        <select name="decade" aria-label="Decade">
+          <option value="">All decades</option>
+          {decades.map((d) => (
+            <option value={d} selected={f.decade === d}>
+              {d}s
+            </option>
+          ))}
+        </select>
+      ) : (
+        <select name="country" aria-label="Country">
+          <option value="">All countries</option>
+          {stats.countries.map((country) => (
+            <option selected={country === f.country}>{country}</option>
+          ))}
+        </select>
+      )}
+      <select class="sort" name="sort" aria-label="Sort order">
+        {sorting.map(([key, label]) => (
+          <option value={key} selected={f.sort === key}>
+            {label}
+          </option>
+        ))}
+      </select>
+      <button type="submit" class="action">
+        Search <Icon name="right" size={18} />
+      </button>
+      {isShows && (
+        <label class="recorded">
+          <input type="checkbox" name="with" value="setlists" checked={f.recorded} />
+          With setlists
+        </label>
+      )}
+    </form>
+    <section id="results" aria-labelledby="counter">
+      {f.song && (
+        <a
+          class="chosen text-link"
+          aria-label={"Remove song filter for " + f.song}
+          href={base + withoutSong.search + "#results"}
+        >
+          Performances of “{f.song}”<Icon name="close" size={16} />
+        </a>
+      )}
+      <div class="toolbar">
+        <h2 class="small-label text-muted" id="counter">
+          {items.length && count > size
+            ? fmt(first) + "–" + fmt(first + items.length - 1) + " of "
+            : ""}
+          {fmt(count)} {noun}
+          {count !== 1 ? "s" : ""}
+        </h2>
+        {(filtered || f.sort || page > 1) && (
+          <a href={base} class="clear small-label text-link">
+            <Icon name="close" size={15} /> Reset
+          </a>
+        )}
+      </div>
+      {isShows ? (
+        <ShowList items={items as Awaited<ReturnType<typeof showList>>["items"]} />
+      ) : isTours ? (
+        <ul class="directory">
+          {(items as Awaited<ReturnType<typeof tourList>>["items"]).map((t) => (
+            <li>
+              <a href={"/tours/" + t.slug}>
+                <span class="stamp">{t.start_date?.slice(0, 4) || "—"}</span>
+                <span class="primary-info">
+                  <strong>{t.title}</strong>
+                  <span>
+                    {t.countries} {t.countries === 1 ? "country" : "countries"}
+                  </span>
+                </span>
+                <span class="total">
+                  {t.shows} {t.shows === 1 ? "show" : "shows"}
+                </span>
+                <Icon name="right" size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul class="directory">
+          {(items as Awaited<ReturnType<typeof venueList>>["items"]).map((v) => (
+            <li>
+              <a href={"/venues/" + v.slug}>
+                <span class="primary-info">
+                  <strong>{venueTitle(v.title, v.city)}</strong>
+                  <span>
+                    {v.city}, {v.country}
+                  </span>
+                </span>
+                <span class="period">
+                  {v.first_show?.slice(0, 4)}
+                  {v.last_show?.slice(0, 4) !== v.first_show?.slice(0, 4)
+                    ? "–" + v.last_show?.slice(0, 4)
+                    : ""}
+                </span>
+                <span class="total">
+                  {v.shows} {v.shows === 1 ? "show" : "shows"}
+                </span>
+                <Icon name="right" size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!items.length && (
+        <div class="empty">
+          <p>
+            {page > 1
+              ? "There are no more results on this page."
+              : "No matches. Try a different search or clear the filters."}
+          </p>
+          <a class="text-link underline" href={base}>
+            View all {noun}s
+          </a>
+        </div>
+      )}
+      {!!items.length && <Pager page={page} pages={pages} />}
+    </section>
+  </div>
+</Site>
+<script>
+  const form = document.querySelector<HTMLFormElement>("form.filters")!;
+  for (const field of form.querySelectorAll("select, input[type=checkbox]")) {
+    field.addEventListener("change", () => form.requestSubmit());
+  }
+  form.addEventListener("formdata", (event) => {
+    for (const [key, value] of Array.from(event.formData.entries())) {
+      if (
+        !value ||
+        (key === "sort" &&
+          value === form.querySelector("select.sort option")?.getAttribute("value"))
+      )
+        event.formData.delete(key);
+    }
+  });
+</script>
+<style>
+  .live-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #09090a;
+    border-bottom: 1px solid #ffffff20;
+  }
+  .stage {
+    position: absolute;
+    inset: 0 0 0 auto;
+    height: 100%;
+    width: 67%;
+    object-fit: cover;
+    object-position: 50% 32%;
+    filter: brightness(1.38) saturate(0.95);
+    z-index: -3;
+  }
+  .live-banner:before,
+  .live-banner:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .live-banner:before {
+    background: linear-gradient(90deg, transparent 35%, #d5001c18);
+    z-index: -2;
+  }
+  .live-banner:after {
+    background:
+      linear-gradient(90deg, #09090a 32%, #09090ad9 41%, #09090a00 72%),
+      linear-gradient(0deg, #09090a9e, transparent 58%);
+  }
+  .live-banner .frame {
+    padding-block: clamp(2rem, 3.8vw, 4rem);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    letter-spacing: 0.14em;
+  }
+  .kicker:before {
+    content: "";
+    width: 34px;
+    height: 3px;
+    background: var(--color-accent);
+  }
+  h1 {
+    margin: 0.92rem 0 1.15rem;
+    font-size: clamp(3.2rem, 6.45vw, 6.4rem);
+  }
+  .figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    color: #dbdadd;
+    font-size: 0.95rem;
+  }
+  .figures span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+  .figures b {
+    font-weight: 720;
+    color: var(--color-paper);
+  }
+  .figures span + span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: var(--color-accent);
+    margin-right: 0.63rem;
+    border-radius: 50%;
+  }
+  .live {
+    padding-bottom: 5rem;
+  }
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.45rem, 3vw, 3rem);
+    border-bottom: 1px solid #ffffff26;
+  }
+  .tabs a {
+    position: relative;
+    display: flex;
+    min-height: 65px;
+    align-items: center;
+    color: #b8b7bc;
+  }
+  .tabs a:hover,
+  .tabs a[aria-current] {
+    color: var(--color-paper);
+  }
+  .tabs a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    background: var(--color-accent);
+    height: 3px;
+  }
+  .filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 2rem 0 0.4rem;
+  }
+  .find,
+  select {
+    border: 1px solid #ffffff47;
+    background: #ffffff05;
+    border-radius: 3px;
+    min-height: 50px;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+  }
+  .find {
+    flex: 1;
+    min-width: 210px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #aeacb0;
+  }
+  .find:focus-within {
+    outline: 2px solid #ff6479;
+    outline-offset: 3px;
+  }
+  .find input {
+    width: 100%;
+    min-width: 0;
+    outline: none;
+    color: var(--color-paper);
+  }
+  .find :global(svg) {
+    flex: none;
+  }
+  .find input::placeholder {
+    color: #aeacb0;
+  }
+  select {
+    max-width: 19%;
+    cursor: pointer;
+    padding-right: 0.7rem;
+  }
+  select option {
+    background: #171719;
+  }
+  .recorded {
+    width: 100%;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .recorded input {
+    width: 17px;
+    height: 17px;
+    accent-color: #e01636;
+  }
+  .chosen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.7rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #ffffff40;
+    font-weight: 600;
+    background: #ffffff0b;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    border-radius: 3px;
+  }
+  .chosen :global(svg) {
+    flex: none;
+    color: #ff5269;
+  }
+  .toolbar {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    justify-content: space-between;
+  }
+  .clear {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 44px;
+    font-size: 0.7rem;
+    color: #ff5269;
+  }
+  #results {
+    scroll-margin-top: 14rem;
+  }
+  .directory {
+    border-bottom: 1px solid #ffffff29;
+  }
+  .directory li a {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 3vw, 3.5rem);
+    padding: 1.28rem 0.4rem;
+    border-top: 1px solid #ffffff29;
+  }
+  .stamp {
+    font: 400 2rem/1.1 var(--font-display);
+    width: 6.25rem;
+    border-right: 1px solid #ffffff30;
+  }
+  .primary-info {
+    min-width: 0;
+    display: grid;
+    gap: 0.3rem;
+    flex: 1;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+  .primary-info strong {
+    font-size: clamp(1.08rem, 1.43vw, 1.32rem);
+    letter-spacing: -0.025em;
+  }
+  .primary-info span,
+  .period {
+    color: #b6b5b8;
+    font-size: 0.94rem;
+  }
+  .period {
+    min-width: 8rem;
+  }
+  .total {
+    min-width: 6rem;
+    text-align: right;
+    font-size: 0.9rem;
+    font-weight: 580;
+  }
+  .directory a:hover strong,
+  .directory :global(svg) {
+    color: #ff5269;
+  }
+  .empty {
+    padding: 2.5rem 0;
+    line-height: 2;
+    border-top: 1px solid #ffffff26;
+  }
+  @media (min-width: 1220px) {
+    .recorded {
+      order: 1;
+      width: auto;
+      padding-inline: 0.45rem;
+    }
+    .filters button {
+      order: 2;
+    }
+    select {
+      max-width: 16%;
+    }
+  }
+  @media (max-width: 965px) {
+    .stage {
+      width: 73%;
+    }
+    .live-banner:after {
+      background:
+        linear-gradient(90deg, #09090a 26%, #09090a00 85%),
+        linear-gradient(0deg, #09090aa8, transparent 65%);
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .filters .find {
+      grid-column: span 2;
+      min-width: 0;
+    }
+    .filters select {
+      max-width: none;
+      width: 100%;
+    }
+    .filters .recorded {
+      min-height: 40px;
+    }
+    .period {
+      display: none;
+    }
+  }
+  @media (max-width: 680px) {
+    .live-banner .frame {
+      padding-block: 1.9rem 1.55rem;
+    }
+    .stage {
+      width: 86%;
+      object-position: 42% 34%;
+    }
+    .live-banner:after {
+      background:
+        linear-gradient(90deg, #09090a 14%, #09090a00 90%),
+        linear-gradient(0deg, #09090ae6, transparent 75%);
+    }
+    h1 {
+      font-size: clamp(2.6rem, 11.5vw, 4.2rem);
+      margin: 0.65rem 0 1.12rem;
+    }
+    .kicker {
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      gap: 0.55rem;
+    }
+    .kicker:before {
+      width: 24px;
+    }
+    .figures {
+      font-size: 0.8rem;
+      gap: 0.45rem 0.7rem;
+    }
+    .figures span:last-child {
+      display: none;
+    }
+    .figures span + span:before {
+      margin-right: 0.35rem;
+    }
+    .tabs {
+      gap: 0;
+      justify-content: space-between;
+    }
+    .tabs a {
+      min-height: 54px;
+      font-size: clamp(0.6rem, 2.52vw, 0.78rem);
+      letter-spacing: 0.04em;
+    }
+    .filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+    .find,
+    select {
+      min-height: 46px;
+      font-size: 1rem;
+      padding: 0 0.68rem;
+    }
+    .filters .recorded {
+      min-height: 44px;
+      font-size: 0.83rem;
+    }
+    .filters .action {
+      padding: 0 0.75rem;
+      gap: 0.7rem;
+    }
+    .toolbar {
+      min-height: 44px;
+    }
+    .toolbar h2 {
+      font-size: 0.66rem;
+    }
+    .directory li a {
+      gap: 0.7rem;
+      padding: 1.1rem 0;
+    }
+    .directory :global(svg) {
+      width: 16px;
+    }
+    .primary-info strong {
+      font-size: 1rem;
+    }
+    .primary-info span {
+      font-size: 0.8rem;
+    }
+    .stamp {
+      font-size: 1.35rem;
+      width: 3.55rem;
+    }
+    .total {
+      min-width: 0;
+      font-size: 0.76rem;
+    }
+    #results {
+      scroll-margin-top: 18.5rem;
+    }
+  }
+  @media (max-width: 365px) {
+    .tabs a {
+      letter-spacing: 0;
+      font-size: 0.56rem;
+    }
+    .figures {
+      font-size: 0.71rem;
+    }
+  }
+</style>

@@ -1,0 +1,321 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Icon from "../../components/Icon.astro";
+import LiveDetail from "../../components/live/LiveDetail.astro";
+import Site from "../../layouts/Site.astro";
+import { neighbours, songLinks } from "../../lib/live";
+import { dateLabel, pad } from "../../lib/music";
+import { parseSetlist, safeWebsite, songKey, venueTitle } from "../../lib/setlist";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("shows", slug, {
+  references: { venue: true, tour: true },
+});
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+const show = entry.data;
+const venue = entry.references?.venue.entries[0]?.data;
+const tour = entry.references?.tour.entries[0]?.data;
+const date = dateLabel(show.show_date);
+const { groups, count } = parseSetlist(show.setlist);
+const [adjacent, links] = await Promise.all([
+  neighbours(show.show_date, slug),
+  count ? songLinks() : new Map<string, string>(),
+]);
+const sources = [
+  { url: safeWebsite(show.source_url), label: "Setlist source" },
+  { url: safeWebsite(show.archive_url), label: "Concert archive" },
+].filter((source) => source.url);
+const details = [
+  ["notes", "Show notes"],
+  ["lineup", "Line-up"],
+  ["support", "Support & festival bill"],
+  ["soundcheck", "Soundcheck"],
+] as const;
+const subtitle = [date, venue?.country].filter(Boolean).join(" · ");
+const title = show.title + " · " + date;
+const partial = /only \d+ titles are documented|incomplete|partial setlist/i.test(show.notes || "");
+---
+
+<Site
+  title={title + " · The Cure live"}
+  description={
+    "The Cure at " +
+    show.title +
+    " on " +
+    date +
+    (tour ? " on the " + tour.title + " tour" : "") +
+    ". " +
+    (count
+      ? "Explore the " + count + " songs listed for this show."
+      : "Show details from the Cureation live archive.")
+  }
+  content={{ collection: "shows", id: show.id, slug }}
+>
+  <LiveDetail type="setlists" title={show.title} subtitle={subtitle} edit={entry.edit.title}>
+    <div slot="controls" class="controls">
+      {adjacent.map(
+        (item, i) =>
+          item && (
+            <a
+              href={"/setlists/" + item.slug}
+              class="text-link"
+              rel={i ? "next" : "prev"}
+              aria-label={
+                (i ? "Next" : "Previous") +
+                " show, " +
+                item.title +
+                " · " +
+                dateLabel(item.show_date)
+              }
+              title={item.title + " · " + dateLabel(item.show_date)}
+            >
+              {!i && <Icon name="left" size={18} />}
+              <span>{i ? "Next" : "Previous"} show</span>
+              {i === 1 && <Icon name="right" size={18} />}
+            </a>
+          ),
+      )}
+    </div>
+    {(tour?.slug || venue?.slug) && (
+      <div slot="context" class="context">
+        {tour?.slug && (
+          <a class="text-link" href={"/tours/" + tour.slug}>
+            <span>Tour</span>
+            {tour.title}
+            <Icon name="right" size={17} />
+          </a>
+        )}
+        {venue?.slug && (
+          <a class="text-link" href={"/venues/" + venue.slug}>
+            <span>Venue</span>
+            {venueTitle(venue.title, venue.city)}
+            <Icon name="right" size={17} />
+          </a>
+        )}
+      </div>
+    )}
+    <div class="columns">
+      <section aria-labelledby="setlist">
+        <div class="heading">
+          <h2 id="setlist" class="section-title print">
+            Setlist
+          </h2>
+          {count > 0 && (
+            <span class="small-label text-muted">
+              {partial ? "Partial · " : ""}
+              {count} {count === 1 ? "song" : "songs"}
+            </span>
+          )}
+        </div>
+        <div {...entry.edit.setlist}>
+          {groups.map((group) => (
+            <div class="group">
+              <h3 class="small-label">{group.label}</h3>
+              <ol start={group.songs[0].number}>
+                {group.songs.map((row) => {
+                  const target = links.get(songKey(row.title));
+                  const Tag = target ? "a" : "div";
+                  return (
+                    <li>
+                      <Tag href={target ? "/songs/" + target : undefined} class="song">
+                        <span class="num" aria-hidden="true">
+                          {pad(row.number)}
+                        </span>
+                        <span>
+                          {row.title}
+                          {row.note && <small>{row.note}</small>}
+                        </span>
+                        {target && <Icon name="right" size={18} />}
+                      </Tag>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+          {!count && <p class="missing">The setlist for this show hasn’t been added yet.</p>}
+        </div>
+      </section>
+      <aside aria-label="Concert details">
+        {details.map(
+          ([key, label]) =>
+            show[key] && (
+              <section>
+                <h2 class="small-label">{label}</h2>
+                <p {...entry.edit[key]}>{show[key]}</p>
+              </section>
+            ),
+        )}
+        {sources.length > 0 && (
+          <section>
+            <h2 class="small-label">Sources</h2>
+            {sources.map((s) => (
+              <a href={s.url} rel="external noopener" class="text-link">
+                {s.label}
+                <Icon name="open" size={16} />
+              </a>
+            ))}
+          </section>
+        )}
+      </aside>
+    </div>
+  </LiveDetail>
+</Site>
+<style>
+  .controls,
+  .controls a,
+  .context,
+  .context a,
+  .heading,
+  aside a {
+    display: flex;
+    align-items: center;
+  }
+  .controls {
+    gap: 2rem;
+  }
+  .controls a,
+  .context a,
+  aside a {
+    gap: 0.55rem;
+    min-height: 44px;
+  }
+  .context {
+    margin-top: 1rem;
+    gap: 0.2rem 1.8rem;
+    flex-wrap: wrap;
+  }
+  .context a {
+    font-size: 1.03rem;
+    font-weight: 600;
+    gap: 0.65rem;
+  }
+  .context a span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .context :global(svg),
+  aside :global(svg) {
+    color: #ff5269;
+    flex: none;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6.8vw, 7.2rem);
+  }
+  .heading {
+    justify-content: space-between;
+    gap: 1rem;
+    border-block: 1px solid #ffffff32;
+    padding: 1rem 0;
+  }
+  .heading h2 {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  }
+  .group h3,
+  aside h2 {
+    color: #ff5269;
+  }
+  .group h3 {
+    margin: 2rem 0 0.7rem;
+  }
+  li {
+    border-bottom: 1px solid #ffffff20;
+  }
+  .song {
+    display: flex;
+    align-items: center;
+    gap: 1.45rem;
+    font-weight: 620;
+    font-size: clamp(1.08rem, 1.44vw, 1.3rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    padding: 0.95rem 0.3rem 0.95rem 0;
+  }
+  .num {
+    font-size: 0.85rem;
+    font-weight: 520;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .song small {
+    display: block;
+    color: #b5b4b8;
+    font-size: 0.86rem;
+    letter-spacing: 0;
+    font-weight: 440;
+    margin-top: 0.25rem;
+  }
+  .song :global(svg) {
+    color: var(--color-muted);
+    margin-left: auto;
+    flex: none;
+  }
+  a.song:hover,
+  a.song:hover :global(svg) {
+    color: #ff5269;
+  }
+  aside section {
+    padding-block: 1.45rem;
+    border-top: 1px solid #ffffff32;
+  }
+  aside h2 {
+    margin-bottom: 0.75rem;
+  }
+  aside p,
+  .missing {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #d0cfd2;
+    white-space: pre-line;
+  }
+  aside a {
+    font-weight: 550;
+    font-size: 0.95rem;
+    width: fit-content;
+  }
+  .missing {
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 740px) {
+    .controls {
+      gap: 0.5rem;
+    }
+    .controls span {
+      display: none;
+    }
+    .controls a {
+      justify-content: center;
+      width: 44px;
+      border: 1px solid #ffffff36;
+      border-radius: 50%;
+    }
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .context {
+      margin-top: 0.75rem;
+      gap: 0 1.2rem;
+    }
+    .context a {
+      font-size: 0.93rem;
+      min-height: 40px;
+    }
+    .heading span {
+      font-size: 0.66rem;
+      text-align: right;
+    }
+    .group h3 {
+      margin: 1.6rem 0 0.5rem;
+      font-size: 0.72rem;
+    }
+    .song {
+      gap: 1rem;
+      font-size: 1.04rem;
+    }
+  }
+</style>

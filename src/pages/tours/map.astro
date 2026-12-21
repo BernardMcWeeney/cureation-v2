@@ -1,0 +1,298 @@
+---
+import Site from "../../layouts/Site.astro";
+import Icon from "../../components/Icon.astro";
+import { tourMap } from "../../lib/live";
+import world from "../../lib/world.json";
+
+const countries = await tourMap();
+const regions = new Map(countries.map((r) => [r.country, r]));
+const href = (section: string, country: string) =>
+  "/" + section + "?" + new URLSearchParams({ country });
+const bands = ["1–9", "10–49", "50–99", "100+"];
+const band = (n: number) => (n >= 100 ? 4 : n >= 50 ? 3 : n >= 10 ? 2 : n >= 1 ? 1 : 0);
+const total = countries.reduce((sum, c) => sum + c.shows, 0);
+---
+
+<Site
+  title="Tour map · The Cure live"
+  description="Explore The Cure’s shows and venues around the world."
+>
+  <article class="frame map">
+    <nav aria-label="Live archive" class="small-label">
+      <a class="text-link" href="/setlists">
+        <Icon name="left" size={18} />
+        Shows &amp; setlists
+      </a>
+      <a class="text-link" href="/tours">
+        Tours
+      </a>
+      <a class="text-link" href="/venues">
+        Venues
+      </a>
+    </nav>
+    <header>
+      <h1 class="display print">Tour map</h1>
+      <p class="text-muted">
+        {total.toLocaleString("en-GB")} shows with a linked venue in {countries.length} countries
+      </p>
+    </header>
+    <div class="explore">
+      <figure>
+        <svg
+          viewBox="-4 -4 1088 484"
+          role="img"
+          aria-label="World map showing concert totals by country. All destinations are listed alongside."
+        >
+          {world.map(({ name, d }) => {
+            const n = regions.get(name)?.shows || 0;
+            return n ? (
+              <a href={href("setlists", name)} tabindex="-1" data-country={name}>
+                <title>{name} · {n} {n===1?"show":"shows"}</title>
+                <path data-band={band(n)} d={d} />
+              </a>
+            ) : (
+              <path d={d} />
+            );
+          })}
+        </svg>
+        <figcaption>
+          <strong>Shows</strong>
+          {bands.map((b, i) => (
+            <span>
+              <i data-band={i + 1}></i>
+              {b}
+            </span>
+          ))}
+        </figcaption>
+      </figure>
+      <section aria-label="Countries">
+        <div class="line labels small-label text-muted">
+          <span>Country</span>
+          <span>Shows</span>
+          <span>Venues</span>
+        </div>
+        <ol tabindex="0" aria-label="Shows and venues by country">
+          {countries.map(({ country, shows, venues }) => (
+            <li class="line" data-country={country}>
+              <a class="country" href={href("setlists", country)}>
+                {country}
+              </a>
+              <a
+                class="number"
+                href={href("setlists", country)}
+                aria-label={shows + " shows in " + country}
+              >
+                {shows}
+              </a>
+              <a
+                class="number"
+                href={href("venues", country)}
+                aria-label={venues + " venues in " + country}
+              >
+                {venues}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+    <p class="credit text-muted">
+      Map data from{" "}
+      <a class="underline text-link" href="https://www.naturalearthdata.com/">
+        Natural Earth
+      </a>
+      .
+    </p>
+  </article>
+</Site>
+<script>
+  const highlights = document.querySelectorAll<HTMLElement>("main [data-country]");
+  function highlight(country?: string) {
+    for (const node of highlights)
+      node.classList.toggle("highlight", node.dataset.country === country);
+  }
+  for (const node of highlights) {
+    node.addEventListener("pointerenter", () => highlight(node.dataset.country));
+    node.addEventListener("pointerleave", () => highlight());
+    node.addEventListener("focusin", () => highlight(node.dataset.country));
+    node.addEventListener("focusout", () => highlight());
+  }
+</script>
+<style>
+  .map {
+    padding-bottom: 4rem;
+  }
+  nav,
+  nav a,
+  header,
+  figcaption,
+  figcaption span {
+    display: flex;
+    align-items: center;
+  }
+  nav {
+    gap: 1.75rem;
+    padding-block: 1.3rem;
+  }
+  nav a {
+    min-height: 44px;
+    gap: 0.55rem;
+  }
+  nav a:first-child {
+    margin-right: auto;
+  }
+  header {
+    border-top: 1px solid #ffffff29;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 0 2.5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.2vw, 5.4rem);
+  }
+  header p {
+    padding-bottom: 0.3rem;
+  }
+  .explore {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 414px);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  figure {
+    background: #0b0b0c;
+    padding: 1.8rem 1rem 1.35rem;
+    border: 1px solid #ffffff1a;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+  }
+  path {
+    fill: #303034;
+    stroke: #0b0b0c;
+    stroke-width: 0.7px;
+    stroke-linejoin: round;
+  }
+  [data-band="1"] {
+    fill: #74323d;
+    background: #74323d;
+  }
+  [data-band="2"] {
+    fill: #bf2840;
+    background: #bf2840;
+  }
+  [data-band="3"] {
+    fill: #ff4058;
+    background: #ff4058;
+  }
+  [data-band="4"] {
+    fill: #ffaab6;
+    background: #ffaab6;
+  }
+  .highlight path {
+    fill: #fff;
+    stroke: white;
+  }
+  figcaption {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    margin-top: 1.4rem;
+    font-size: 0.85rem;
+  }
+  figcaption span {
+    gap: 0.4rem;
+  }
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem 4rem;
+    gap: 0.6rem;
+    align-items: center;
+    padding-right: 0.7rem;
+    border-bottom: 1px solid #ffffff29;
+  }
+  .labels {
+    padding-bottom: 1rem;
+    font-size: 0.7rem;
+  }
+  .labels span + span,
+  .number {
+    text-align: right;
+  }
+  ol {
+    max-height: clamp(350px, 27vw, 480px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+  }
+  li a {
+    display: block;
+    padding: 0.85rem 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .number {
+    color: #d2d1d5;
+    font-variant-numeric: tabular-nums;
+  }
+  li a:hover {
+    color: #ff5269;
+    text-decoration: underline;
+  }
+  .highlight .country {
+    color: #ff5269;
+  }
+  .credit {
+    font-size: 0.77rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 900px) {
+    .explore {
+      grid-template-columns: 1fr;
+    }
+    header {
+      display: grid;
+      gap: 0.65rem;
+      padding: 1.55rem 0;
+    }
+    header p {
+      font-size: 0.93rem;
+    }
+    ol {
+      max-height: none;
+      overflow: visible;
+    }
+    figure {
+      padding: 1.3rem 0.6rem;
+    }
+    figcaption {
+      font-size: 0.74rem;
+      gap: 0.5rem 0.85rem;
+    }
+    nav {
+      gap: 1rem;
+      padding-block: 0.85rem;
+      font-size: 0.68rem;
+    }
+    .line {
+      padding-right: 0;
+    }
+  }
+  @media (max-width: 390px) {
+    figcaption {
+      gap: 0.5rem;
+      font-size: 0.68rem;
+    }
+    nav {
+      font-size: 0.61rem;
+      gap: 0.75rem;
+    }
+  }
+</style>

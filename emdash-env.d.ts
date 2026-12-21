@@ -3,7 +3,68 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+
+export interface Show {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  show_date: string;
+  setlist?: string;
+  notes?: string;
+  lineup?: string;
+  support?: string;
+  soundcheck?: string;
+  source_url?: string;
+  archive_url?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Tour {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  start_date?: string;
+  end_date?: string;
+  album_slug?: string;
+  description?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Venue {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  city: string;
+  country: string;
+  region?: string;
+  capacity?: number;
+  opened?: number;
+  description?: string;
+  website?: string;
+  wikipedia?: string;
+  latitude?: number;
+  longitude?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
 
 export interface Page {
   id: string;
@@ -72,11 +133,22 @@ export interface Song {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface ShowReferences {
+  venue: ReferencePage<Venue>;
+  tour: ReferencePage<Tour>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    shows: Show;
+    tours: Tour;
+    venues: Venue;
     pages: Page;
     posts: Post;
     releases: Release;
     songs: Song;
+  }
+  interface EmDashCollectionReferences {
+    shows: ShowReferences;
   }
 }

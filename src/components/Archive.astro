@@ -17,7 +17,13 @@ const title = term?.label ?? "Archive";
 
 <Site title={title} description={term?.description}>
   <section class="frame listing">
-    <h1 class="display print">{title}</h1>
+    {category === "live" && (
+      <a class="small-label text-link inline-flex items-center gap-3 mb-5" href="/setlists">
+        <Icon name="left" size={18} />
+        Live archive
+      </a>
+    )}
+    <h1 class="display print">{category === "live" ? "Live articles" : title}</h1>
     {term?.description && <p class="mt-4 text-muted">{term.description}</p>}
     <nav
       aria-label="Article categories"

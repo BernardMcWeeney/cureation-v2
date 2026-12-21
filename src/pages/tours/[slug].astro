@@ -1,0 +1,102 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Site from "../../layouts/Site.astro";
+import Icon from "../../components/Icon.astro";
+import LiveDetail from "../../components/live/LiveDetail.astro";
+import RelatedShows from "../../components/live/RelatedShows.astro";
+import { dateLabel, getRecord, releaseUrl } from "../../lib/music";
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("tours", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+const tour = entry.data;
+const album = tour.album_slug ? (await getRecord(tour.album_slug))?.data : undefined;
+const dates = [...new Set([tour.start_date, tour.end_date])]
+  .flatMap((d) => (d ? [dateLabel(d)] : []))
+  .join(" – ");
+---
+
+<Site
+  title={tour.title + " · The Cure tours"}
+  description={
+    "Tour dates, venues and setlists for The Cure’s " +
+    tour.title +
+    " shows" +
+    (dates ? " (" + dates + ")" : "") +
+    "."
+  }
+  image={album?.cover?.src}
+  content={{ collection: "tours", id: tour.id, slug }}
+>
+  <LiveDetail
+    type="tours"
+    title={tour.title}
+    subtitle={dates || "The Cure on tour"}
+    edit={entry.edit.title}
+  >
+    {tour.description && (
+      <p
+        slot="context"
+        class="mt-5 max-w-2xl text-lg whitespace-pre-line"
+        {...entry.edit.description}
+      >
+        {tour.description}
+      </p>
+    )}
+    {album && (
+      <a class="record text-link" slot="art" href={releaseUrl(album)}>
+        {album.cover?.src && <img src={album.cover.src} alt="" width="128" height="128" />}
+        <span>
+          <span class="small-label text-muted">{album.kind}</span>
+          <strong>
+            {album.title}
+            <Icon name="right" size={18} />
+          </strong>
+        </span>
+      </a>
+    )}
+    <RelatedShows context="tour" slug={slug} />
+  </LiveDetail>
+</Site>
+<style>
+  .record {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    min-width: 270px;
+    max-width: 38%;
+  }
+  .record img {
+    width: clamp(78px, 9vw, 128px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    box-shadow: 0 10px 24px #0005;
+  }
+  .record strong {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 0.32rem;
+    font-size: 1.16rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .record :global(svg) {
+    color: #ff5269;
+    flex: none;
+  }
+  @media (max-width: 680px) {
+    .record {
+      gap: 1rem;
+      min-width: 0;
+      max-width: none;
+    }
+    .record .small-label {
+      font-size: 0.68rem;
+    }
+    .record strong {
+      font-size: 1.05rem;
+    }
+  }
+</style>

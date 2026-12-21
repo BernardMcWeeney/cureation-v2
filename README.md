@@ -15,13 +15,27 @@ The starter articles are examples. Review them before launch. Edit or remove the
 
 ## Music
 
-[Discography](https://cureation-v2.greenberry.workers.dev/discography) opens on the 14 studio albums. The other filters cover singles, compilations, EPs, live albums, deluxe editions and box sets. The import uses Cureation’s original [discography](https://cureation.com/discography) and song pages. Cover files live in `public/covers`. The first recorded live dates are a snapshot of Cureation’s setlist archive in `src/lib/song-debuts.json`.
+[Discography](https://cureation-v2.greenberry.workers.dev/discography) opens on the 14 studio albums. The other filters cover singles, compilations, EPs, live albums, deluxe editions and box sets. The import uses Cureation’s original [discography](https://cureation.com/discography) and song pages. Cover files live in `public/covers`. Each song’s first recorded live date and performance count come from its appearances in published setlists.
 
 Edit **Music → Releases** in EmDash to change a cover, overview, label or track order. Use the full release date or just the year. Each row in **Track list** takes the title, a duration like `5:12`, and an optional song slug like `plainsong`. Multiple releases can point to the same song. Singles use the corresponding studio track and artwork where the original catalogue linked to its parent album. The migration keeps the closing track “It’s Over” at position 13 on *4:13 Dream* and combines the two “Bare” listings.
 
-Edit **Music → Songs** to update credits or lyrics. Enter the original album slug to enable album navigation. Use a separate line for each lyric, a blank line for a stanza break and square brackets for headings such as `[Verse 1]`. Mark an instrumental with the checkbox. Leave lyrics empty if they are unavailable. Keep linked slugs stable or update the matching release and song fields when changing one. Search includes articles, releases and songs.
+Edit **Music → Songs** to update credits or lyrics. Enter the original album slug to enable album navigation. Use a separate line for each lyric, a blank line for a stanza break and square brackets for headings such as `[Verse 1]`. Mark an instrumental with the checkbox. Leave lyrics empty if they are unavailable. Keep linked slugs stable or update the matching release and song fields when changing one. Site search includes articles, releases, songs, shows, tours and venues.
 
 The public sample seed includes the catalogue and credits. The live lyric texts are held in D1 and excluded from Git. Keep a private content backup before replacing the database. Review permissions for the album art and lyrics before moving to the public domain.
+
+## Live
+
+[Shows & setlists](https://cureation-v2.greenberry.workers.dev/setlists) is the Live landing page. Read the [editor’s guide](docs/live.md) to add shows, tours and venues. Use **Live → Shows** for individual dates. Each show contains one setlist and links to a venue and an optional tour. The site calculates counts and related shows from the published entries. Articles in the Live category remain at `/category/live`.
+
+The import preserves Cureation’s public show, tour and venue slugs. The small starter in `seed/seed.json` includes the CMS structure and three example shows. The complete snapshot in `seed/live.json` has 1,694 shows, 64 tours and 1,048 venues. The staging database already contains the full archive. Deployments never reseed it.
+
+To populate a separate local database after setup, stop the simulator, back up its SQLite file and run the following command with the actual database path. The default local D1 files are under `.cloudflare/state/v3/d1`. Select the content database that contains the EmDash tables.
+
+```sh
+npx emdash seed seed/live.json --on-conflict=skip --database /path/to/your/local.sqlite
+```
+
+`src/lib/live.ts` queries EmDash’s published English rows and reference tables on D1 for filtering, search and pagination. Check the queries and relation field names when upgrading EmDash. The tour map uses local Equal Earth paths from Natural Earth’s 1:110m countries via [world-atlas](https://github.com/topojson/world-atlas) under its [licence](src/lib/world.LICENSE). Hong Kong and Singapore have point markers at this scale. The table also lists countries that lack map shapes.
 
 ## Run locally
 
@@ -36,6 +50,7 @@ npm run dev
 Open the URL printed by Astro and visit `/_emdash/admin/`. Choose **Sample content** in the local setup wizard. EmDash offers a development login shortcut on localhost. Use the dev server on a trusted machine. The local Worker stores its own data under `.cloudflare/state`.
 
 ```sh
+node --test
 npm run typecheck
 npm run build
 npx cf deploy --prebuilt --dry-run
