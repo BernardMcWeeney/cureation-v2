@@ -7,6 +7,7 @@ export type ShowRow = {
   title: string;
   show_date: string;
   setlist: string | null;
+  notes?: string | null;
   venue: string | null;
   venue_slug: string | null;
   city: string | null;
@@ -132,6 +133,16 @@ export async function performances(title: string) {
     FROM ec_shows s WHERE ${published("s")} AND ${hasSong}`,
     [songKey(title)],
   ).first<{ first: string | null; shows: number }>();
+}
+
+// Match local concert dates as recorded, including multiple shows on the same day.
+export function showsOnThisDay(isoDate: string) {
+  return rows<ShowRow>(
+    `SELECT ${showFields}, s.notes ${joinLive}
+      AND s.slug IS NOT NULL AND s.show_date < ? AND substr(s.show_date, 6) = ?
+      ORDER BY s.show_date DESC, s.slug`,
+    [isoDate, isoDate.slice(5)],
+  );
 }
 
 export function showList(f: LiveFilters, scope?: { venue?: string; tour?: string }) {

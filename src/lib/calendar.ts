@@ -11,16 +11,18 @@ export function publicationDate(now = new Date()) {
     .split("/")
     .map(Number);
   const name = new Intl.DateTimeFormat("en-GB", { timeZone: zone, month: "long" }).format(now);
+  const midnight = Date.UTC(year, month - 1, day);
   return {
     day,
     year,
     month,
     name,
-    dayIndex: Date.UTC(year, month - 1, day) / 86_400_000,
+    iso: new Date(midnight).toISOString().slice(0, 10),
+    dayIndex: midnight / 86_400_000,
     monthIndex: year * 12 + month - 1,
   };
 }
-type CalendarDate = ReturnType<typeof publicationDate>;
+export type CalendarDate = ReturnType<typeof publicationDate>;
 
 export function anniversaries<T extends { released: string }>(records: T[], today: CalendarDate) {
   return records

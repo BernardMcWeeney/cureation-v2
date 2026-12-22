@@ -1,0 +1,85 @@
+---
+import type { CalendarDate } from "../lib/calendar";
+import type { ShowRow } from "../lib/live";
+import Icon from "./Icon.astro";
+import ShowList from "./live/ShowList.astro";
+interface Props {
+  today: CalendarDate;
+  shows: ShowRow[];
+}
+const { today, shows } = Astro.props;
+---
+
+<section class="frame" id="on-this-day" aria-labelledby="on-this-day-heading">
+  <header>
+    <h2 id="on-this-day-heading">
+      <span class="section-title print">On this day</span>
+      <time datetime={today.iso} class="small-label">
+        {today.day} {today.name}
+      </time>
+    </h2>
+    <a class="small-label text-link" href="/setlists">
+      Live archive <Icon name="right" size={20} />
+    </a>
+  </header>
+  {shows.length ? (
+    <ShowList context="today" items={shows} />
+  ) : (
+    <p class="border-t border-white/15 pt-6 text-muted">
+      No shows are listed for {today.day} {today.name}.
+    </p>
+  )}
+</section>
+
+<style>
+  section {
+    padding-block: clamp(3rem, 5vw, 5.5rem);
+  }
+  header,
+  h2,
+  a {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  h2 {
+    gap: 1.45rem;
+  }
+  time {
+    padding-left: 1.45rem;
+    border-left: 1px solid #ffffff47;
+    color: #ff5269;
+  }
+  a {
+    min-height: 44px;
+    gap: 0.6rem;
+  }
+  a :global(svg) {
+    color: var(--color-accent);
+  }
+  @media (max-width: 640px) {
+    header {
+      margin-bottom: 1.15rem;
+    }
+    h2 {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    h2 span {
+      font-size: clamp(1.6rem, 7.6vw, 2rem);
+    }
+    time {
+      border: none;
+      padding: 0;
+    }
+    a {
+      gap: 0.4rem;
+      font-size: 0.68rem;
+    }
+  }
+</style>

@@ -8,7 +8,13 @@ import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import { neighbours, songLinks } from "../../lib/live";
 import { dateLabel, pad } from "../../lib/music";
-import { parseSetlist, safeWebsite, songKey, venueTitle } from "../../lib/setlist";
+import {
+  isPartialSetlist,
+  parseSetlist,
+  safeWebsite,
+  songKey,
+  venueTitle,
+} from "../../lib/setlist";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -39,7 +45,7 @@ const details = [
 ] as const;
 const subtitle = [date, venue?.country].filter(Boolean).join(" · ");
 const title = show.title + " · " + date;
-const partial = /only \d+ titles are documented|incomplete|partial setlist/i.test(show.notes || "");
+const partial = isPartialSetlist(show.notes);
 ---
 
 <Site

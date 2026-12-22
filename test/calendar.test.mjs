@@ -13,6 +13,13 @@ const records = starter.content.releases.map((r) => ({ ...r.data, slug: r.slug }
 const calendar = (time) => publicationDate(new Date(time));
 const december = calendar("2026-12-22T13:00:00Z");
 
+test("the archive date is zero-padded and follows Dublin time, including leap day", () => {
+  assert.equal(calendar("2026-05-30T23:15:00Z").iso, "2026-05-31");
+  assert.equal(calendar("2027-01-01T00:00:00Z").iso, "2027-01-01");
+  assert.equal(calendar("2028-02-29T23:59:59Z").iso, "2028-02-29");
+  assert.equal(calendar("2028-03-01T00:00:00Z").iso, "2028-03-01");
+});
+
 test("Dublin midnight advances the day in summer and winter, including the clock changes", () => {
   for (const [a, b] of [
     ["2026-06-30T22:59:59Z", "2026-06-30T23:00:00Z"],

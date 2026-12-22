@@ -4,14 +4,13 @@ import {
   albumOfMonth,
   anniversaries,
   lyricLine,
-  publicationDate,
   songOfDay,
+  type CalendarDate,
   type SongOption,
 } from "./calendar";
 import { releases, type Release } from "./music";
 
-export async function homeMusic() {
-  const today = publicationDate();
+export async function homeMusic(today: CalendarDate) {
   // Only load the text for the chosen song, never the entire lyric library.
   const [records, songs] = await Promise.all([
     releases("all"),

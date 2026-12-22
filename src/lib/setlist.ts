@@ -23,6 +23,10 @@ export function parseSetlist(value?: string | null) {
   return { groups, count };
 }
 
+export function isPartialSetlist(notes?: string | null) {
+  return /only \d+ titles are documented|incomplete|partial setlist/i.test(notes || "");
+}
+
 export function songKey(title: string) {
   // Match the key used by the D1 performance filter. "Birdmad Girl" and
   // "Bird Mad Girl" are both used in the original archive.

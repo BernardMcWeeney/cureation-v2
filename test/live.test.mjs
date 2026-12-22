@@ -4,7 +4,13 @@ import starter from "../seed/seed.json" with { type: "json" };
 import live from "../seed/live.json" with { type: "json" };
 import debutDates from "./fixtures/song-debuts.json" with { type: "json" };
 import world from "../src/lib/world.json" with { type: "json" };
-import { parseSetlist, songKey, safeWebsite, venueTitle } from "../src/lib/setlist.ts";
+import {
+  isPartialSetlist,
+  parseSetlist,
+  songKey,
+  safeWebsite,
+  venueTitle,
+} from "../src/lib/setlist.ts";
 
 const { shows, tours, venues } = live.content;
 
@@ -48,6 +54,19 @@ test("original show, tour and venue links are unique, including dates without se
   assert.equal(shows.filter((r) => !r.data.tour).length, 227);
   const mapped = new Set(world.map((r) => r.name));
   for (const { data } of venues) assert.ok(mapped.has(data.country), data.country);
+});
+
+test("the archive distinguishes partial setlists from shows without a song list", () => {
+  const day = shows.filter(({ data }) => data.show_date.endsWith("-12-22"));
+  assert.equal(day.filter(({ data }) => data.show_date === "1978-12-22").length, 2);
+  assert.equal(day.filter(({ data }) => !parseSetlist(data.setlist).count).length, 3);
+  assert.deepEqual(
+    day.filter(({ data }) => isPartialSetlist(data.notes)).map(({ data }) => data.show_date),
+    ["1979-12-22"],
+  );
+  assert.equal(isPartialSetlist("Only 4 titles are documented"), true);
+  assert.equal(isPartialSetlist("Partial setlist"), true);
+  assert.equal(isPartialSetlist(null), false);
 });
 
 test("setlist parsing keeps song order, repeated titles, notes and sections", () => {

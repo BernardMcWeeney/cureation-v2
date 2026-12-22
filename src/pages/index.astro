@@ -4,9 +4,17 @@ import Card from "../components/Card.astro";
 import Featured from "../components/Featured.astro";
 import Icon from "../components/Icon.astro";
 import HomeMusic from "../components/HomeMusic.astro";
+import OnThisDay from "../components/OnThisDay.astro";
+import { publicationDate } from "../lib/calendar";
+import { showsOnThisDay } from "../lib/live";
 import { homeMusic } from "../lib/home";
 import { articles } from "../lib/articles";
-const [{ entries }, music] = await Promise.all([articles(7), homeMusic()]);
+const today = publicationDate();
+const [{ entries }, music, shows] = await Promise.all([
+  articles(7),
+  homeMusic(today),
+  showsOnThisDay(today.iso),
+]);
 const slides = entries.filter((post) => post.data.featured_image).slice(0, 3);
 const latest = entries.filter((post) => post !== slides[0]).slice(0, 6);
 ---
@@ -35,4 +43,5 @@ const latest = entries.filter((post) => post !== slides[0]).slice(0, 6);
     </section>
   )}
   <HomeMusic {...music} />
+  <OnThisDay today={today} shows={shows} />
 </Site>

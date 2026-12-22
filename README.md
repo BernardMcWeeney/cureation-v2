@@ -22,6 +22,7 @@ The Worker recalculates the music features for the Dublin date each time the hom
 - **Song of the day** picks a published song with a published album and shows a short line from its lyric sheet. To add a song, set its album slug and lyrics in **Music → Songs**. Instrumentals are skipped. The starter can show a song without a quotation until lyrics are available.
 - **Anniversaries** lists older releases from the current month in day order. Enter a full date such as `1983-12-16` in **Music → Releases**. Year-only dates stay in the discography.
 - **Album of the month** cycles through published studio albums in release order. The cover, summary, release date and track details all come from the release entry.
+- **[On This Day](https://cureation-v2.greenberry.workers.dev/#on-this-day)** lists every published show from earlier years with the same day and month, newest first. Update the date, venue or setlist in **Live → Shows**. Shows without a setlist still link to their concert details.
 
 ## Reviews
 
