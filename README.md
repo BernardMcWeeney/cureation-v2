@@ -13,15 +13,27 @@ Use [owner setup](https://cureation-v2.greenberry.workers.dev/setup) with the pr
 
 The starter articles are examples. Review them before launch. Edit or remove them in EmDash. Changing `seed/seed.json` does not replace content in an existing database.
 
+## Homepage
+
+The three featured stories rotate every eight seconds. Readers can use the pause button, arrows or a swipe. Rotation pauses when someone is reading with the pointer over a story, using the keyboard within it, or viewing another tab. Visitors who prefer reduced motion start with rotation off.
+
+The Worker recalculates the music features for the Dublin date each time the homepage loads. No publishing schedule or rebuild is needed.
+
+- **Song of the day** picks a published song with a published album and shows a short line from its lyric sheet. To add a song, set its album slug and lyrics in **Music → Songs**. Instrumentals are skipped. The starter can show a song without a quotation until lyrics are available.
+- **Anniversaries** lists older releases from the current month in day order. Enter a full date such as `1983-12-16` in **Music → Releases**. Year-only dates stay in the discography.
+- **Album of the month** cycles through published studio albums in release order. The cover, summary, release date and track details all come from the release entry.
+
 ## Reviews
 
 Write a review in **Articles** and assign the **Reviews** category. Select **Album**, **Song** or **Show** in **Review type** to include the article in the corresponding tab on [Reviews](https://cureation-v2.greenberry.workers.dev/category/reviews). Reviews without a type still appear under **All reviews**.
 
 To link a review to a record, song or concert, paste the last part of the subject’s URL into **Reviewed album, song or show slug**. For example, enter `the-head-on-the-door` for `/discography/the-head-on-the-door`. After publication, the review links to the album and the album lists its latest reviews. Use the same approach with a song at `/songs/…` or a show at `/setlists/…`. If you change a subject’s slug, update its reviews too.
 
+The sample song reviews cover “Alone” and “Shake Dog Shake”. The show reviews cover the Troxy in London (1 November 2024) and Movistar Arena in Bogotá (10 December 2023). Edit or unpublish these in **Articles**. The song and setlist pages link to the reviews near the title and show their previews below the main content.
+
 ## The Band
 
-Edit **Pages → The Cure** for [Band history](https://cureation-v2.greenberry.workers.dev/band) and **Pages → About Cureation** for the publication’s own [About page](https://cureation-v2.greenberry.workers.dev/pages/about). Keep the page slugs `the-cure` and `about`. The history links to the full live archive, so load the live snapshot below when testing those links locally. The footer and About page share the social profiles in `src/components/SocialLinks.astro`.
+Edit **Pages → The Cure** for [Band history](https://cureation-v2.greenberry.workers.dev/band) and **Pages → About Cureation** for the publication’s own [About page](https://cureation-v2.greenberry.workers.dev/pages/about). Keep the page slugs `the-cure` and `about`. The history links to the full live archive, so load the live snapshot below when testing those links locally. The About link and social profiles appear in the footer. Update the profile links in `src/components/SocialLinks.astro`.
 
 Use **Band members** for individual profiles. Set **Line-up** to **Current** for the live line-up or **Former** for past members. Start **Years with the band** with the first year so the [members directory](https://cureation-v2.greenberry.workers.dev/band/members) sorts correctly. The profile text can link to records, songs and shows. Published profiles appear in site search.
 

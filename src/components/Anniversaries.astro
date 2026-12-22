@@ -1,0 +1,236 @@
+---
+import type { homeMusic } from "../lib/home";
+import { dateLabel, releaseUrl } from "../lib/music";
+import Icon from "./Icon.astro";
+interface Props {
+  month: string;
+  entries: Awaited<ReturnType<typeof homeMusic>>["anniversaries"];
+}
+const { month, entries } = Astro.props;
+---
+
+<section class="frame anniversaries" aria-labelledby="anniversaries">
+  <header>
+    <h2 class="section-title print" id="anniversaries">
+      {month} anniversaries
+    </h2>
+    <a class="small-label text-link" href="/discography?type=all">
+      Discography <Icon name="right" size={20} />
+    </a>
+  </header>
+  <ul class:list={[{ compact: entries.length <= 2, four: entries.length === 4 }]}>
+    {entries.map(({ record, years }) => (
+      <li>
+        <a href={releaseUrl(record)}>
+          <div class="art">
+            <img
+              src={record.cover?.src || "/cureation.svg"}
+              alt=""
+              width="480"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="caption">
+            <span class="age small-label">
+              {years} {years === 1 ? "year" : "years"}
+            </span>
+            <h3>{record.title}</h3>
+            <p>
+              <span>{record.kind}</span>{" "}
+              <time datetime={record.released}>{dateLabel(record.released)}</time>
+            </p>
+            {entries.length === 1 && record.summary && <div class="summary">{record.summary}</div>}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .anniversaries {
+    padding-block: clamp(3rem, 5vw, 5.5rem);
+  }
+  header,
+  header a {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+  header a {
+    gap: 0.6rem;
+    min-height: 44px;
+  }
+  header a :global(svg) {
+    color: var(--color-accent);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4rem clamp(18px, 2vw, 34px);
+  }
+  .four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  li a {
+    display: block;
+  }
+  .art {
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #171719;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  li a:hover img {
+    transform: scale(1.035);
+  }
+  li a:hover h3 {
+    color: #ff5269;
+  }
+  .caption {
+    position: relative;
+    padding-top: 1.2rem;
+  }
+  .age {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: #d71130;
+    color: white;
+    padding: 0.65rem 0.95rem;
+    font-weight: 800;
+  }
+  h3 {
+    font-size: clamp(1.2rem, 1.58vw, 1.55rem);
+    line-height: 1.27;
+    font-weight: 730;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+  p {
+    display: flex;
+    gap: 0.4rem 0.8rem;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.88rem;
+    color: #c0bfc3;
+    line-height: 1.4;
+    margin-top: 0.62rem;
+  }
+  p span {
+    font-weight: 620;
+  }
+  time {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  time::before {
+    content: "";
+    height: 4px;
+    width: 4px;
+    background: var(--color-accent);
+    border-radius: 50%;
+  }
+  .compact {
+    grid-template-columns: repeat(auto-fit, minmax(min(445px, 100%), 1fr));
+  }
+  .compact li a {
+    display: grid;
+    grid-template-columns: min(38%, 230px) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.7rem;
+  }
+  .compact .caption {
+    padding-top: 0;
+  }
+  .compact .age {
+    position: static;
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+  .summary {
+    max-width: 46ch;
+    color: #d5d4d7;
+    line-height: 1.65;
+    margin-top: 1rem;
+  }
+  @media (max-width: 1060px) {
+    .four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    p {
+      display: grid;
+      gap: 0.1rem;
+    }
+    time:before {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .summary {
+      display: none;
+    }
+    header {
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+    }
+    header a {
+      font-size: 0.68rem;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 6.6vw, 2.1rem);
+    }
+    ul,
+    .four,
+    .compact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    li {
+      border-top: 1px solid #ffffff24;
+      padding-block: 1.25rem;
+    }
+    li:last-child {
+      padding-bottom: 0;
+    }
+    li a,
+    .compact li a {
+      display: grid;
+      grid-template-columns: min(33%, 135px) minmax(0, 1fr);
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .caption {
+      padding-top: 0;
+    }
+    .age,
+    .compact .age {
+      position: static;
+      display: block;
+      margin-bottom: 0.45rem;
+      padding: 0;
+      background: transparent;
+      color: #ff5269;
+      font-size: 0.71rem;
+    }
+    h3 {
+      font-size: clamp(1rem, 4.2vw, 1.3rem);
+    }
+    p {
+      font-size: 0.83rem;
+      margin-top: 0.47rem;
+    }
+  }
+</style>

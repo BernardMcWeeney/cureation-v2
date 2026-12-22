@@ -3,8 +3,10 @@ import Site from "../layouts/Site.astro";
 import Card from "../components/Card.astro";
 import Featured from "../components/Featured.astro";
 import Icon from "../components/Icon.astro";
+import HomeMusic from "../components/HomeMusic.astro";
+import { homeMusic } from "../lib/home";
 import { articles } from "../lib/articles";
-const { entries } = await articles(7);
+const [{ entries }, music] = await Promise.all([articles(7), homeMusic()]);
 const slides = entries.filter((post) => post.data.featured_image).slice(0, 3);
 const latest = entries.filter((post) => post !== slides[0]).slice(0, 6);
 ---
@@ -32,4 +34,5 @@ const latest = entries.filter((post) => post !== slides[0]).slice(0, 6);
       </div>
     </section>
   )}
+  <HomeMusic {...music} />
 </Site>

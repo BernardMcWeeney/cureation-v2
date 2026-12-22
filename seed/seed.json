@@ -2339,6 +2339,346 @@
             "features"
           ]
         }
+      },
+      {
+        "id": "troxy-london-in-four-acts",
+        "slug": "troxy-london-in-four-acts",
+        "status": "published",
+        "data": {
+          "title": "Four acts at the Troxy",
+          "excerpt": "On 1 November 2024, The Cure played their new album in full in London. The biggest surprise came two sets later.",
+          "featured_image": {
+            "id": "songs-of-a-live-world-troxy-london-mmxxiv",
+            "src": "/covers/songs-of-a-live-world-troxy-london-mmxxiv.jpg",
+            "alt": "Songs of a Live World - Troxy London MMXXIV cover",
+            "width": 480,
+            "height": 480,
+            "caption": "Artwork for Songs of a Live World, recorded at the Troxy."
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "There are two great openings on the Troxy setlist. The first is “Alone”, which gives the room several minutes to settle into the pace of Songs of a Lost World. The second is “Plainsong”. Its bells ring out just after “Endsong” has brought the new record to a close. What a way to turn the clock back thirty-five years.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "In between, the band give the album the rare courtesy of leaving it in order. The short, sour grind of “Warsong” nudges straight into “Drone:Nodrone”. Hearing those two live debuts together makes the middle of the record feel considerably tougher than its two stately bookends suggest.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "My favourite decision comes after “Disintegration”. In a room this small, five songs from Seventeen Seconds make a persuasive case for turning down the lights and keeping them down. “At Night”, “M” and the seldom played “Secrets” lead into “Play for Today” and “A Forest”. For a few minutes the concert has a third beginning.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "The pop encore is a generous finish. Still, the part I keep going back to is that little run of songs from 1980. A night billed around an album launch ends up making an unusually good argument for listening to another record all the way through.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ],
+          "review_type": "Show",
+          "review_slug": "2024-11-01-troxy-london-6b50da2a"
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "reviews"
+          ]
+        }
+      },
+      {
+        "id": "shake-dog-shake-the-opening-laugh",
+        "slug": "shake-dog-shake-the-opening-laugh",
+        "status": "published",
+        "data": {
+          "title": "The laugh in Shake Dog Shake",
+          "excerpt": "The first sound Robert Smith makes on The Top tells you almost everything about the record to come.",
+          "featured_image": {
+            "id": "southside",
+            "src": "/images/southside.webp",
+            "alt": "Robert Smith and Simon Gallup on stage at Southside Festival in 2019"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "That laugh is beautifully placed. Andy Anderson has already sent the drums tumbling down the stairs and the guitar has settled on its great ugly shape. Then Robert Smith lets out a short, delighted cackle. Every time I hear it, the song tips a little further towards mischief.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "Anderson is the reason the trick lasts for nearly five minutes. Listen to the weight of the beat beneath the first verse, then to the little flurries that break across it. He leaves the guitar free to drag its feet. The two parts seem to disagree about how quickly they should be getting anywhere.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "The recording gets crowded as it goes on. Some of the lower guitar detail disappears into the churn, and for once I wish the mix left a bit more air between the instruments. The drums still punch clean through it.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "As an opening track it sets a wonderfully crooked course. Put “Birdmad Girl” on immediately afterwards. The sudden lightness of that guitar is one of the best jokes on The Top.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ],
+          "review_type": "Song",
+          "review_slug": "shake-dog-shake"
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "reviews"
+          ]
+        }
+      },
+      {
+        "id": "bogota-the-first-encore",
+        "slug": "bogota-the-first-encore",
+        "status": "published",
+        "data": {
+          "title": "One more night in Bogotá",
+          "excerpt": "Four songs in the first encore made the final night of the 2023 tour at Movistar Arena worth a closer listen.",
+          "featured_image": {
+            "id": "valencia",
+            "src": "/images/valencia.webp",
+            "alt": "The Cure playing under blue stage lights in Valencia in 2008",
+            "caption": "Archive photograph of The Cure in Valencia in 2008."
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "On paper, the difficult job in Bogotá on 10 December was finding something to follow “Endsong”. The Cure had already spent the last stretch of the main set climbing from “A Forest” through “Shake Dog Shake” and “From the Edge of the Deep Green Sea”. An early dash for the singles would have been understandable.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "Instead the first encore opens with “It Can Never Be the Same”. That choice keeps the scale of the previous song but brings its grief much closer to the microphone. “Want” follows, gathering speed until the whole thing feels ready to come apart.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "The real pleasure is the jump from “Plainsong” to “Disintegration”. On the album, nearly fifty minutes separate the opening bells from the rush of the title track. Here the two sit side by side. The bass barely seems to have finished sketching out one melody before it is chasing after the next.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "There is a second encore waiting, six singles long and ending with “Boys Don’t Cry”. It is hard to argue with that send-off. The more individual fingerprint of this show is in the four songs before it.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ],
+          "review_type": "Show",
+          "review_slug": "2023-12-10-movistar-arena-bogota-3bae2864"
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "reviews"
+          ]
+        }
+      },
+      {
+        "id": "alone-the-art-of-waiting",
+        "slug": "alone-the-art-of-waiting",
+        "status": "published",
+        "data": {
+          "title": "Alone and the art of waiting",
+          "excerpt": "The opening track on Songs of a Lost World spends more than three minutes getting to its first word. Every second counts.",
+          "featured_image": {
+            "id": "smith",
+            "src": "/images/smith.webp",
+            "alt": "Robert Smith in blue light at Frequency Festival in 2012"
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "Try following just the cymbals through the opening of “Alone”. The chords keep coming back to the same few places. Above them, Jason Cooper keeps changing the size of the room, letting a crash hang over one turn and closing the next with a small, dry tick.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "By the time Robert Smith comes in, the melody already feels familiar. He sings in short, careful phrases, with an almost conversational catch at their ends. The distance between that very human sound and the enormous backing is what catches me on each listen.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "There is a cost to all that weight. A few lovely guitar details all but vanish when the keyboards swell. Headphones help, particularly in the last stretch, where a high line keeps surfacing at the edge of the mix.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "The real test of a long introduction comes on the second play. Knowing exactly when the voice will arrive, I still want to hear every bar that leads up to it.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ],
+          "review_type": "Song",
+          "review_slug": "alone"
+        },
+        "bylines": [
+          {
+            "byline": "desk"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "reviews"
+          ]
+        }
       }
     ],
     "releases": [

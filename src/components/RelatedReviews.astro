@@ -1,35 +1,86 @@
 ---
-import { getEmDashCollection } from "emdash";
+import { Image } from "emdash/ui";
+import type { Article } from "../lib/articles";
 import { reviewTypes, type ReviewType } from "../lib/reviews";
 import Icon from "./Icon.astro";
 interface Props {
   type: ReviewType;
-  slug: string;
+  entries: Article[];
 }
-const { type, slug } = Astro.props;
-const { entries, error } = await getEmDashCollection("posts", {
-  where: { category: "reviews", review_type: reviewTypes[type].value, review_slug: slug },
-  orderBy: { published_at: "desc" },
-  limit: 6,
-});
-if (error) throw error;
+const { type, entries } = Astro.props;
 ---
 
 {entries.length > 0 && (
   <section class="frame listing border-t border-white/15" aria-labelledby="related-reviews">
-    <h2 class="section-title print mb-6" id="related-reviews">
+    <h2 class="section-title print mb-6 scroll-mt-8" id="related-reviews">
       {reviewTypes[type].value} reviews
     </h2>
-    {entries.map((post) => (
-      <a
-        href={"/posts/" + post.id}
-        class="flex items-center justify-between gap-5 py-5 border-t border-white/15 text-link font-semibold text-lg sm:text-xl"
-      >
-        {post.data.title}
-        <span class="text-accent">
-          <Icon name="right" />
-        </span>
+    {entries.map(({ id, data }) => (
+      <a href={"/posts/" + id} class="review">
+        {data.featured_image && (
+          <Image image={data.featured_image} sizes="(max-width:640px) 25vw, 225px" />
+        )}
+        <div>
+          <h3>{data.title}</h3>
+          {data.excerpt && <p>{data.excerpt}</p>}
+          <span class="small-label">
+            Read review <Icon name="right" size={18} />
+          </span>
+        </div>
       </a>
     ))}
   </section>
 )}
+<style>
+  .review {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.4rem);
+    padding: 1.55rem 0;
+    border-top: 1px solid #ffffff26;
+  }
+  .review :global(img) {
+    width: clamp(155px, 21%, 225px);
+    aspect-ratio: 1.54;
+    flex: none;
+    object-fit: cover;
+    object-position: 50% 34%;
+  }
+  h3 {
+    font-weight: 720;
+    font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+  p {
+    color: #c3c1c5;
+    line-height: 1.55;
+    max-width: 60ch;
+    margin-top: 0.5rem;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    color: #ff5269;
+  }
+  .review:hover h3 {
+    color: #ff5269;
+  }
+  @media (max-width: 640px) {
+    .review :global(img) {
+      width: 28%;
+      aspect-ratio: 1;
+    }
+    h3 {
+      font-size: clamp(1.03rem, 4.7vw, 1.32rem);
+    }
+    p {
+      display: none;
+    }
+    span {
+      margin-top: 0.65rem;
+    }
+  }
+</style>

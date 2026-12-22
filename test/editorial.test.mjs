@@ -25,8 +25,12 @@ test("review filters match the EmDash choices and keep the selected tab during p
 
 test("each sample review points to a published entry in the right collection", () => {
   const reviews = content.posts.filter((p) => p.taxonomies?.category.includes("reviews"));
-  assert.equal(reviews.length, 2);
+  for (const kind of kinds) {
+    assert.ok(reviews.filter(({ data }) => reviewKey(data.review_type) === kind).length >= 2, kind);
+  }
+  assert.equal(new Set(reviews.map((p) => p.slug)).size, reviews.length);
   for (const { data } of reviews) {
+    assert.ok(data.featured_image && data.excerpt && data.content.length);
     const { collection } = reviewTypes[reviewKey(data.review_type)];
     assert.ok(
       content[collection].some(

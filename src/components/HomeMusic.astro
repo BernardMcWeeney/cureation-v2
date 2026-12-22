@@ -1,0 +1,377 @@
+---
+import type { homeMusic } from "../lib/home";
+import { dateLabel, releaseUrl, runtime } from "../lib/music";
+import Anniversaries from "./Anniversaries.astro";
+import Icon from "./Icon.astro";
+
+type Props = Awaited<ReturnType<typeof homeMusic>>;
+const { today, song, album, anniversaries } = Astro.props;
+const songUrl = song && "/songs/" + encodeURIComponent(song.slug);
+const tracks = album?.tracks ?? [];
+const length = runtime(tracks);
+---
+
+{song && (
+  <section class="spotlight daily" aria-labelledby="daily">
+    <img class="wash" alt="" src={song.record.cover?.src || "/cureation.svg"} loading="lazy" />
+    <div class="frame feature">
+      <a
+        class="art single"
+        href={releaseUrl(song.record)}
+        aria-label={"View album " + song.record.title}
+      >
+        <span class="vinyl" aria-hidden="true"></span>
+        <img
+          src={song.record.cover?.src || "/cureation.svg"}
+          alt=""
+          width="480"
+          height="480"
+          loading="lazy"
+        />
+      </a>
+      <div class="copy">
+        <p class="eyebrow small-label" id="daily">
+          Song of the day{" "}
+          <span>
+            {today.day} {today.name}
+          </span>
+        </p>
+        <h2 class="display print">
+          <a href={songUrl}>{song.title}</a>
+        </h2>
+        {song.quote && <blockquote>“{song.quote}”</blockquote>}
+        <p class="source">
+          From{" "}
+          <a href={releaseUrl(song.record)} class="text-link">
+            {song.record.title}
+          </a>{" "}
+          <span>·</span> {song.record.released.slice(0, 4)}
+        </p>
+        <a href={songUrl} class="action">
+          {song.quote ? "Lyrics & live history" : "Song & live history"}{" "}
+          <Icon name="right" size={20} />
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+{anniversaries.length > 0 && <Anniversaries month={today.name} entries={anniversaries} />}
+
+{album && (
+  <section class="spotlight monthly" aria-labelledby="monthly">
+    <div class="frame feature">
+      <a class="art sleeve" href={releaseUrl(album)} aria-label={"View album " + album.title}>
+        <img
+          src={album.cover?.src || "/cureation.svg"}
+          alt=""
+          width="480"
+          height="480"
+          loading="lazy"
+        />
+        <span class="print" aria-hidden="true">
+          {album.released.slice(0, 4)}
+        </span>
+      </a>
+      <div class="copy">
+        <p class="eyebrow small-label" id="monthly">
+          Album of the month <span>{today.name}</span>
+        </p>
+        <h2 class:list={["display print", { long: album.title.length > 20 }]}>
+          <a href={releaseUrl(album)}>{album.title}</a>
+        </h2>
+        {album.summary && <p class="summary">{album.summary}</p>}
+        <dl>
+          <div>
+            <dt class="small-label">Released</dt>
+            <dd>{dateLabel(album.released)}</dd>
+          </div>
+          {tracks.length > 0 && (
+            <div>
+              <dt class="small-label">Tracks</dt>
+              <dd>{tracks.length}</dd>
+            </div>
+          )}
+          {length && (
+            <div>
+              <dt class="small-label">Length</dt>
+              <dd>{length}</dd>
+            </div>
+          )}
+        </dl>
+        <a class="action" href={releaseUrl(album)}>
+          Explore album <Icon name="right" size={20} />
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0b0b0c;
+    border-top: 1px solid #ffffff20;
+  }
+  .daily {
+    border-bottom: 1px solid #ffffff20;
+  }
+  .wash {
+    position: absolute;
+    inset: -15%;
+    height: 130%;
+    width: 130%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.38;
+    filter: blur(64px) saturate(1.5);
+    mask-image: linear-gradient(to right, #000, transparent 95%);
+    z-index: -2;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/grain.svg");
+    opacity: 0.07;
+    mix-blend-mode: screen;
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 6.8vw, 7.5rem);
+    align-items: center;
+    padding-block: clamp(3.75rem, 6.6vw, 7rem);
+  }
+  .monthly .feature {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.85rem;
+    letter-spacing: 0.13em;
+  }
+  .eyebrow::before {
+    content: "";
+    height: 3px;
+    width: 33px;
+    background: var(--color-accent);
+  }
+  .eyebrow span {
+    color: #c3c1c5;
+    padding-left: 0.85rem;
+    border-left: 1px solid #ffffff4d;
+  }
+  h2 {
+    margin-top: 1.35rem;
+    font-size: clamp(3.1rem, 5.25vw, 5.6rem);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  h2.long {
+    font-size: clamp(2.85rem, 4.6vw, 5.1rem);
+  }
+  .art {
+    position: relative;
+    display: block;
+  }
+  .art img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    box-shadow: 0 15px 35px #0008;
+  }
+  .single {
+    width: 74%;
+    max-width: 415px;
+    margin-left: 2.5%;
+    transform: rotate(-4deg);
+  }
+  .vinyl {
+    position: absolute;
+    z-index: -1;
+    width: 97%;
+    height: 97%;
+    top: 1.5%;
+    left: 33%;
+    border-radius: 50%;
+    box-shadow:
+      0 12px 30px #0008,
+      inset 0 0 0 2px #ffffff20;
+    background:
+      repeating-radial-gradient(circle closest-side, #ffffff0f 0 1px, transparent 1px 3px),
+      conic-gradient(
+        from 25deg,
+        #09090a,
+        #48484c 9%,
+        #080809 15%,
+        #171719 24%,
+        #080808 31%,
+        #333338 40%,
+        #09090a 49%
+      );
+    transition: transform 0.35s ease;
+  }
+  .single:hover .vinyl {
+    transform: translateX(5%);
+  }
+  .sleeve {
+    grid-area: 1 / 2;
+    width: 90%;
+    max-width: 465px;
+    justify-self: center;
+    box-shadow: 12px 12px 0 #cf1130;
+    margin-bottom: 12px;
+  }
+  .sleeve span {
+    position: absolute;
+    right: -0.24em;
+    bottom: -0.26em;
+    padding: 0.1em;
+    font: 400 clamp(3.7rem, 6.55vw, 6.7rem)/1 var(--font-display);
+    transform: rotate(-5deg);
+    text-shadow:
+      4px 4px #0a0a0b,
+      6px 6px #0a0a0b;
+  }
+  blockquote {
+    margin: 1.6rem 0 1.15rem;
+    max-width: 27ch;
+    font-size: clamp(1.38rem, 2.1vw, 2.1rem);
+    line-height: 1.38;
+    font-style: italic;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .source {
+    color: #c3c1c5;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+  .source a {
+    font-weight: 680;
+    color: var(--color-paper);
+  }
+  .source a:hover {
+    color: #ff5269;
+  }
+  .source span {
+    margin-inline: 0.35rem;
+    color: var(--color-accent);
+  }
+  .action {
+    margin-top: 2rem;
+  }
+  .summary {
+    margin-top: 1.35rem;
+    font-size: clamp(1rem, 1.2vw, 1.18rem);
+    line-height: 1.7;
+    color: #d5d4d7;
+    text-wrap: pretty;
+    max-width: 39em;
+  }
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(1.5rem, 3vw, 3rem);
+    margin-top: 1.75rem;
+    border-top: 1px solid #ffffff26;
+    padding-top: 1.4rem;
+  }
+  dt {
+    font-size: 0.7rem;
+    color: var(--color-muted);
+  }
+  dd {
+    margin-top: 0.35rem;
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .feature,
+    .monthly .feature {
+      gap: 2rem;
+    }
+    .eyebrow {
+      font-size: 0.69rem;
+      letter-spacing: 0.075em;
+      gap: 0.6rem;
+    }
+    .eyebrow::before {
+      width: 24px;
+    }
+    .eyebrow span {
+      padding-left: 0.6rem;
+    }
+    dd {
+      font-size: 0.91rem;
+    }
+  }
+  @media (max-width: 740px) {
+    .feature,
+    .monthly .feature {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 3rem;
+      gap: 1.7rem;
+    }
+    .copy {
+      display: contents;
+    }
+    .eyebrow {
+      grid-area: 1 / 1;
+    }
+    .sleeve,
+    .single {
+      grid-area: 2 / 1;
+    }
+    .sleeve {
+      width: min(74%, 310px);
+      margin: 0.5rem 0 1.1rem;
+      box-shadow: 8px 8px 0 #cf1130;
+    }
+    .single {
+      width: min(68%, 290px);
+      margin: 0.9rem auto 0.5rem;
+      left: max(-10%, -41px);
+    }
+    .wash {
+      mask-image: linear-gradient(#000, transparent 90%);
+    }
+    h2,
+    h2.long {
+      margin: 0;
+      font-size: clamp(2.7rem, 10vw, 3.8rem);
+    }
+    blockquote,
+    .summary {
+      margin: -0.6rem 0 0;
+    }
+    .source {
+      margin: -0.65rem 0 0;
+      font-size: 0.94rem;
+    }
+    dl {
+      margin: 0;
+      padding-top: 1.1rem;
+    }
+    .action {
+      margin: 0;
+      justify-self: start;
+    }
+  }
+  @media (max-width: 380px) {
+    .eyebrow {
+      font-size: 0.63rem;
+    }
+    dl {
+      gap: 1rem;
+    }
+    dd {
+      font-size: 0.82rem;
+    }
+  }
+</style>

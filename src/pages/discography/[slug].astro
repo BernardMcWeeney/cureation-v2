@@ -1,6 +1,8 @@
 ---
 import { decodeSlug } from "emdash";
 import Icon from "../../components/Icon.astro";
+import { relatedReviews } from "../../lib/articles";
+import ReviewLink from "../../components/ReviewLink.astro";
 import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import {
@@ -22,7 +24,11 @@ const entry = await getRecord(slug);
 if (!entry) return Astro.rewrite("/404");
 const { title, released, cover, kind, tracks = [], label, summary } = entry.data;
 const type = formatFor(kind);
-const [songs, siblings] = await Promise.all([songsFor(tracks), releases(type)]);
+const [songs, siblings, reviews] = await Promise.all([
+  songsFor(tracks),
+  releases(type),
+  relatedReviews("album", slug),
+]);
 const position = siblings.findIndex((r) => r.slug === slug);
 const previous = siblings[position - 1];
 const next = position >= 0 ? siblings[position + 1] : undefined;
@@ -125,6 +131,7 @@ const length = runtime(tracks);
             {label}
           </p>
         )}
+        <ReviewLink type="album" count={reviews.length} />
       </div>
       <section class="tracklist" aria-labelledby="track-heading">
         <div class="flex flex-wrap gap-3 justify-between items-center mb-5">
@@ -168,7 +175,7 @@ const length = runtime(tracks);
       </section>
     </div>
   </article>
-  <RelatedReviews type="album" slug={slug} />
+  <RelatedReviews type="album" entries={reviews} />
 </Site>
 
 <style>

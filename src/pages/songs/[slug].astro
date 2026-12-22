@@ -1,5 +1,7 @@
 ---
 import { decodeSlug, getEmDashEntry } from "emdash";
+import { relatedReviews } from "../../lib/articles";
+import ReviewLink from "../../components/ReviewLink.astro";
 import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import Icon from "../../components/Icon.astro";
@@ -11,7 +13,11 @@ const { entry, error } = await getEmDashEntry("songs", slug);
 if (error) throw error;
 if (!entry) return Astro.rewrite("/404");
 const { title, lyrics, instrumental, album, writer, composer } = entry.data;
-const [release, live] = await Promise.all([album ? getRecord(album) : null, performances(title)]);
+const [release, live, reviews] = await Promise.all([
+  album ? getRecord(album) : null,
+  performances(title),
+  relatedReviews("song", slug),
+]);
 const record = release?.data;
 const tracks = record?.tracks ?? [];
 const index = tracks.findIndex((t) => t.song === slug);
@@ -76,6 +82,7 @@ const credit = writer && composer === writer ? "Written and composed by" : "Writ
         <h1 class="display print" {...entry.edit.title}>
           {title}
         </h1>
+        <ReviewLink type="song" count={reviews.length} />
         {lyrics ? (
           <section aria-labelledby="lyrics">
             <div class="tools">
@@ -159,7 +166,7 @@ const credit = writer && composer === writer ? "Written and composed by" : "Writ
       </div>
     </div>
   </article>
-  <RelatedReviews type="song" slug={slug} />
+  <RelatedReviews type="song" entries={reviews} />
 </Site>
 
 <script>

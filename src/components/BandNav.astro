@@ -1,17 +1,12 @@
 ---
 import SectionNav from "./SectionNav.astro";
 interface Props {
-  active: "history" | "members" | "about";
+  active: "history" | "members";
 }
 const links = {
   history: { label: "Band history", href: "/band" },
   members: { label: "Members", href: "/band/members" },
-  about: { label: "About Cureation", href: "/pages/about" },
 };
 ---
 
-<SectionNav
-  label="Band and site"
-  links={Object.values(links)}
-  active={links[Astro.props.active].href}
-/>
+<SectionNav label="The Band" links={Object.values(links)} active={links[Astro.props.active].href} />

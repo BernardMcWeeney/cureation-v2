@@ -10,11 +10,11 @@ const { slides } = Astro.props;
 ---
 
 <section class="hero" aria-roledescription="carousel" aria-label="Featured articles">
-  <div aria-live="polite">
+  <div class="deck" aria-live="off">
     {slides.map(({ id, data }, i) => (
       <article
         class="slide"
-        hidden={i !== 0}
+        inert={i !== 0}
         aria-roledescription="slide"
         aria-label={`${i + 1} of ${slides.length}`}
       >
@@ -52,6 +52,10 @@ const { slides } = Astro.props;
         </span>
         <span class="text-muted">{String(slides.length).padStart(2, "0")}</span>
       </div>
+      <button type="button" class="icon rotation" data-rotation aria-label="Pause slideshow" hidden>
+        <Icon name="pause" size={18} />
+        <Icon name="play" size={18} />
+      </button>
       <button class="icon" data-dir="-1" aria-label="Previous featured article">
         <Icon name="left" />
       </button>
@@ -62,40 +66,100 @@ const { slides } = Astro.props;
   )}
 </section>
 <script>
-  const hero = document.querySelector<HTMLElement>(".hero")!;
-  const slides = hero.querySelectorAll<HTMLElement>(".slide");
-  let current = 0;
-  function change(direction: number) {
-    if (slides.length < 2) return;
-    slides[current].hidden = true;
-    current = (current + direction + slides.length) % slides.length;
-    slides[current].hidden = false;
-    hero.querySelector("[data-number]")!.textContent = String(current + 1).padStart(2, "0");
-    hero.querySelector<HTMLElement>(".track span")!.style.transform =
-      "translateX(" + current * 100 + "%)";
+  function carousel(hero: HTMLElement) {
+    const slides = hero.querySelectorAll<HTMLElement>(".slide");
+    const toggle = hero.querySelector<HTMLButtonElement>("[data-rotation]");
+    if (slides.length < 2 || !toggle) return;
+    const deck = hero.querySelector<HTMLElement>(".deck")!;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = motion.matches;
+    let visible = false;
+    let hovering = false;
+    let touching = false;
+    let timer: number | undefined;
+    let current = 0;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      const waiting =
+        paused ||
+        !visible ||
+        document.hidden ||
+        hovering ||
+        touching ||
+        deck.contains(document.activeElement);
+      deck.setAttribute("aria-live", waiting ? "polite" : "off");
+      if (!waiting) timer = window.setTimeout(() => change(1), 8000);
+    }
+    function setPaused(value: boolean) {
+      paused = value;
+      toggle!.toggleAttribute("data-paused", paused);
+      toggle!.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      schedule();
+    }
+    function change(direction: number) {
+      slides[current].inert = true;
+      current = (current + direction + slides.length) % slides.length;
+      slides[current].inert = false;
+      hero.querySelector("[data-number]")!.textContent = String(current + 1).padStart(2, "0");
+      hero.querySelector<HTMLElement>(".track span")!.style.transform =
+        "translateX(" + current * 100 + "%)";
+      schedule();
+    }
+    toggle.hidden = false;
+    setPaused(paused);
+    toggle.addEventListener("click", () => setPaused(!paused));
+    motion.addEventListener("change", () => {
+      if (motion.matches) setPaused(true);
+    });
+    document.addEventListener("visibilitychange", schedule);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(hero);
+    deck.addEventListener("focusin", schedule);
+    deck.addEventListener("focusout", () => queueMicrotask(schedule));
+    deck.addEventListener("pointerenter", (e) => {
+      hovering = e.pointerType === "mouse";
+      schedule();
+    });
+    deck.addEventListener("pointerleave", () => {
+      hovering = false;
+      schedule();
+    });
+    for (const button of hero.querySelectorAll<HTMLButtonElement>("button[data-dir]")) {
+      button.addEventListener("click", () => change(Number(button.dataset.dir)));
+    }
+
+    let x = 0,
+      y = 0;
+    hero.addEventListener(
+      "touchstart",
+      (e) => {
+        touching = true;
+        schedule();
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    function release() {
+      touching = false;
+      schedule();
+    }
+    hero.addEventListener("touchcancel", release);
+    hero.addEventListener(
+      "touchend",
+      (e) => {
+        release();
+        const dx = e.changedTouches[0].clientX - x;
+        const dy = e.changedTouches[0].clientY - y;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) change(dx < 0 ? 1 : -1);
+      },
+      { passive: true },
+    );
   }
-  for (const button of hero.querySelectorAll<HTMLButtonElement>("button[data-dir]")) {
-    button.addEventListener("click", () => change(Number(button.dataset.dir)));
-  }
-  let x = 0,
-    y = 0;
-  hero.addEventListener(
-    "touchstart",
-    (e) => {
-      x = e.touches[0].clientX;
-      y = e.touches[0].clientY;
-    },
-    { passive: true },
-  );
-  hero.addEventListener(
-    "touchend",
-    (e) => {
-      const dx = e.changedTouches[0].clientX - x;
-      const dy = e.changedTouches[0].clientY - y;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) change(dx < 0 ? 1 : -1);
-    },
-    { passive: true },
-  );
+  document.querySelectorAll<HTMLElement>(".hero").forEach(carousel);
 </script>
 
 <style>
@@ -115,7 +179,16 @@ const { slides } = Astro.props;
     opacity: 0.12;
     mix-blend-mode: screen;
   }
-  .slide:not([hidden]) {
+  /* Stack all stories so a longer headline never moves the page on rotation. */
+  .deck {
+    display: grid;
+  }
+  .slide[inert] {
+    visibility: hidden;
+  }
+  .slide {
+    grid-area: 1 / 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     min-height: clamp(510px, 40vw, 660px);
@@ -125,6 +198,8 @@ const { slides } = Astro.props;
     position: absolute;
     inset: 0 0 0 19%;
     z-index: -1;
+  }
+  .slide:not([inert]) .hero-photo {
     animation: appear 0.38s;
   }
   .hero-photo :global(img) {
@@ -216,6 +291,10 @@ const { slides } = Astro.props;
     height: 45px;
     pointer-events: auto;
   }
+  .rotation[data-paused] :global(svg:first-child),
+  .rotation:not([data-paused]) :global(svg:last-child) {
+    display: none;
+  }
   .controls button:hover {
     color: #101011;
     background: var(--color-paper);
@@ -266,7 +345,7 @@ const { slides } = Astro.props;
     .hero-photo::after {
       background: linear-gradient(0deg, #09090a 0%, #09090ac9 16%, transparent 58%);
     }
-    .slide:not([hidden]) {
+    .slide {
       min-height: 0;
       padding: min(60vw, 310px) 0 2rem;
     }
@@ -301,7 +380,9 @@ const { slides } = Astro.props;
       max-width: 31rem;
     }
     .controls {
-      bottom: 2rem;
+      position: static;
+      padding: 1.1rem 0 1.6rem;
+      border-top: 1px solid #ffffff24;
       gap: 0.5rem;
     }
     .controls button,
@@ -310,12 +391,11 @@ const { slides } = Astro.props;
       height: 46px;
     }
     .counter {
-      display: none;
+      margin: 0 auto 0 0;
+      gap: 0.55rem;
     }
-  }
-  @media (max-width: 380px) {
-    .intro :global(.bookmark) {
-      display: none;
+    .track {
+      width: clamp(34px, 14vw, 95px);
     }
   }
 </style>

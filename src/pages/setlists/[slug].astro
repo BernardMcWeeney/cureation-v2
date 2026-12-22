@@ -2,6 +2,8 @@
 import { decodeSlug, getEmDashEntry } from "emdash";
 import Icon from "../../components/Icon.astro";
 import LiveDetail from "../../components/live/LiveDetail.astro";
+import { relatedReviews } from "../../lib/articles";
+import ReviewLink from "../../components/ReviewLink.astro";
 import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import { neighbours, songLinks } from "../../lib/live";
@@ -20,9 +22,10 @@ const venue = entry.references?.venue.entries[0]?.data;
 const tour = entry.references?.tour.entries[0]?.data;
 const date = dateLabel(show.show_date);
 const { groups, count } = parseSetlist(show.setlist);
-const [adjacent, links] = await Promise.all([
+const [adjacent, links, reviews] = await Promise.all([
   neighbours(show.show_date, slug),
   count ? songLinks() : new Map<string, string>(),
+  relatedReviews("show", slug),
 ]);
 const sources = [
   { url: safeWebsite(show.source_url), label: "Setlist source" },
@@ -79,7 +82,7 @@ const partial = /only \d+ titles are documented|incomplete|partial setlist/i.tes
           ),
       )}
     </div>
-    {(tour?.slug || venue?.slug) && (
+    {(tour?.slug || venue?.slug || reviews.length > 0) && (
       <div slot="context" class="context">
         {tour?.slug && (
           <a class="text-link" href={"/tours/" + tour.slug}>
@@ -95,6 +98,7 @@ const partial = /only \d+ titles are documented|incomplete|partial setlist/i.tes
             <Icon name="right" size={17} />
           </a>
         )}
+        <ReviewLink type="show" count={reviews.length} />
       </div>
     )}
     <div class="columns">
@@ -163,7 +167,7 @@ const partial = /only \d+ titles are documented|incomplete|partial setlist/i.tes
       </aside>
     </div>
   </LiveDetail>
-  <RelatedReviews type="show" slug={slug} />
+  <RelatedReviews type="show" entries={reviews} />
 </Site>
 <style>
   .controls,

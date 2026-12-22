@@ -40,6 +40,16 @@ export async function articles(
   return result;
 }
 
+export async function relatedReviews(type: ReviewType, slug: string) {
+  const { entries, error } = await getEmDashCollection("posts", {
+    where: { category: "reviews", review_type: reviewTypes[type].value, review_slug: slug },
+    orderBy: { published_at: "desc" },
+    limit: 6,
+  });
+  if (error) throw error;
+  return entries;
+}
+
 export async function categories() {
   const tree = await getTaxonomyTerms("category", { includeCounts: false });
   function flatten(terms: TaxonomyTerm[]): TaxonomyTerm[] {

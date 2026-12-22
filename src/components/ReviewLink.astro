@@ -1,0 +1,24 @@
+---
+import { reviewTypes, type ReviewType } from "../lib/reviews";
+import Icon from "./Icon.astro";
+interface Props {
+  type: ReviewType;
+  count: number;
+}
+const { type, count } = Astro.props;
+---
+
+{count > 0 && (
+  <a
+    class:list={[
+      "small-label inline-flex items-center gap-2 min-h-11 text-[#ff5269] hover:text-paper",
+      type !== "show" && "mt-3",
+    ]}
+    href="#related-reviews"
+  >
+    {reviewTypes[type].value} {count === 1 ? "review" : "reviews"}
+    <span class="rotate-90">
+      <Icon name="right" size={17} />
+    </span>
+  </a>
+)}
