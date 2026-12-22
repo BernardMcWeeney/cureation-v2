@@ -4,6 +4,9 @@ import { articles } from "../lib/articles";
 import Site from "../layouts/Site.astro";
 import Card from "./Card.astro";
 import Icon from "./Icon.astro";
+import LiveHeader from "./live/LiveHeader.astro";
+import SectionNav from "./SectionNav.astro";
+import { kinds, reviewType, reviewTypes, reviewUrl } from "../lib/reviews";
 interface Props {
   category?: string;
   terms: TaxonomyTerm[];
@@ -11,51 +14,94 @@ interface Props {
 const { category, terms } = Astro.props;
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 const term = terms.find((t) => t.slug === category);
-const { entries, nextCursor } = await articles(12, category, cursor);
+const reviews = category === "reviews";
+const selected = reviews ? reviewType(Astro.url.searchParams.get("type")) : undefined;
+const { entries, nextCursor } = await articles(12, category, cursor, selected);
+const reviewLinks = [
+  { href: reviewUrl(), label: "All reviews" },
+  ...kinds.map((k) => ({ href: reviewUrl(k), label: reviewTypes[k].label })),
+];
+const pageLink = (next?: string) =>
+  reviews
+    ? reviewUrl(selected, next)
+    : Astro.url.pathname + (next ? "?cursor=" + encodeURIComponent(next) : "");
 const title = term?.label ?? "Archive";
 ---
 
-<Site title={title} description={term?.description}>
+<Site
+  title={
+    category === "live"
+      ? "Live articles"
+      : selected
+        ? reviewTypes[selected].value + " reviews"
+        : title
+  }
+  description={term?.description}
+>
   <section class="frame listing">
-    {category === "live" && (
-      <a class="small-label text-link inline-flex items-center gap-3 mb-5" href="/setlists">
-        <Icon name="left" size={18} />
-        Live archive
-      </a>
+    {category === "live" ? (
+      <LiveHeader section="articles" />
+    ) : (
+      <h1 class="display print">{title}</h1>
     )}
-    <h1 class="display print">{category === "live" ? "Live articles" : title}</h1>
     {term?.description && <p class="mt-4 text-muted">{term.description}</p>}
-    <nav
-      aria-label="Article categories"
-      class="flex flex-wrap gap-y-3 gap-x-6 my-8 border-y border-white/15 py-4"
-    >
-      <a class:list={["text-link small-label", !term && "text-accent"]} href="/posts">
-        All articles
-      </a>
-      {terms.map((t) => (
-        <a
-          class:list={["text-link small-label", category === t.slug && "text-accent"]}
-          href={"/category/" + t.slug}
+    {reviews ? (
+      <SectionNav label="Review types" links={reviewLinks} active={reviewUrl(selected)} />
+    ) : (
+      category !== "live" && (
+        <nav
+          aria-label="Article categories"
+          class="flex flex-wrap gap-y-3 gap-x-6 my-8 border-y border-white/15 py-4"
         >
-          {t.label}
-        </a>
-      ))}
-    </nav>
+          <a class:list={["text-link small-label", !term && "text-accent"]} href="/posts">
+            All articles
+          </a>
+          {terms.map((t) => (
+            <a
+              class:list={["text-link small-label", category === t.slug && "text-accent"]}
+              href={"/category/" + t.slug}
+            >
+              {t.label}
+            </a>
+          ))}
+        </nav>
+      )
+    )}
     <div class="article-grid">
       {entries.map((post) => (
         <Card post={post} />
       ))}
     </div>
-    {!entries.length && <p class="text-muted">No articles here yet.</p>}
+    {!entries.length &&
+      (selected ? (
+        <div class="py-4">
+          <p class="text-lg text-muted mb-5">
+            No {reviewTypes[selected].value.toLowerCase()} reviews have been published yet.
+          </p>
+          <a
+            href={reviewTypes[selected].path}
+            class="small-label text-link inline-flex items-center gap-3"
+          >
+            {selected === "show"
+              ? "Browse shows & setlists"
+              : selected === "album"
+                ? "Browse albums"
+                : "Browse songs"}
+            <Icon name="right" size={18} />
+          </a>
+        </div>
+      ) : (
+        <p class="text-muted">No articles here yet.</p>
+      ))}
     {(cursor || nextCursor) && (
       <nav class="mt-12 flex items-center gap-8" aria-label="More articles">
         {cursor && (
-          <a class="small-label text-link" href={Astro.url.pathname}>
+          <a class="small-label text-link" href={pageLink()}>
             First page
           </a>
         )}
         {nextCursor && (
-          <a class="action" href={"?cursor=" + encodeURIComponent(nextCursor)}>
+          <a class="action" href={pageLink(nextCursor)}>
             Older articles <Icon name="right" />
           </a>
         )}

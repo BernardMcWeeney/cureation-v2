@@ -2,6 +2,7 @@
 import { decodeSlug, getEmDashEntry } from "emdash";
 import Icon from "../../components/Icon.astro";
 import LiveDetail from "../../components/live/LiveDetail.astro";
+import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import { neighbours, songLinks } from "../../lib/live";
 import { dateLabel, pad } from "../../lib/music";
@@ -162,6 +163,7 @@ const partial = /only \d+ titles are documented|incomplete|partial setlist/i.tes
       </aside>
     </div>
   </LiveDetail>
+  <RelatedReviews type="show" slug={slug} />
 </Site>
 <style>
   .controls,

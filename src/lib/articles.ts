@@ -6,6 +6,8 @@ import {
   type InferCollectionData,
 } from "emdash";
 
+import { reviewTypes, type ReviewType } from "./reviews";
+
 export type Article = ContentEntry<InferCollectionData<"posts">>;
 
 export function published(date: Date) {
@@ -17,11 +19,21 @@ export function published(date: Date) {
   });
 }
 
-export async function articles(limit: number, category?: string, cursor?: string) {
+export async function articles(
+  limit: number,
+  category?: string,
+  cursor?: string,
+  review?: ReviewType,
+) {
   const result = await getEmDashCollection("posts", {
     limit,
     cursor,
-    where: category ? { category } : undefined,
+    where: category
+      ? {
+          category,
+          ...(category === "reviews" && review ? { review_type: reviewTypes[review].value } : {}),
+        }
+      : undefined,
     orderBy: { published_at: "desc" },
   });
   if (result.error) throw result.error;

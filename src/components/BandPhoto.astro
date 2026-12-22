@@ -1,0 +1,21 @@
+---
+import photos from "../lib/photos.json";
+interface Props {
+  src: string;
+}
+const photo = photos.find((p) => p.src === Astro.props.src)!;
+---
+
+<figure>
+  <img
+    src={photo.src}
+    alt={photo.title}
+    class="block aspect-[1.65] w-full object-cover object-[50%_35%]"
+  />
+  <figcaption class="text-xs leading-relaxed text-muted mt-3">
+    {photo.title}
+    <a class="text-link block" href="/credits">
+      Photograph by {photo.author} · CC BY-SA {photo.version}
+    </a>
+  </figcaption>
+</figure>

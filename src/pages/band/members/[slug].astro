@@ -1,0 +1,59 @@
+---
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Site from "../../../layouts/Site.astro";
+import Icon from "../../../components/Icon.astro";
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("members", slug);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+const { title, lineup, years, instruments, biography } = entry.data;
+const seo = getSeoMeta(entry, {
+  siteTitle: "Cureation",
+  siteUrl: Astro.url.origin,
+  path: Astro.url.pathname,
+});
+---
+
+<Site
+  title={title}
+  description={seo.description || [title, instruments, years].join(" · ")}
+  image={seo.ogImage}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "members", id: entry.data.id, slug }}
+>
+  <article class="frame listing max-w-4xl">
+    <a class="small-label inline-flex gap-3 items-center mb-6 text-link" href="/band/members">
+      <Icon name="left" size={18} /> Band members
+    </a>
+    <h1 class="display print" {...entry.edit.title}>
+      {title}
+    </h1>
+    <dl class="my-8 border-y border-white/15 grid sm:grid-cols-3 gap-5 py-5">
+      <div>
+        <dt class="small-label text-accent mb-1">Line-up</dt>
+        <dd {...entry.edit.lineup}>
+          {lineup === "Current" ? "Current live line-up" : "Former member"}
+        </dd>
+      </div>
+      <div>
+        <dt class="small-label text-accent mb-1">Years</dt>
+        <dd {...entry.edit.years}>{years}</dd>
+      </div>
+      <div>
+        <dt class="small-label text-accent mb-1">Instruments</dt>
+        <dd {...entry.edit.instruments}>{instruments}</dd>
+      </div>
+    </dl>
+    <div class="prose" {...entry.edit.biography}>
+      <PortableText value={biography} />
+    </div>
+    <div class="prose mt-9">
+      <a class="small-label inline-flex items-center gap-3" href="/band">
+        Band history <Icon name="right" size={18} />
+      </a>
+    </div>
+  </article>
+</Site>

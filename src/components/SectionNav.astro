@@ -1,0 +1,76 @@
+---
+interface Props {
+  label: string;
+  links: { href: string; label: string; compact?: string }[];
+  active: string;
+}
+const { links, label, active } = Astro.props;
+---
+
+<nav class="sections" aria-label={label}>
+  {links.map(({ href, label, compact }) => (
+    <a
+      class="small-label"
+      href={href}
+      aria-current={active === href ? "page" : undefined}
+      aria-label={compact ? label : undefined}
+    >
+      {compact ? (
+        <>
+          <span class="hidden sm:inline">{label}</span>
+          <span class="sm:hidden">{compact}</span>
+        </>
+      ) : (
+        label
+      )}
+    </a>
+  ))}
+</nav>
+<style>
+  .sections {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: clamp(1.45rem, 3vw, 3rem);
+    border-block: 1px solid #ffffff26;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  .sections a {
+    position: relative;
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    color: #b8b7bc;
+    white-space: nowrap;
+  }
+  .sections a:hover,
+  .sections a[aria-current] {
+    color: var(--color-paper);
+  }
+  .sections a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    background: var(--color-accent);
+    height: 3px;
+  }
+  @media (max-width: 680px) {
+    .sections {
+      column-gap: 0.35rem;
+      justify-content: space-between;
+      margin-block: 1.4rem;
+    }
+    .sections a {
+      min-height: 52px;
+      font-size: clamp(0.62rem, 2.52vw, 0.78rem);
+      letter-spacing: 0.04em;
+    }
+  }
+  @media (max-width: 370px) {
+    .sections a {
+      letter-spacing: 0;
+      font-size: 0.58rem;
+    }
+  }
+</style>

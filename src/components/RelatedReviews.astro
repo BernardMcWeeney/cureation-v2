@@ -1,0 +1,35 @@
+---
+import { getEmDashCollection } from "emdash";
+import { reviewTypes, type ReviewType } from "../lib/reviews";
+import Icon from "./Icon.astro";
+interface Props {
+  type: ReviewType;
+  slug: string;
+}
+const { type, slug } = Astro.props;
+const { entries, error } = await getEmDashCollection("posts", {
+  where: { category: "reviews", review_type: reviewTypes[type].value, review_slug: slug },
+  orderBy: { published_at: "desc" },
+  limit: 6,
+});
+if (error) throw error;
+---
+
+{entries.length > 0 && (
+  <section class="frame listing border-t border-white/15" aria-labelledby="related-reviews">
+    <h2 class="section-title print mb-6" id="related-reviews">
+      {reviewTypes[type].value} reviews
+    </h2>
+    {entries.map((post) => (
+      <a
+        href={"/posts/" + post.id}
+        class="flex items-center justify-between gap-5 py-5 border-t border-white/15 text-link font-semibold text-lg sm:text-xl"
+      >
+        {post.data.title}
+        <span class="text-accent">
+          <Icon name="right" />
+        </span>
+      </a>
+    ))}
+  </section>
+)}

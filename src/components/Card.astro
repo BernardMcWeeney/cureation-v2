@@ -2,12 +2,14 @@
 import { Image } from "emdash/ui";
 import { type Article, published } from "../lib/articles";
 import Bookmark from "./Bookmark.astro";
+import { reviewKey, reviewTypes, reviewUrl } from "../lib/reviews";
 interface Props {
   post: Article;
 }
 const { post } = Astro.props;
 const { title, publishedAt, featured_image, terms } = post.data;
-const category = terms?.category?.[0];
+const category = terms?.category?.find((t) => t.slug === "reviews") ?? terms?.category?.[0];
+const review = category?.slug === "reviews" && reviewKey(post.data.review_type);
 ---
 
 <article class="card">
@@ -23,8 +25,11 @@ const category = terms?.category?.[0];
       )}
     </a>
     {category && (
-      <a class="category small-label" href={"/category/" + category.slug}>
-        {category.label}
+      <a
+        class="category small-label"
+        href={review ? reviewUrl(review) : "/category/" + category.slug}
+      >
+        {review ? reviewTypes[review].value + " review" : category.label}
       </a>
     )}
     <Bookmark post={post} />

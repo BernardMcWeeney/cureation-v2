@@ -84,11 +84,7 @@ async function rows<T>(sql: string, params: Param[] = []) {
 }
 
 export async function overview() {
-  const [stats, years, countries] = await env.DB.batch<Record<string, unknown>>([
-    statement(`SELECT count(*) shows, min(show_date) first_show,max(show_date) last_show,
-      (SELECT count(*) FROM ec_tours t WHERE ${published("t")}) tours,
-      (SELECT count(*) FROM ec_venues v WHERE ${published("v")}) venues
-      FROM ec_shows s WHERE ${published("s")}`),
+  const [years, countries] = await env.DB.batch<Record<string, unknown>>([
     statement(
       `SELECT DISTINCT substr(show_date,1,4) AS year FROM ec_shows s WHERE ${published("s")} ORDER BY year DESC`,
     ),
@@ -97,13 +93,6 @@ export async function overview() {
     ),
   ]);
   return {
-    ...(stats.results[0] as {
-      shows: number;
-      first_show: string | null;
-      last_show: string | null;
-      tours: number;
-      venues: number;
-    }),
     years: years.results.map((x) => String(x.year)),
     countries: countries.results.map((x) => String(x.country)),
   };

@@ -5,6 +5,8 @@ import Site from "../../layouts/Site.astro";
 import Bookmark from "../../components/Bookmark.astro";
 import Card from "../../components/Card.astro";
 import { articles, published } from "../../lib/articles";
+import { reviewKey, reviewTypes, reviewUrl } from "../../lib/reviews";
+import Icon from "../../components/Icon.astro";
 import photos from "../../lib/photos.json";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -16,6 +18,14 @@ if (!post) return Astro.rewrite("/404");
 const [settings, recent] = await Promise.all([getSiteSettings(), articles(4)]);
 const others = recent.entries.filter((article) => article.id !== post.id).slice(0, 3);
 const { title, featured_image: image, content, excerpt, publishedAt, bylines, terms } = post.data;
+const review = terms?.category?.some((t) => t.slug === "reviews")
+  ? reviewKey(post.data.review_type)
+  : undefined;
+const subject = review && reviewTypes[review];
+const target =
+  subject && post.data.review_slug?.trim()
+    ? (await getEmDashEntry(subject.collection, post.data.review_slug.trim())).entry
+    : null;
 const photo = photos.find((p) => p.src === image?.src);
 const seo = getSeoMeta(post, {
   siteTitle: settings?.title || "Cureation",
@@ -38,8 +48,11 @@ const seo = getSeoMeta(post, {
     <header class="max-w-4xl mx-auto">
       <div class="flex flex-wrap gap-4 mb-5">
         {terms?.category?.map((t) => (
-          <a href={"/category/" + t.slug} class="small-label text-accent hover:underline">
-            {t.label}
+          <a
+            href={t.slug === "reviews" ? reviewUrl(review) : "/category/" + t.slug}
+            class="small-label text-accent hover:underline"
+          >
+            {t.slug === "reviews" && subject ? subject.value + " review" : t.label}
           </a>
         ))}
       </div>
@@ -88,6 +101,16 @@ const seo = getSeoMeta(post, {
     <div class="prose" {...post.edit.content}>
       <PortableText value={content} />
     </div>
+    {target && subject && (
+      <div class="prose border-t border-white/15 mt-10 pt-5">
+        <a
+          href={subject.path + "/" + target.id}
+          class="inline-flex items-center gap-3 font-semibold"
+        >
+          {subject.action} <Icon name="right" size={18} />
+        </a>
+      </div>
+    )}
   </article>
   {others.length > 0 && (
     <section class="frame listing border-t border-white/15">

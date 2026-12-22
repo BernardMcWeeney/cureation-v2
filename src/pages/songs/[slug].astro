@@ -1,5 +1,6 @@
 ---
 import { decodeSlug, getEmDashEntry } from "emdash";
+import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import Icon from "../../components/Icon.astro";
 import { performances } from "../../lib/live";
@@ -158,6 +159,7 @@ const credit = writer && composer === writer ? "Written and composed by" : "Writ
       </div>
     </div>
   </article>
+  <RelatedReviews type="song" slug={slug} />
 </Site>
 
 <script>

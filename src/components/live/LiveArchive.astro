@@ -1,5 +1,6 @@
 ---
 import Site from "../../layouts/Site.astro";
+import LiveHeader from "./LiveHeader.astro";
 import Icon from "../Icon.astro";
 import ShowList from "./ShowList.astro";
 import Pager from "./Pager.astro";
@@ -22,8 +23,6 @@ const first = (page - 1) * size + 1;
 const decades = Array.from(new Set(stats.years.map((y) => y.slice(0, 3) + "0")));
 const noun = isShows ? "show" : isTours ? "tour" : "venue";
 const fmt = (n: number) => n.toLocaleString("en-GB");
-const earliest = stats.first_show?.slice(0, 4);
-const latest = stats.last_show?.slice(0, 4);
 const sorting =
   type === "venues"
     ? [
@@ -48,45 +47,12 @@ withoutSong.searchParams.delete("page");
   description="Explore The Cure’s live history by show, setlist, tour and venue."
   image="/images/frequency.webp"
 >
-  <header class="live-banner">
-    <img class="stage" src="/images/frequency.webp" alt="" fetchpriority="high" />
-    <div class="frame">
-      <p class="kicker small-label">The Cure {earliest && " · " + earliest + "–" + latest}</p>
-      <h1 class="display print">Live archive</h1>
-      <p class="figures">
-        <span>
-          <b>{fmt(stats.shows)}</b> shows
-        </span>
-        <span>
-          <b>{stats.tours}</b> tours
-        </span>
-        <span>
-          <b>{fmt(stats.venues)}</b> venues
-        </span>
-        <span>
-          <b>{stats.countries.length}</b> countries
-        </span>
-      </p>
-    </div>
-  </header>
-  <div class="frame live">
-    <nav class="tabs" aria-label="Live archive">
-      {Object.entries(tabs).map(([key, title]) => (
-        <a href={"/" + key} class="small-label" aria-current={key === type ? "page" : undefined}>
-          {title}
-        </a>
-      ))}
-      <a class="small-label" href="/tours/map">
-        <span class="hidden sm:inline">Tour&nbsp;</span>Map
-      </a>
-      <a class="small-label" href="/category/live">
-        Live articles
-      </a>
-    </nav>
+  <div class="frame listing">
+    <LiveHeader section={type} />
     <form
       method="get"
       action={base + "#results"}
-      class="filters"
+      class:list={["filters", { "show-filters": isShows }]}
       role="search"
       aria-label={"Find " + noun + "s"}
     >
@@ -251,115 +217,12 @@ withoutSong.searchParams.delete("page");
   });
 </script>
 <style>
-  .live-banner {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: #09090a;
-    border-bottom: 1px solid #ffffff20;
-  }
-  .stage {
-    position: absolute;
-    inset: 0 0 0 auto;
-    height: 100%;
-    width: 67%;
-    object-fit: cover;
-    object-position: 50% 32%;
-    filter: brightness(1.38) saturate(0.95);
-    z-index: -3;
-  }
-  .live-banner:before,
-  .live-banner:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-  .live-banner:before {
-    background: linear-gradient(90deg, transparent 35%, #d5001c18);
-    z-index: -2;
-  }
-  .live-banner:after {
-    background:
-      linear-gradient(90deg, #09090a 32%, #09090ad9 41%, #09090a00 72%),
-      linear-gradient(0deg, #09090a9e, transparent 58%);
-  }
-  .live-banner .frame {
-    padding-block: clamp(2rem, 3.8vw, 4rem);
-  }
-  .kicker {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    letter-spacing: 0.14em;
-  }
-  .kicker:before {
-    content: "";
-    width: 34px;
-    height: 3px;
-    background: var(--color-accent);
-  }
-  h1 {
-    margin: 0.92rem 0 1.15rem;
-    font-size: clamp(3.2rem, 6.45vw, 6.4rem);
-  }
-  .figures {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    color: #dbdadd;
-    font-size: 0.95rem;
-  }
-  .figures span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.32rem;
-  }
-  .figures b {
-    font-weight: 720;
-    color: var(--color-paper);
-  }
-  .figures span + span::before {
-    content: "";
-    width: 4px;
-    height: 4px;
-    background: var(--color-accent);
-    margin-right: 0.63rem;
-    border-radius: 50%;
-  }
-  .live {
-    padding-bottom: 5rem;
-  }
-  .tabs {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.45rem, 3vw, 3rem);
-    border-bottom: 1px solid #ffffff26;
-  }
-  .tabs a {
-    position: relative;
-    display: flex;
-    min-height: 65px;
-    align-items: center;
-    color: #b8b7bc;
-  }
-  .tabs a:hover,
-  .tabs a[aria-current] {
-    color: var(--color-paper);
-  }
-  .tabs a[aria-current]::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    background: var(--color-accent);
-    height: 3px;
-  }
   .filters {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.7rem;
-    margin: 2rem 0 0.4rem;
+    margin-bottom: 0.4rem;
   }
   .find,
   select {
@@ -373,7 +236,7 @@ withoutSong.searchParams.delete("page");
   }
   .find {
     flex: 1;
-    min-width: 210px;
+    min-width: 15rem;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -396,7 +259,7 @@ withoutSong.searchParams.delete("page");
     color: #aeacb0;
   }
   select {
-    max-width: 19%;
+    max-width: 100%;
     cursor: pointer;
     padding-right: 0.7rem;
   }
@@ -502,7 +365,7 @@ withoutSong.searchParams.delete("page");
     line-height: 2;
     border-top: 1px solid #ffffff26;
   }
-  @media (min-width: 1220px) {
+  @media (min-width: 681px) {
     .recorded {
       order: 1;
       width: auto;
@@ -511,19 +374,8 @@ withoutSong.searchParams.delete("page");
     .filters button {
       order: 2;
     }
-    select {
-      max-width: 16%;
-    }
   }
   @media (max-width: 965px) {
-    .stage {
-      width: 73%;
-    }
-    .live-banner:after {
-      background:
-        linear-gradient(90deg, #09090a 26%, #09090a00 85%),
-        linear-gradient(0deg, #09090aa8, transparent 65%);
-    }
     .filters {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -544,54 +396,24 @@ withoutSong.searchParams.delete("page");
       display: none;
     }
   }
+  @media (min-width: 681px) and (max-width: 1219px) {
+    .show-filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto auto;
+    }
+    .show-filters .find {
+      grid-column: span 3;
+      min-width: 0;
+    }
+    .show-filters select {
+      width: 100%;
+      min-width: 0;
+    }
+  }
   @media (max-width: 680px) {
-    .live-banner .frame {
-      padding-block: 1.9rem 1.55rem;
-    }
-    .stage {
-      width: 86%;
-      object-position: 42% 34%;
-    }
-    .live-banner:after {
-      background:
-        linear-gradient(90deg, #09090a 14%, #09090a00 90%),
-        linear-gradient(0deg, #09090ae6, transparent 75%);
-    }
-    h1 {
-      font-size: clamp(2.6rem, 11.5vw, 4.2rem);
-      margin: 0.65rem 0 1.12rem;
-    }
-    .kicker {
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
-      gap: 0.55rem;
-    }
-    .kicker:before {
-      width: 24px;
-    }
-    .figures {
-      font-size: 0.8rem;
-      gap: 0.45rem 0.7rem;
-    }
-    .figures span:last-child {
-      display: none;
-    }
-    .figures span + span:before {
-      margin-right: 0.35rem;
-    }
-    .tabs {
-      gap: 0;
-      justify-content: space-between;
-    }
-    .tabs a {
-      min-height: 54px;
-      font-size: clamp(0.6rem, 2.52vw, 0.78rem);
-      letter-spacing: 0.04em;
-    }
     .filters {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.6rem;
-      margin-top: 1.35rem;
     }
     .find,
     select {
@@ -636,15 +458,6 @@ withoutSong.searchParams.delete("page");
     }
     #results {
       scroll-margin-top: 18.5rem;
-    }
-  }
-  @media (max-width: 365px) {
-    .tabs a {
-      letter-spacing: 0;
-      font-size: 0.56rem;
-    }
-    .figures {
-      font-size: 0.71rem;
     }
   }
 </style>

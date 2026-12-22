@@ -67,7 +67,8 @@ a {
 .primary {
   display: flex;
   align-items: center;
-  gap: clamp(1.45rem, 2.85vw, 3.25rem);
+  gap: clamp(1rem, 5vw - 2.5rem, 2.8rem);
+  white-space: nowrap;
 }
 .primary a,
 .small-label,
@@ -175,6 +176,18 @@ footer {
   }
   .action:hover {
     background-color: #c80a26;
+  }
+}
+@media (min-width: 966px) and (max-width: 1079px) {
+  .masthead .wordmark {
+    width: 156px;
+  }
+  .primary {
+    gap: 1.55vw;
+  }
+  .primary a {
+    font-size: 0.74rem;
+    letter-spacing: 0.07em;
   }
 }
 @media (max-width: 965px) {
@@ -303,5 +316,17 @@ footer {
 @media (max-width: 380px) {
   .section-title {
     font-size: 7.6vw;
+  }
+}
+
+/* Native controls on small screens and in high-contrast mode. */
+@media (min-width: 966px) and (forced-colors: none) {
+  main .filters select:not([multiple]) {
+    appearance: none;
+    padding-inline-end: 2.45rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23e4e3e5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.88rem center;
+    background-size: 15px 15px;
   }
 }

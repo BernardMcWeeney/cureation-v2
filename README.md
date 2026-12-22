@@ -8,10 +8,22 @@ Use [owner setup](https://cureation-v2.greenberry.workers.dev/setup) with the pr
 
 - **Articles** stores the headline, excerpt, featured image, body, categories and bylines. The first three illustrated articles among the seven most recent are featured. The lead story is omitted from the latest grid.
 - **Categories** controls the archive filters. The primary menu is editable separately in EmDash. Link a category to `/category/its-slug`.
-- **Pages** holds the About page and any other standalone pages. Each has a URL under `/pages/`.
+- **Pages** holds the About page, the band history and other standalone pages. Each has a URL under `/pages/`. The history page opens at `/band`.
 - **Search** uses the EmDash full-text index. Bookmarks store article titles and links in the reader’s browser. The RSS feed at `/rss.xml` includes the latest 20 published articles.
 
 The starter articles are examples. Review them before launch. Edit or remove them in EmDash. Changing `seed/seed.json` does not replace content in an existing database.
+
+## Reviews
+
+Write a review in **Articles** and assign the **Reviews** category. Select **Album**, **Song** or **Show** in **Review type** to include the article in the corresponding tab on [Reviews](https://cureation-v2.greenberry.workers.dev/category/reviews). Reviews without a type still appear under **All reviews**.
+
+To link a review to a record, song or concert, paste the last part of the subject’s URL into **Reviewed album, song or show slug**. For example, enter `the-head-on-the-door` for `/discography/the-head-on-the-door`. After publication, the review links to the album and the album lists its latest reviews. Use the same approach with a song at `/songs/…` or a show at `/setlists/…`. If you change a subject’s slug, update its reviews too.
+
+## The Band
+
+Edit **Pages → The Cure** for [Band history](https://cureation-v2.greenberry.workers.dev/band) and **Pages → About Cureation** for the publication’s own [About page](https://cureation-v2.greenberry.workers.dev/pages/about). Keep the page slugs `the-cure` and `about`. The history links to the full live archive, so load the live snapshot below when testing those links locally. The footer and About page share the social profiles in `src/components/SocialLinks.astro`.
+
+Use **Band members** for individual profiles. Set **Line-up** to **Current** for the live line-up or **Former** for past members. Start **Years with the band** with the first year so the [members directory](https://cureation-v2.greenberry.workers.dev/band/members) sorts correctly. The profile text can link to records, songs and shows. Published profiles appear in site search.
 
 ## Music
 

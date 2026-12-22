@@ -5,6 +5,8 @@ import Icon from "../components/Icon.astro";
 import { dateLabel } from "../lib/music";
 const collections: Record<string, [string, string]> = {
   posts: ["Article", "/posts/"],
+  members: ["Band member", "/band/members/"],
+  pages: ["Page", "/pages/"],
   releases: ["Release", "/discography/"],
   songs: ["Song", "/songs/"],
   venues: ["Venue", "/venues/"],
@@ -46,8 +48,8 @@ if (q) {
       <input
         class="min-w-0 flex-1 border border-white/30 bg-white/5 px-4 rounded-sm"
         type="search"
-        aria-label="Search articles, music and live shows"
-        placeholder="Music, articles and live shows"
+        aria-label="Search articles, music, live shows and the band"
+        placeholder="Artists, music, articles and shows"
         value={q}
         name="q"
         maxlength="160"
@@ -74,7 +76,11 @@ if (q) {
               <li class="border-t border-white/20">
                 <a
                   class="text-link flex items-center justify-between gap-5 py-5 text-lg sm:text-2xl font-bold"
-                  href={collections[item.collection][1] + (item.slug || item.id)}
+                  href={
+                    item.collection === "pages" && item.slug === "the-cure"
+                      ? "/band"
+                      : collections[item.collection][1] + (item.slug || item.id)
+                  }
                 >
                   <span>
                     <span class="small-label text-muted block mb-1">
@@ -104,7 +110,7 @@ if (q) {
         </div>
       ) : (
         <p class="break-words">
-          No results found for “{q}”. Try another song, album, venue or city.
+          No results found for “{q}”. Try another member, song, album, venue or city.
         </p>
       )
     ) : (

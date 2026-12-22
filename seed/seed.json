@@ -47,6 +47,23 @@
           "label": "Excerpt",
           "type": "text",
           "searchable": true
+        },
+        {
+          "slug": "review_type",
+          "label": "Review type",
+          "type": "select",
+          "validation": {
+            "options": [
+              "Album",
+              "Song",
+              "Show"
+            ]
+          }
+        },
+        {
+          "slug": "review_slug",
+          "label": "Reviewed album, song or show slug",
+          "type": "string"
         }
       ]
     },
@@ -447,6 +464,59 @@
           "show_date"
         ]
       }
+    },
+    {
+      "slug": "members",
+      "label": "Band members",
+      "labelSingular": "Band member",
+      "urlPattern": "/band/members/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "lineup",
+          "label": "Line-up",
+          "type": "select",
+          "required": true,
+          "validation": {
+            "options": [
+              "Current",
+              "Former"
+            ]
+          }
+        },
+        {
+          "slug": "instruments",
+          "label": "Instruments and roles",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "years",
+          "label": "Years with the band",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "biography",
+          "label": "Profile",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
     }
   ],
   "taxonomies": [
@@ -522,6 +592,11 @@
         },
         {
           "type": "custom",
+          "label": "The Band",
+          "url": "/band"
+        },
+        {
+          "type": "custom",
           "label": "Archive",
           "url": "/posts"
         }
@@ -578,6 +653,997 @@
                 }
               ],
               "markDefs": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "band-history",
+        "slug": "the-cure",
+        "status": "published",
+        "data": {
+          "title": "The Cure",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "block2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span1",
+                  "text": "Before the stadiums, there was a pub in Crawley called the Rocket. Follow the story from those early gigs to the long nights on the Shows of a Lost World tour.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block5",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span4",
+                  "text": "1976–1979 · From Crawley to Fiction",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block12",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span7",
+                  "text": "Robert Smith, Lol Tolhurst and Michael Dempsey were school friends in West Sussex. Their early groups went through the names Malice and Easy Cure. By the time the trio played ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span9",
+                  "text": "the Rocket in May 1978",
+                  "marks": [
+                    "link8"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span11",
+                  "text": ", they were The Cure.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link8",
+                  "href": "/setlists/1978-05-18-the-rocket-crawley-33dc8c69"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block23",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span14",
+                  "text": "Chris Parry signed the band to his new label, Fiction. The first album, ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span16",
+                  "text": "Three Imaginary Boys",
+                  "marks": [
+                    "link15"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span18",
+                  "text": ", arrived in May 1979. Listen to the lone guitar at the start of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span20",
+                  "text": "10:15 Saturday Night",
+                  "marks": [
+                    "link19"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span22",
+                  "text": " and the sudden jolt when the full band comes in.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link15",
+                  "href": "/discography/three-imaginary-boys"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link19",
+                  "href": "/songs/10-15-saturday-night"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block26",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span25",
+                  "text": "1980–1982 · A different kind of space",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block41",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span28",
+                  "text": "Bassist ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span30",
+                  "text": "Simon Gallup",
+                  "marks": [
+                    "link29"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span32",
+                  "text": " and keyboard player Matthieu Hartley joined in late 1979. On ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span34",
+                  "text": "Seventeen Seconds",
+                  "marks": [
+                    "link33"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span36",
+                  "text": ", the pauses between the notes became as important as the notes themselves. The guitar on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span38",
+                  "text": "A Forest",
+                  "marks": [
+                    "link37"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span40",
+                  "text": " seems to keep running long after the voice drops out.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link29",
+                  "href": "/band/members/simon-gallup"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link33",
+                  "href": "/discography/seventeen-seconds"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link37",
+                  "href": "/songs/a-forest"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block56",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span43",
+                  "text": "Hartley left after that album. Smith, Gallup and Tolhurst made ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span45",
+                  "text": "Faith",
+                  "marks": [
+                    "link44"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span47",
+                  "text": " and ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span49",
+                  "text": "Pornography",
+                  "marks": [
+                    "link48"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span51",
+                  "text": " as a trio. The last dates of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span53",
+                  "text": "the 1982 tour",
+                  "marks": [
+                    "link52"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span55",
+                  "text": " brought that line-up to an end.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link44",
+                  "href": "/discography/faith"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link48",
+                  "href": "/discography/pornography"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link52",
+                  "href": "/tours/the-pornography-tour"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block59",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span58",
+                  "text": "1983–1987 · The pop singles",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block70",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span61",
+                  "text": "With Tolhurst moving from drums to keyboards, Smith turned to the bright, strange singles collected on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span63",
+                  "text": "Japanese Whispers",
+                  "marks": [
+                    "link62"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span65",
+                  "text": ". The line-up changed again around ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span67",
+                  "text": "The Top",
+                  "marks": [
+                    "link66"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span69",
+                  "text": ". Gallup returned, Pearl Thompson was back on guitar and Boris Williams took the drum stool.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link62",
+                  "href": "/discography/japanese-whispers"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link66",
+                  "href": "/discography/the-top"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block85",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span72",
+                  "text": "The new five-piece made ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span74",
+                  "text": "The Head on the Door",
+                  "marks": [
+                    "link73"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span76",
+                  "text": " in 1985. Two years later, ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span78",
+                  "text": "Kiss Me, Kiss Me, Kiss Me",
+                  "marks": [
+                    "link77"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span80",
+                  "text": " stretched from the furious guitar of its opening track to the three-minute rush of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span82",
+                  "text": "Just Like Heaven",
+                  "marks": [
+                    "link81"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span84",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link73",
+                  "href": "/discography/the-head-on-the-door"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link77",
+                  "href": "/discography/kiss-me-kiss-me-kiss-me"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link81",
+                  "href": "/songs/just-like-heaven"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block88",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span87",
+                  "text": "1989–1994 · Disintegration and Wish",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block99",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span90",
+                  "text": "On ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span92",
+                  "text": "Disintegration",
+                  "marks": [
+                    "link91"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span94",
+                  "text": ", a listener has time to settle into the weather of a song before Smith sings a word. Roger O’Donnell’s keyboards were part of the change. The Prayer Tour took that sound into arenas, including ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span96",
+                  "text": "three nights at Wembley",
+                  "marks": [
+                    "link95"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span98",
+                  "text": " in July 1989.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link91",
+                  "href": "/discography/disintegration"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link95",
+                  "href": "/setlists/1989-07-22-wembley-arena-london-5bd7f358"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block114",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span101",
+                  "text": "Perry Bamonte stepped into the line-up in 1990. ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span103",
+                  "text": "Wish",
+                  "marks": [
+                    "link102"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span105",
+                  "text": " reached number one in the UK in 1992. The two live records that followed, ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span107",
+                  "text": "Show",
+                  "marks": [
+                    "link106"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span109",
+                  "text": " and ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span111",
+                  "text": "Paris",
+                  "marks": [
+                    "link110"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span113",
+                  "text": ", offer very different views of the same tour.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link102",
+                  "href": "/discography/wish"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link106",
+                  "href": "/discography/show"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link110",
+                  "href": "/discography/paris"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block117",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span116",
+                  "text": "1995–2008 · A change behind the kit",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block132",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span119",
+                  "text": "Jason Cooper took over on drums and O’Donnell returned for ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span121",
+                  "text": "Wild Mood Swings",
+                  "marks": [
+                    "link120"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span123",
+                  "text": ". In 2002, the band played ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span125",
+                  "text": "Bloodflowers",
+                  "marks": [
+                    "link124"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span127",
+                  "text": " in sequence with Pornography and Disintegration at the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span129",
+                  "text": "Trilogy concerts",
+                  "marks": [
+                    "link128"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span131",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link120",
+                  "href": "/discography/wild-mood-swings"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link124",
+                  "href": "/discography/bloodflowers"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link128",
+                  "href": "/tours/the-trilogy-concerts"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block143",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span134",
+                  "text": "The self-titled ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span136",
+                  "text": "2004 album",
+                  "marks": [
+                    "link135"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span138",
+                  "text": " was made with producer Ross Robinson. Thompson came back the following year, and the four-piece recorded ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span140",
+                  "text": "4:13 Dream",
+                  "marks": [
+                    "link139"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span142",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link135",
+                  "href": "/discography/the-cure"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link139",
+                  "href": "/discography/4-13-dream"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block146",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span145",
+                  "text": "2011–2019 · Looking back on stage",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block153",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span148",
+                  "text": "The ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span150",
+                  "text": "Reflections shows",
+                  "marks": [
+                    "link149"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span152",
+                  "text": " brought the first three albums back to the stage in order. Tolhurst and O’Donnell joined in, with the line-up growing as the evening went on. Reeves Gabrels joined on guitar in 2012.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link149",
+                  "href": "/tours/reflections"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block164",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span155",
+                  "text": "In 2019 The Cure entered the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span157",
+                  "text": "Rock & Roll Hall of Fame",
+                  "marks": [
+                    "link156"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span159",
+                  "text": " and played ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span161",
+                  "text": "Disintegration in full",
+                  "marks": [
+                    "link160"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span163",
+                  "text": " at the Sydney Opera House, thirty years after its release.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link156",
+                  "href": "https://rockhall.com/inductees/cure/"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link160",
+                  "href": "/tours/disintegration-30th-anniversary"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block167",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span166",
+                  "text": "2022–2026 · Songs of a Lost World",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block190",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span169",
+                  "text": "Perry Bamonte returned for ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span171",
+                  "text": "Shows of a Lost World",
+                  "marks": [
+                    "link170"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span173",
+                  "text": ". Audiences heard songs including ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span175",
+                  "text": "Alone",
+                  "marks": [
+                    "link174"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span177",
+                  "text": " and ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span179",
+                  "text": "Endsong",
+                  "marks": [
+                    "link178"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span181",
+                  "text": " long before the record came out. On 1 November 2024, the band played all eight tracks from ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span183",
+                  "text": "Songs of a Lost World",
+                  "marks": [
+                    "link182"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span185",
+                  "text": " at ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span187",
+                  "text": "the Troxy in London",
+                  "marks": [
+                    "link186"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span189",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link170",
+                  "href": "/tours/shows-of-a-lost-world"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link174",
+                  "href": "/songs/alone"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link178",
+                  "href": "/songs/endsong"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link182",
+                  "href": "/discography/songs-of-a-lost-world"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link186",
+                  "href": "/setlists/2024-11-01-troxy-london-6b50da2a"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block203",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span192",
+                  "text": "Perry Bamonte",
+                  "marks": [
+                    "link191"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span194",
+                  "text": " died in December 2025. In February 2026 the band won its first Grammy Awards, for Songs of a Lost World and Alone. ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span196",
+                  "text": "Eden Gallup",
+                  "marks": [
+                    "link195"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span198",
+                  "text": " joined the live line-up for the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span200",
+                  "text": "2026 summer shows",
+                  "marks": [
+                    "link199"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span202",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link191",
+                  "href": "/band/members/perry-bamonte"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link195",
+                  "href": "/band/members/eden-gallup"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link199",
+                  "href": "/tours/2026-european-summer-shows"
+                }
+              ]
             }
           ]
         }
@@ -707,7 +1773,9 @@
               ],
               "markDefs": []
             }
-          ]
+          ],
+          "review_type": "Album",
+          "review_slug": "the-head-on-the-door"
         },
         "bylines": [
           {
@@ -981,7 +2049,9 @@
               ],
               "markDefs": []
             }
-          ]
+          ],
+          "review_type": "Album",
+          "review_slug": "songs-of-a-lost-world"
         },
         "bylines": [
           {
@@ -8835,6 +9905,1442 @@
           "tour": "$ref:tour-98",
           "setlist": "Alone\nPictures of You\nHigh\nLovesong\nBurn\nFascination Street\nNever Enough\nalt.end\nPush\nIn Between Days\nJust Like Heaven\nThe Last Day of Summer\nThree Imaginary Boys\nA Night Like This | With Gabriel Cooper on Sax\nSecrets\nPlay for Today\nA Forest\nFrom the Edge of the Deep Green Sea\nEndsong\n\n[Encore 1]\nLullaby\nWrong Number\nThe Walk\nMint Car\nThe Lovecats\nLet's Go to Bed\nFriday I'm in Love\nClose to Me\nWhy Can't I Be You?\nBoys Don't Cry",
           "notes": "2026 festival appearance announced on The Cure's official shows page."
+        }
+      }
+    ],
+    "members": [
+      {
+        "id": "member-robert-smith",
+        "slug": "robert-smith",
+        "status": "published",
+        "data": {
+          "title": "Robert Smith",
+          "lineup": "Current",
+          "years": "1976–present",
+          "instruments": "Vocals, guitar, keyboards",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block206",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span205",
+                  "text": "Smith formed the groups that became The Cure with school friends in Crawley. He is the one musician who has played on every Cure studio album. Between early Cure tours he also played guitar with Siouxsie and the Banshees and made a record with Steven Severin as the Glove.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block217",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span208",
+                  "text": "Play ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span210",
+                  "text": "10:15 Saturday Night",
+                  "marks": [
+                    "link209"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span212",
+                  "text": " and then ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span214",
+                  "text": "Alone",
+                  "marks": [
+                    "link213"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span216",
+                  "text": ". More than four decades separate their releases. Listen for how long Smith lets the band establish the pulse before he starts to sing.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link209",
+                  "href": "/songs/10-15-saturday-night"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link213",
+                  "href": "/songs/alone"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-simon-gallup",
+        "slug": "simon-gallup",
+        "status": "published",
+        "data": {
+          "title": "Simon Gallup",
+          "lineup": "Current",
+          "years": "1979–1982, 1984–present",
+          "instruments": "Bass",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block228",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span219",
+                  "text": "Gallup came to The Cure from the Crawley scene that also produced the Magspies. His first studio album with the band was ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span221",
+                  "text": "Seventeen Seconds",
+                  "marks": [
+                    "link220"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span223",
+                  "text": ". After leaving in 1982 he played with Fools Dance, then returned in time for ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span225",
+                  "text": "The Head on the Door",
+                  "marks": [
+                    "link224"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span227",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link220",
+                  "href": "/discography/seventeen-seconds"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link224",
+                  "href": "/discography/the-head-on-the-door"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block239",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span230",
+                  "text": "On ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span232",
+                  "text": "Fascination Street",
+                  "marks": [
+                    "link231"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span234",
+                  "text": " the bass establishes the hook before the guitars take over the stereo field. Follow the thread through ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span236",
+                  "text": "three of his bass lines",
+                  "marks": [
+                    "link235"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span238",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link231",
+                  "href": "/songs/fascination-street"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link235",
+                  "href": "/posts/simon-gallup-bass"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-roger-odonnell",
+        "slug": "roger-odonnell",
+        "status": "published",
+        "data": {
+          "title": "Roger O’Donnell",
+          "lineup": "Current",
+          "years": "1987–1990, 1995–2005, 2011–present",
+          "instruments": "Keyboards",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block254",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span241",
+                  "text": "O’Donnell joined the touring band for ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span243",
+                  "text": "The Kissing Tour",
+                  "marks": [
+                    "link242"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span245",
+                  "text": ". He played on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span247",
+                  "text": "Disintegration",
+                  "marks": [
+                    "link246"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span249",
+                  "text": ", returned in the mid-nineties and came back to the stage for ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span251",
+                  "text": "Reflections",
+                  "marks": [
+                    "link250"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span253",
+                  "text": " in 2011.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link242",
+                  "href": "/tours/the-kissing-tour-european-leg"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link246",
+                  "href": "/discography/disintegration"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link250",
+                  "href": "/tours/reflections"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block261",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span256",
+                  "text": "Listen to the keyboard theme at the start of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span258",
+                  "text": "Plainsong",
+                  "marks": [
+                    "link257"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span260",
+                  "text": ". Even when the guitars arrive, its long notes give the song its scale.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link257",
+                  "href": "/songs/plainsong"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-jason-cooper",
+        "slug": "jason-cooper",
+        "status": "published",
+        "data": {
+          "title": "Jason Cooper",
+          "lineup": "Current",
+          "years": "1995–present",
+          "instruments": "Drums, percussion",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block276",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span263",
+                  "text": "Cooper first appeared on a Cure studio album with ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span265",
+                  "text": "Wild Mood Swings",
+                  "marks": [
+                    "link264"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span267",
+                  "text": ". His job on the road has included playing the first three albums in order on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span269",
+                  "text": "Reflections",
+                  "marks": [
+                    "link268"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span271",
+                  "text": " and three very different later records at the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span273",
+                  "text": "Trilogy concerts",
+                  "marks": [
+                    "link272"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span275",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link264",
+                  "href": "/discography/wild-mood-swings"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link268",
+                  "href": "/tours/reflections"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link272",
+                  "href": "/tours/the-trilogy-concerts"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block287",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span278",
+                  "text": "For two sides of his playing, compare the light-footed beat of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span280",
+                  "text": "Mint Car",
+                  "marks": [
+                    "link279"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span282",
+                  "text": " with the long, rolling build of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span284",
+                  "text": "Endsong",
+                  "marks": [
+                    "link283"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span286",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link279",
+                  "href": "/songs/mint-car"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link283",
+                  "href": "/songs/endsong"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-reeves-gabrels",
+        "slug": "reeves-gabrels",
+        "status": "published",
+        "data": {
+          "title": "Reeves Gabrels",
+          "lineup": "Current",
+          "years": "2012–present",
+          "instruments": "Guitar, six-string bass",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block290",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span289",
+                  "text": "Before joining The Cure, Gabrels was a member of Tin Machine and a long-standing collaborator of David Bowie. He played on the 1997 Cure single “Wrong Number” and joined the touring band in 2012.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block301",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span292",
+                  "text": "His first Cure studio album as a member was ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span294",
+                  "text": "Songs of a Lost World",
+                  "marks": [
+                    "link293"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span296",
+                  "text": ". Hear the guitar move from a sharp rhythmic figure to a sustained wail on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span298",
+                  "text": "Drone:Nodrone",
+                  "marks": [
+                    "link297"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span300",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link293",
+                  "href": "/discography/songs-of-a-lost-world"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link297",
+                  "href": "/songs/drone-nodrone"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-eden-gallup",
+        "slug": "eden-gallup",
+        "status": "published",
+        "data": {
+          "title": "Eden Gallup",
+          "lineup": "Current",
+          "years": "2019 as a substitute, 2026–present",
+          "instruments": "Guitar, keyboards, bass",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block304",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span303",
+                  "text": "Eden Gallup worked in the band’s crew as a bass technician. In 2019 he stood in for his father Simon on bass at Fuji Rock in Japan and Austin City Limits in Texas.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            },
+            {
+              "_type": "block",
+              "_key": "block315",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span306",
+                  "text": "He joined the six-piece live line-up at ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span308",
+                  "text": "Primavera Sound in Barcelona",
+                  "marks": [
+                    "link307"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span310",
+                  "text": " in June 2026. ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span312",
+                  "text": "Consequence’s festival report",
+                  "marks": [
+                    "link311"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span314",
+                  "text": " covers that first night.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link307",
+                  "href": "/setlists/primavera-sound-26-barcelona-2026-06-05"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link311",
+                  "href": "https://consequence.net/2026/06/the-cure-primavera-sound/"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-lol-tolhurst",
+        "slug": "lol-tolhurst",
+        "status": "published",
+        "data": {
+          "title": "Lol Tolhurst",
+          "lineup": "Former",
+          "years": "1976–1989",
+          "instruments": "Drums, keyboards",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block326",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span317",
+                  "text": "A founding member alongside Robert Smith and Michael Dempsey, Tolhurst played drums on the first four albums. The measured beat of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span319",
+                  "text": "A Forest",
+                  "marks": [
+                    "link318"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span321",
+                  "text": " and the pounding introduction to ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span323",
+                  "text": "The Hanging Garden",
+                  "marks": [
+                    "link322"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span325",
+                  "text": " come from the same player.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link318",
+                  "href": "/songs/a-forest"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link322",
+                  "href": "/songs/the-hanging-garden"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block333",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span328",
+                  "text": "He moved to keyboards in 1982 and returned as a guest for the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span330",
+                  "text": "Reflections shows",
+                  "marks": [
+                    "link329"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span332",
+                  "text": " in 2011.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link329",
+                  "href": "/tours/reflections"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-michael-dempsey",
+        "slug": "michael-dempsey",
+        "status": "published",
+        "data": {
+          "title": "Michael Dempsey",
+          "lineup": "Former",
+          "years": "1976–1979",
+          "instruments": "Bass, vocals",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block344",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span335",
+                  "text": "Dempsey played bass in Malice, Easy Cure and the first trio to record as The Cure. On ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span337",
+                  "text": "Three Imaginary Boys",
+                  "marks": [
+                    "link336"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span339",
+                  "text": ", he took the lead vocal on the band’s cover of Jimi Hendrix’s ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span341",
+                  "text": "Foxy Lady",
+                  "marks": [
+                    "link340"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span343",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link336",
+                  "href": "/discography/three-imaginary-boys"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link340",
+                  "href": "/songs/foxy-lady"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block347",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span346",
+                  "text": "He left in 1979 and went on to play with the Associates and the Lotus Eaters.",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-matthieu-hartley",
+        "slug": "matthieu-hartley",
+        "status": "published",
+        "data": {
+          "title": "Matthieu Hartley",
+          "lineup": "Former",
+          "years": "1979–1980",
+          "instruments": "Keyboards",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block354",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span349",
+                  "text": "Hartley joined at the same time as Simon Gallup. Together they changed The Cure from a trio to the quartet that made ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span351",
+                  "text": "Seventeen Seconds",
+                  "marks": [
+                    "link350"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span353",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link350",
+                  "href": "/discography/seventeen-seconds"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block365",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span356",
+                  "text": "The two short instrumentals ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span358",
+                  "text": "A Reflection",
+                  "marks": [
+                    "link357"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span360",
+                  "text": " and ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span362",
+                  "text": "The Final Sound",
+                  "marks": [
+                    "link361"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span364",
+                  "text": " capture the distance between that record and the debut. Hartley left during the 1980 touring year.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link357",
+                  "href": "/songs/a-reflection"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link361",
+                  "href": "/songs/the-final-sound"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-andy-anderson",
+        "slug": "andy-anderson",
+        "status": "published",
+        "data": {
+          "title": "Andy Anderson",
+          "lineup": "Former",
+          "years": "1983–1984",
+          "instruments": "Drums, percussion",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block376",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span367",
+                  "text": "Anderson played drums on “The Lovecats” and on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span369",
+                  "text": "The Top",
+                  "marks": [
+                    "link368"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span371",
+                  "text": ". Listen to ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span373",
+                  "text": "The Caterpillar",
+                  "marks": [
+                    "link372"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span375",
+                  "text": " for the clatter and swing he brought to the band.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link368",
+                  "href": "/discography/the-top"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link372",
+                  "href": "/songs/the-caterpillar"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block383",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span378",
+                  "text": "His playing on stage survives on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span380",
+                  "text": "Concert",
+                  "marks": [
+                    "link379"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span382",
+                  "text": ", the band’s first live album. Anderson died in 2019.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link379",
+                  "href": "/discography/concert-the-cure-live"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-phil-thornalley",
+        "slug": "phil-thornalley",
+        "status": "published",
+        "data": {
+          "title": "Phil Thornalley",
+          "lineup": "Former",
+          "years": "1983–1984",
+          "instruments": "Bass, production",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block394",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span385",
+                  "text": "Thornalley co-produced ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span387",
+                  "text": "Pornography",
+                  "marks": [
+                    "link386"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span389",
+                  "text": " before joining the live band on bass. He later produced and played on “The Lovecats”, collected on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span391",
+                  "text": "Japanese Whispers",
+                  "marks": [
+                    "link390"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span393",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link386",
+                  "href": "/discography/pornography"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link390",
+                  "href": "/discography/japanese-whispers"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block401",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span396",
+                  "text": "The ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span398",
+                  "text": "Concert",
+                  "marks": [
+                    "link397"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span400",
+                  "text": " album documents his time in the rhythm section with Andy Anderson.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link397",
+                  "href": "/discography/concert-the-cure-live"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-pearl-thompson",
+        "slug": "pearl-thompson",
+        "status": "published",
+        "data": {
+          "title": "Pearl Thompson",
+          "lineup": "Former",
+          "years": "1976–1978, 1984–1993, 2005–2011",
+          "instruments": "Guitar, keyboards, saxophone",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block408",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span403",
+                  "text": "Credited on Cure records as Porl Thompson, Pearl played in the early groups and rejoined in 1984. The saxophone on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span405",
+                  "text": "Give Me It",
+                  "marks": [
+                    "link404"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span407",
+                  "text": " is one of the less familiar sounds in a career best known for guitar.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link404",
+                  "href": "/songs/give-me-it"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block419",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span410",
+                  "text": "Thompson played through the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span412",
+                  "text": "Wish",
+                  "marks": [
+                    "link411"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span414",
+                  "text": " era, then returned in 2005 for a further spell that included ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span416",
+                  "text": "4:13 Dream",
+                  "marks": [
+                    "link415"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span418",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link411",
+                  "href": "/discography/wish"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link415",
+                  "href": "/discography/4-13-dream"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-boris-williams",
+        "slug": "boris-williams",
+        "status": "published",
+        "data": {
+          "title": "Boris Williams",
+          "lineup": "Former",
+          "years": "1984–1994",
+          "instruments": "Drums, percussion",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block430",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span421",
+                  "text": "Williams joined during the North American leg of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span423",
+                  "text": "The Top tour",
+                  "marks": [
+                    "link422"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span425",
+                  "text": ". His first studio album with The Cure was ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span427",
+                  "text": "The Head on the Door",
+                  "marks": [
+                    "link426"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span429",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link422",
+                  "href": "/tours/the-top-tour-north-american-leg"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link426",
+                  "href": "/discography/the-head-on-the-door"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block441",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span432",
+                  "text": "Listen for the little variations he puts into the opening pattern of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span434",
+                  "text": "In Between Days",
+                  "marks": [
+                    "link433"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span436",
+                  "text": ", then hear the live band stretch out on ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span438",
+                  "text": "Show",
+                  "marks": [
+                    "link437"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span440",
+                  "text": ".",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link433",
+                  "href": "/songs/in-between-days"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link437",
+                  "href": "/discography/show"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "member-perry-bamonte",
+        "slug": "perry-bamonte",
+        "status": "published",
+        "data": {
+          "title": "Perry Bamonte",
+          "lineup": "Former",
+          "years": "1990–2005, 2022–2025",
+          "instruments": "Guitar, keyboards, six-string bass",
+          "biography": [
+            {
+              "_type": "block",
+              "_key": "block448",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span443",
+                  "text": "Bamonte worked with The Cure’s crew before taking over keyboards in 1990. His first studio album with the band was ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span445",
+                  "text": "Wish",
+                  "marks": [
+                    "link444"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span447",
+                  "text": ". After Pearl Thompson left in 1993, Bamonte took on a larger share of the guitar parts.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link444",
+                  "href": "/discography/wish"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "block463",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span450",
+                  "text": "He returned for ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span452",
+                  "text": "Shows of a Lost World",
+                  "marks": [
+                    "link451"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span454",
+                  "text": " in 2022 and played at ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span456",
+                  "text": "the Troxy",
+                  "marks": [
+                    "link455"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span458",
+                  "text": " in 2024. ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "span460",
+                  "text": "Bamonte died in December 2025",
+                  "marks": [
+                    "link459"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "span462",
+                  "text": ", aged 65.",
+                  "marks": []
+                }
+              ],
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "link451",
+                  "href": "/tours/shows-of-a-lost-world"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link455",
+                  "href": "/setlists/2024-11-01-troxy-london-6b50da2a"
+                },
+                {
+                  "_type": "link",
+                  "_key": "link459",
+                  "href": "https://news.sky.com/story/the-cures-guitarist-and-keyboard-player-perry-bamonte-dies-13487647"
+                }
+              ]
+            }
+          ]
         }
       }
     ]

@@ -1,0 +1,19 @@
+---
+import SectionNav from "../SectionNav.astro";
+import type { ArchiveType } from "../../lib/live";
+
+interface Props {
+  section: ArchiveType | "map" | "articles";
+}
+const { section } = Astro.props;
+const sections = {
+  setlists: { label: "Shows & setlists", href: "/setlists" },
+  tours: { label: "Tours", href: "/tours" },
+  venues: { label: "Venues", href: "/venues" },
+  map: { label: "Tour map", compact: "Map", href: "/tours/map" },
+  articles: { label: "Live articles", compact: "Articles", href: "/category/live" },
+};
+---
+
+<h1 class="display print">{section === "setlists" ? "Live archive" : sections[section].label}</h1>
+<SectionNav label="Live archive" active={sections[section].href} links={Object.values(sections)} />

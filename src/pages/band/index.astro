@@ -1,0 +1,116 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import BandNav from "../../components/BandNav.astro";
+import BandPhoto from "../../components/BandPhoto.astro";
+import Icon from "../../components/Icon.astro";
+import Site from "../../layouts/Site.astro";
+
+const { entry, error } = await getEmDashEntry("pages", "the-cure");
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
+const { title, content = [] } = entry.data;
+const seo = getSeoMeta(entry, { siteTitle: "Cureation", siteUrl: Astro.url.origin, path: "/band" });
+---
+
+<Site
+  title={title + " · Band history"}
+  description={
+    seo.description ||
+    "A history of The Cure, with links to the people, records and shows behind each chapter."
+  }
+  image={seo.ogImage || "/images/southside.webp"}
+  canonical={seo.canonical}
+  robots={seo.robots}
+  content={{ collection: "pages", id: entry.data.id, slug: "the-cure" }}
+>
+  <article class="frame listing">
+    <h1 class="display print" {...entry.edit.title}>
+      {title}
+    </h1>
+    <BandNav active="history" />
+    <div class="history">
+      <div class="prose" {...entry.edit.content}>
+        <PortableText value={content} />
+      </div>
+      <aside>
+        <BandPhoto src="/images/southside.webp" />
+        <nav class="mt-7 border-b border-white/15" aria-label="Explore The Cure">
+          {[
+            ["Band members", "/band/members"],
+            ["Discography", "/discography"],
+            ["Live archive", "/setlists"],
+          ].map(([label, href]) => (
+            <a
+              class="small-label text-link flex items-center justify-between border-t border-white/15 py-4"
+              href={href}
+            >
+              {label}
+              <span class="text-accent">
+                <Icon name="right" size={18} />
+              </span>
+            </a>
+          ))}
+        </nav>
+      </aside>
+    </div>
+  </article>
+</Site>
+<style>
+  .history {
+    display: grid;
+    grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 7.5rem);
+  }
+  .history .prose {
+    margin: 0;
+    max-width: 43rem;
+  }
+  .prose :global(> p:first-child) {
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: var(--color-paper);
+  }
+  .prose :global(h2) {
+    padding-top: 1.45rem;
+    margin-top: 2.1rem;
+    border-top: 1px solid #ffffff30;
+    font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+    text-wrap: balance;
+  }
+  .prose :global(h2 + p) {
+    margin-top: 0.95rem;
+  }
+  .prose :global(a) {
+    color: var(--color-paper);
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+  .prose :global(a:hover) {
+    color: #ff5269;
+  }
+  @media (min-width: 901px) and (min-height: 720px) {
+    aside {
+      position: sticky;
+      top: 2.5rem;
+    }
+  }
+  @media (max-width: 900px) {
+    .history {
+      display: flex;
+      flex-direction: column;
+      max-width: 43rem;
+      margin-inline: auto;
+      gap: 1.5rem;
+    }
+    aside {
+      order: -1;
+      width: 100%;
+    }
+    aside nav {
+      display: none;
+    }
+  }
+</style>

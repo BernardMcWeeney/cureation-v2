@@ -1,6 +1,7 @@
 ---
 import { decodeSlug } from "emdash";
 import Icon from "../../components/Icon.astro";
+import RelatedReviews from "../../components/RelatedReviews.astro";
 import Site from "../../layouts/Site.astro";
 import {
   archiveUrl,
@@ -167,6 +168,7 @@ const length = runtime(tracks);
       </section>
     </div>
   </article>
+  <RelatedReviews type="album" slug={slug} />
 </Site>
 
 <style>
